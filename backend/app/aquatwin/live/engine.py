@@ -152,7 +152,9 @@ class GemeloVivo:
             if not retrasado and not retenido:  # los retenidos llegan fuera de orden al suscribirse
                 self.ultimo_seq[src] = max(m["seq"], last or 0)
             prev = self.actual.get(m["k"])
-            if tag["clase"] == "medidas" and m["v"] is not None and prev and prev["v"] == m["v"] and not retrasado:
+            # un transmisor en su mínimo de escala (tobogán cerrado, bomba parada) repite 0 legítimamente: no es «congelado»
+            en_minimo = m["v"] is not None and float(m["v"]) <= tag["rango"][0]
+            if tag["clase"] == "medidas" and m["v"] is not None and prev and prev["v"] == m["v"] and not retrasado and not en_minimo:
                 self.iguales[m["k"]] = self.iguales.get(m["k"], 0) + 1
             elif not retrasado:
                 self.iguales[m["k"]] = 0
@@ -417,7 +419,10 @@ class GemeloVivo:
                 out["opcion"] = {k: o[k] for k in ("bombas", "toboganes_abiertos", "reequilibrado", "caudales_Ls", "P_elec_kW", "margen_min_Ls")}
                 out["comando"] = {"accion": "aplicar_configuracion", "bombas": o["bombas"], "toboganes": o["toboganes_abiertos"],
                                   "aislar_ramales": list(aisl), "tcv_K": o["tcv_K"]}
-                n_ini = len([s for s in op.toboganes])
+                ya_aplicada = (sorted(o["bombas"]) == sorted(op.bombas) and sorted(o["toboganes_abiertos"]) == sorted(op.toboganes)
+                               and sorted(aisl) == sorted(op.ramales_aislados))
+                if ya_aplicada:  # la configuración actual ya es la recomendada: no volvemos a proponerla
+                    out["estado"] = "vigente"
                 out["resumen"] = (f"Arrancar {' + '.join(o['bombas'])}, abrir {', '.join(o['toboganes_abiertos'])}"
                                   f"{' y aislar el ramal ' + ', '.join(aisl) if aisl else ''}"
                                   f"{' con válvulas reequilibradas' if o['reequilibrado'] else ''} ({_es(o['P_elec_kW'])} kW). "
@@ -425,6 +430,9 @@ class GemeloVivo:
             else:
                 out["resumen"] = f"{STOP}: {rec.get('motivo')}"
             with self.lock:
+                if out["estado"] == "vigente" and self.recomendacion and self.recomendacion.get("estado") == "aplicada":
+                    self.recomendacion = {**self.recomendacion, "nota": "La configuración actual es la recomendada para la situación vigente."}
+                    return
                 self.recomendacion = out
                 self.lago.auditoria({"t": out["t"], "tipo": "recomendacion", **{k: out.get(k) for k in ("id", "evento", "decision", "resumen")}})
         except Exception as e:  # el servicio de recomendación nunca tumba el gemelo

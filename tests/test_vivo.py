@@ -208,3 +208,49 @@ def test_m_hid_calibrado_cumple_criterios_en_validacion_independiente():
     assert cal and val and not (cal & val)
     assert d["acepta_global"] is True
     assert all(d["calibrado_validacion"][t]["RMSE"] < d["nominal_validacion"][t]["RMSE"] for t in ("FT-A", "FT-B", "FT-TOT"))
+
+
+def test_transmisor_en_cero_de_escala_no_se_marca_congelado(par):
+    """Tobogán C cerrado: FT-C repite 0 (mínimo de escala) y NO es un sensor congelado; un valor distinto de 0
+    repetido 20 veces sí lo es."""
+    from aquatwin.live import vqk
+    _, g = par
+    now = datetime.now(timezone.utc)
+    for i in range(20):
+        g.ingerir("x/medidas/FT-C", vqk.construir("FT-C", 0.0, "GOOD", "L/s", i, "t"), now)
+        g.ingerir("x/medidas/FT-B", vqk.construir("FT-B", 24.5, "GOOD", "L/s", 100 + i, "t2"), now)
+    assert g.actual["FT-C"]["q"] == "GOOD" and g.actual["FT-C"]["motivo"] is None
+    assert g.actual["FT-B"]["motivo"] == "posible_congelado"
+
+
+def test_recomendacion_aplicada_no_se_vuelve_a_proponer(par):
+    planta, g = par
+    _ciclos(planta, g, 3)
+    planta.inyectar({"tipo": "disparo_bomba", "bomba": "P1"})
+    _ciclos(planta, g, 2)
+    t0 = time.time()
+    while (g.recomendacion is None or g._reco_en_curso) and time.time() - t0 < 60:
+        time.sleep(0.2)
+    r = g.recomendacion
+    planta.aplicar_comando({**r["comando"], "id": "x"})
+    g.recomendacion["estado"] = "aplicada"  # lo que hace la respuesta EJECUTADO del activo
+    _ciclos(planta, g, 4)
+    t0 = time.time()
+    while g._reco_en_curso and time.time() - t0 < 60:
+        time.sleep(0.2)
+    time.sleep(0.5)
+    assert g.recomendacion["estado"] == "aplicada" and g.recomendacion["id"] == r["id"]
+
+
+def test_aquabot_responde_sobre_el_estado_en_vivo_con_cita(par):
+    from aquatwin.aquabot import answer
+    planta, g = par
+    _ciclos(planta, g, 5)
+    planta.inyectar({"tipo": "fuga_ramal_A", "area_cm2": 20})
+    _ciclos(planta, g, 15)
+    g.activo = {"estado": "online", "t": None, "motivo": None}
+    r = answer("¿Qué está pasando ahora en la planta?", foto_vivo=g.foto(), vivo_disponible=True)
+    assert r["intencion"] == "vivo" and r["estado"] == "OK" and "/api/vivo/estado" in r["referencias"][0]
+    assert "fuga" in r["respuesta"].lower() and "L/s" in r["respuesta"]
+    sin = answer("¿Qué está pasando ahora?", vivo_disponible=False)
+    assert sin["estado"] == "SIN_DATOS"

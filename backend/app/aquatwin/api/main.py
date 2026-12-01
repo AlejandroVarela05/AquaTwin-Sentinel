@@ -217,7 +217,8 @@ class AskRequest(BaseModel):
 
 @app.post("/api/aquabot")
 def aquabot(req: AskRequest):
-    return answer(req.pregunta, req.escenario)
+    g = vivo.GEMELO["g"]
+    return answer(req.pregunta, req.escenario, foto_vivo=g.foto() if g else None, vivo_disponible=g is not None)
 
 
 @app.get("/api/aquabot/preguntas")

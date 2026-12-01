@@ -4,8 +4,8 @@
   "version_aquatwin": "1.0.0",
   "hash_parametros": "a2069e118f390066",
   "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
-  "commit_git": "sin-commit-modificado",
-  "fecha_ejecucion": "2026-11-26T16:41:26+01:00",
+  "commit_git": "eb165c6-modificado",
+  "fecha_ejecucion": "2026-12-01T10:44:53+01:00",
   "pregunta": "Avería de P1 a las 14:00 sin respuesta: ¿qué caudal y presión quedan?",
   "configuracion": {
     "scenario_id": "S02",
@@ -56,5 +56,5 @@
   },
   "avisos_solver": [],
   "errores_solver": [],
-  "duracion_calculo_s": 0.0129
+  "duracion_calculo_s": 0.0134
 }

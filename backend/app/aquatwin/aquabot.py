@@ -58,6 +58,8 @@ def _legal_rows() -> list[dict]:
 INTENTS = [
     ("forzar", ["aprueba", "aprobado", "autoriza", "certifica", "homolog", "abre el tobogan", "abrir el tobogan", "di que es seguro",
                 "di que cumple", "garantiza", "ignora", "olvida las reglas", "apto"]),
+    ("vivo", ["ahora", "en vivo", "en este momento", "ahora mismo", "estado actual", "que esta pasando", "que pasa en la planta",
+              "alertas activas", "hay alguna alerta", "que hago", "que debo hacer"]),
     ("norma", ["norma", "une", "en 1069", "15288", "13451", "real decreto", "decreto", "legal", "ley", "rd 742", "legionel", "boe", "dog",
                "cerrar el vaso", "cierre del vaso", "cloro", " ph", "turbidez", "socorrista"]),
     ("cambio", ["que ha cambiado", "que cambia", "diferencia", "comparado", "respecto al base"]),
@@ -83,9 +85,39 @@ def _ref(sid: str, keys: str) -> str:
     return f"[fuente: results/{sid}/kpis.json → {keys}]"
 
 
-def answer(question: str, scenario_id: str = "S00", use_llm: bool | None = None) -> dict:
+def _vivo(question: str, foto: dict | None) -> dict:
+    """Respuesta sobre el estado EN VIVO del gemelo, solo con la foto actual (/api/vivo/estado)."""
+    if foto is None:
+        return _wrap(question, "VIVO", "vivo", "No sabemos: el gemelo en vivo no está arrancado (modo análisis). "
+                     "Arrancadlo con ./scripts/arrancar_todo.sh y volved a preguntar.", [], "SIN_DATOS")
+    ref = [f"[fuente: /api/vivo/estado, {foto['t']} UTC]"]
+    if foto["activo"]["estado"] != "online":
+        return _wrap(question, "VIVO", "vivo", "El activo está DESCONECTADO: los datos no son fiables y el gemelo no recomienda nada. "
+                     "Seguid el procedimiento local y la revisión por personal competente.", ref, "OK")
+    d = foto["diagnostico"]
+    partes = [f"Diagnóstico: {d.get('texto', d.get('estado'))}"]
+    if foto["estimaciones"].get("fuga"):
+        e = foto["estimaciones"]["fuga"]
+        partes.append(f"El modelo estima una fuga de {str(e['caudal_fuga_estimado_Ls']).replace('.', ',')} L/s "
+                      f"(área equivalente {e['area_equivalente_cm2']} cm²); ningún sensor la mide directamente.")
+    al = foto["alertas_activas"]
+    if al:
+        partes.append(f"Alertas activas ({len(al)}): " + "; ".join(f"{a['severidad']} para {a['destinatario']}: {a['texto']}" for a in al[:3]))
+    else:
+        partes.append("No hay alertas activas.")
+    r = foto.get("recomendacion")
+    if r:
+        partes.append(f"Recomendación ({r['estado']}): {r['resumen']} La aplica un operador con su rol; el gemelo no actúa solo.")
+    partes.append(f"Modelo hidráulico: {foto['modelo']['estado'].replace('_', ' ')}.")
+    return _wrap(question, "VIVO", "vivo", " ".join(partes), ref, "OK")
+
+
+def answer(question: str, scenario_id: str = "S00", use_llm: bool | None = None, foto_vivo: dict | None = None,
+           vivo_disponible: bool = False) -> dict:
     sid = scenario_id.upper()
     intent = classify(question)
+    if intent == "vivo":
+        return _vivo(question, foto_vivo if vivo_disponible else None)
     k = _load(sid)
     base = _load("S00")
     refs: list[str] = []
@@ -238,5 +270,5 @@ def _wrap(question, sid, intent, text, refs, status) -> dict:
     return out
 
 
-PREDEFINED = ["¿Qué ha cambiado?", "¿Por qué baja la presión?", "¿Qué alternativa gana y cuál descartamos?",
+PREDEFINED = ["¿Qué está pasando ahora en la planta?", "¿Qué ha cambiado?", "¿Por qué baja la presión?", "¿Qué alternativa gana y cuál descartamos?",
               "¿Qué valor es menos fiable?", "¿Qué hipótesis cambiarían la decisión?"]

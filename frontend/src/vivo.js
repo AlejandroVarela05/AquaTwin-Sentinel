@@ -70,11 +70,12 @@ function pintar(d) {
   const r = d.recomendacion;
   let rh = '<p class="note">Sin recomendación vigente: el gemelo solo propone cuando hay un disparo de bomba o una fuga diagnosticada.</p>';
   if (r) {
-    rh = `<p><span class="st ${r.estado === 'aplicada' ? 'ok' : r.estado === 'propuesta' ? 'warn' : 'bad'}">${esc(r.estado)}</span> Para: <b>${esc(r.destinatario)}</b> · evento ${esc(r.evento)} · ${r.n_opciones} opciones evaluadas con EPANET en ${f(r.segundos_calculo, 1)} s</p>
+    rh = `<p><span class="st ${['aplicada', 'vigente'].includes(r.estado) ? 'ok' : r.estado === 'propuesta' ? 'warn' : 'bad'}">${esc(r.estado)}</span> Para: <b>${esc(r.destinatario)}</b> · evento ${esc(r.evento)} · ${r.n_opciones} opciones evaluadas con EPANET en ${f(r.segundos_calculo, 1)} s</p>
       <p class="reco">${esc(r.resumen)}</p>`;
     if (r.opcion) rh += `<p class="note">Caudales previstos: ${Object.entries(r.opcion.caudales_Ls).map(([k, v]) => `${k} ${f(v, 1)} L/s`).join(' · ')} · ${f(r.opcion.P_elec_kW, 1)} kW</p>`;
     if (r.estado === 'propuesta' && r.comando) rh += `<div class="row"><button class="primary" id="vivo-aplicar">Aplicar en el activo (rol OPERADOR)</button></div>`;
     if (r.respuesta_activo) rh += `<p class="note">Respuesta del activo: ${esc(r.respuesta_activo)}</p>`;
+    if (r.estado === 'vigente' || r.nota) rh += `<p class="note">${esc(r.nota || 'La configuración actual ya es la recomendada: no hay nada que aplicar.')}</p>`;
     if (r.motivo_suspension) rh += `<p class="st bad">Suspendida: ${esc(r.motivo_suspension)}</p>`;
     rh += `<p class="note">${esc(r.aviso || '')}</p>`;
   }

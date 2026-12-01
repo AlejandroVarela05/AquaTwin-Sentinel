@@ -159,7 +159,134 @@ Probado en macOS 27 (Apple Silicon) con Python 3.11.5. Requisitos mínimos obser
 | MAQ | `maqueta/`, `live/maqueta.py`, `frontend/maqueta.html` | `test_maqueta_glb_ids_y_tags_coinciden` |
 | DEP | `Dockerfile`, `docker-compose*.yml`, `scripts/*.sh` | `docs/evidencias/*` |
 
-## 3.12 Riesgos técnicos y mitigación
+## 3.12 Modelo de datos
+
+| Almacén | Formato | Esquema | Retención propuesta | Quién escribe / lee |
+|---|---|---|---|---|
+| Lago en bruto | JSON Lines, un fichero por día UTC (`data/lake/raw/AAAA-MM-DD.jsonl`) | `{t_recv, topic, payload (texto tal cual), estado: aceptado/rechazado, motivo?}` | 2 años (medido: 279 B por mensaje → ≈ 0,33 GB/día sin comprimir; ≈ 20 veces menos con gzip) | Conector / reprocesado, auditoría |
+| Histórico procesado | SQLite en modo WAL (`historico.sqlite`), índice (tag, t) | `lecturas(tag, t, v, q_origen, q, motivo, t_recv, seq, retrasado)` | 1 año en línea; después se agrega a medias de 1 min | Gemelo / API `/api/vivo/historico` |
+| Auditoría | JSON Lines (`auditoria.jsonl`) | `{t, tipo: recomendacion/comando/respuesta_activo, usuario, id, …}` | Toda la vida del sistema | Gemelo / API `/api/vivo/auditoria` |
+| Calibración vigente | YAML versionado (`model/calibracion_activo.yaml`) | `parametros{rugosidad_mm, factor_altura_P1, p_tobera_m}, sigma_modelo{tag}, validacion_resumen` | Una versión por campaña (Git) | Campaña / gemelo |
+| Catálogo de tags | YAML versionado | `{id, clase, tipo, descripcion, unidad, rango, sigma_rel, sigma_abs, elemento, equipo, variable_modelo}` | — | Todos |
+| Parámetros del modelo | YAML con procedencia | `{valor, unidad, clase A/B/C, data_id, fuente_id, nota}` | — | Generador del .inp |
+| Estado en memoria | Diccionarios Python (foto) | `actual[tag] = {v, t, q_origen, q, motivo, t_recv, unidad}` + residuos, diagnóstico, alertas, recomendación | Volátil (se reconstruye en ≤ 2 s con los retenidos) | Ciclo / API |
+
+**Claves y unicidad.** Una lectura se identifica por (tag, t de origen). Los duplicados QoS 1 se toleran en el histórico (mismo valor), y el estado actual solo avanza si `t` es posterior.
+
+## 3.13 Máquinas de estados
+
+**Recomendación (SRV-3):**
+
+```
+           evento (disparo/fuga)                       operador (token OPERADOR)          respuesta del activo
+[ninguna] ─────────────────────► [propuesta] ─────────────────────────────► [enviada] ──► EJECUTADO ──► [aplicada]
+                                     │ activo offline / datos BAD                     └──► RECHAZADO ──► [rechazada_por_el_activo]
+                                     └──────────────► [suspendida]
+                 la configuración actual ya es la recomendada ──► [vigente] (no se vuelve a proponer)
+                 el evento desaparece ──► se retira (salvo «aplicada», que queda como registro)
+```
+
+**Calidad de una señal:** `GOOD → UNCERTAIN` (marca temporal en el futuro, posible congelado) `→ BAD` (sin señal, fuera de rango, obsoleta, activo desconectado). Vuelve a GOOD en cuanto llega un dato válido y reciente. La calidad de origen nunca se mejora.
+
+**Activo (visto desde el gemelo):** `desconocido → online` (mensaje retenido de nacimiento) `→ offline` (testamento MQTT o parada ordenada) `→ online`.
+
+**Alerta:** `activa → resuelta` (cuando su condición desaparece), con una entrada en el historial en cada transición.
+
+## 3.14 Algoritmo del ciclo del gemelo (cada 2 s)
+
+1. **Foto de calidad vigente:** a cada señal se le aplica la obsolescencia (sin dato en 6 s → BAD) y, si el activo está offline, BAD.
+2. **Configuración operativa** a partir de los estados (YS, ZS-VA, ZS-VS, ZT-VE). Si falta alguno o es BAD → «configuración desconocida»: no hay diagnóstico.
+3. **Valor esperado:** `Hidraulica.estado(configuración, física calibrada)` (EPANET; caché por configuración).
+4. **Residuo** por señal GOOD: r = (y − ŷ) / √(σ²_instrumento + σ²_modelo). **EWMA** z ← λ·r + (1 − λ)·z, con λ = 0,2.
+5. **Detección:** max|z| > h = 2 durante 4 ciclos seguidos (8 s).
+   - Con ruido blanco, la desviación típica de z es √(λ/(2 − λ)) = 0,33. El umbral equivale a ≈ 6 desviaciones: falsa alarma despreciable.
+   - Un sesgo de 1 σ se detecta en ~3-4 ciclos.
+6. **Diagnóstico** (prioridad):
+   1. alarmas del propio activo (disparo);
+   2. calidad del dato (señal no fiable);
+   3. si hay detección: firma con similitud coseno ≥ 0,7 frente a las firmas simuladas para la configuración actual, regla de «un solo sensor» (residuo > 3 veces el del siguiente) o «indeterminado».
+7. **Estimaciones** solo si el diagnóstico lo pide: área y caudal de fuga (búsqueda 1D con EPANET); altura relativa de P1.
+8. **Servicios:**
+   - alertas por destinatario;
+   - recomendación en un hilo aparte (no bloquea el ciclo) cuando cambia la clave (evento + configuración).
+
+Presupuesto de tiempo medido en el equipo de desarrollo (Apple M1):
+
+| Paso | Tiempo |
+|---|---|
+| Ingesta de 27 mensajes | 0,5 ms (mediana) |
+| Ciclo con la configuración en caché | 1,2 ms (mediana); 10,4 ms (máximo) |
+| Cálculo EPANET sin caché | 9,1 ms |
+| Recomendación (14 opciones) | 0,81 s |
+
+Holgura frente al periodo de 2 s: más de 2 órdenes de magnitud.
+
+**Parámetros elegidos y por qué:**
+- λ = 0,2 con 4 ciclos: equilibrio entre retardo (~8-10 s) y robustez frente a picos aislados.
+- σ_modelo = RMSE de validación de M-HID: el modelo calibrado se «cree» tanto como se ha validado.
+- 15 muestras para «congelado» (30 s): con ruido de instrumento real, 15 lecturas idénticas son prácticamente imposibles, salvo en el mínimo de escala, que se excluye.
+
+Se revisan cada semestre (documento 8).
+
+## 3.15 Tolerancia a fallos y gestión de errores
+
+| Fallo | Detección | Respuesta del sistema | Prueba |
+|---|---|---|---|
+| Mensaje mal formado o tag desconocido | Validación V/Q/K | Se guarda como «rechazado» en el lago y no se procesa; el conector sigue | `test_vqk_*`, `test_lago_*` |
+| Excepción al procesar un mensaje | `try` en el conector | Se registra y se descarta ese mensaje | Diseño |
+| Excepción en el ciclo o en la recomendación | `try` en el bucle o en el hilo | Se registra; el ciclo siguiente continúa | Diseño |
+| Caída del activo | LWT / obsolescencia | Todo BAD, recomendaciones suspendidas, alerta CRÍTICA | E2E-05 |
+| Caída del bróker | Desconexión de paho | Reconexión con espera creciente (1-30 s); sesión persistente | Diseño (paho) |
+| Caída del gemelo | Ausencia del proceso | Al reiniciar: estados retenidos en ≤ 2 s; el histórico persiste en disco | E2E (reinicios) |
+| Comando sin respuesta | Estado «enviado» sin ACK | Se muestra; nada se reintenta automáticamente (decisión de seguridad) | Diseño |
+| Comando inseguro | Enclavamientos del activo | RECHAZADO con motivo | `test_enclavamientos_del_activo` |
+| Calibración que no cumple criterios | Campaña | No se despliega; se mantiene la anterior | Procedimiento (doc. 8) |
+| Reloj desincronizado | Desfase > 2 s | UNCERTAIN | `test_calidad_*` |
+
+## 3.16 Diseño de seguridad (modelo de amenazas simplificado)
+
+| Activo a proteger | Amenaza | Mitigación implementada | Pendiente (producción) |
+|---|---|---|---|
+| Canal de comandos | Un tercero publica un comando | Solo la cuenta `gemelo` puede publicar en `comandos/solicitud` (ACL); la API exige el rol OPERADOR; enclavamientos en el activo | Segmentación de red OT/IT; firma de comandos |
+| Datos de proceso | Escucha o alteración en tránsito | TLS en 8883 (obligatorio en producción) | Certificados de la PKI corporativa; mTLS |
+| Credenciales | Robo o filtración | Hash Argon2 en el bróker; secretos fuera de Git; permisos 600; tokens por rol | Gestor de secretos; rotación semestral |
+| Confidencialidad entre cuentas | Una cuenta lee lo que no debe | ACL de suscripción, entrega y retenidos (fuga de amqtt corregida) | Repetir `prueba_broker_acl.py` en cada cambio |
+| Disponibilidad | Saturación del bróker | Mínimo privilegio; volumen bajo (13,5 msg/s) | Límites de tasa; Mosquitto/EMQX |
+| Trazabilidad | Negación de una acción | Auditoría con usuario, hora y respuesta del activo | Registro inmutable centralizado |
+
+Referencia de buenas prácticas: familia IEC 62443 (vista en la asignatura). **No** afirmamos conformidad con ella.
+
+## 3.17 Configuración y entornos
+
+| Variable | Valor por defecto | Efecto |
+|---|---|---|
+| `AQUATWIN_ENTORNO` | `desarrollo` | `produccion`: TLS obligatorio y lectura de la API con token |
+| `AQUATWIN_VIVO` | `0` | `1`: arranca el conector y el ciclo del gemelo con la API |
+| `MQTT_HOST`, `MQTT_PORT`, `MQTT_TLS`, `MQTT_CA` | `127.0.0.1`, 1883/8883, 0/1 | Conexión al bróker |
+| `MQTT_BIND`, `MQTT_PORT_TLS` | `127.0.0.1`, 8883 | Escucha del bróker |
+| `PORT`, `PORT_ACTIVO` | 8765, 8766 | Puertos HTTP |
+| `AQUATWIN_SECRETOS`, `AQUATWIN_LAGO` | `config/secretos`, `data/lake` | Rutas de secretos y datos |
+| `AQUABOT_LLM` | `0` | `1`: reformulación opcional con un LLM (cifras verificadas) |
+
+## 3.18 Despliegue físico propuesto para una planta real y relación con los estándares
+
+| Nivel Purdue / ISA-95 | Elemento en una planta real | En el prototipo |
+|---|---|---|
+| 0 Proceso | Bombas, válvulas, toboganes, vaso | Física en EPANET con la verdad oculta |
+| 1 Instrumentación y control | Transmisores 4-20 mA, contactores, relés de protección | Instrumentos simulados (ruido, fallos) |
+| 2 Supervisión | PLC de la sala de bombas + pasarela OPC UA → MQTT | `simulador/servicio.py` (publica y ejecuta con enclavamientos) |
+| 3 Operaciones | Bróker en la DMZ industrial + gemelo | `broker/` + gemelo (`api`, `live`) |
+| 4 Empresa | Dirección, mantenimiento (GMAO), informes | Dashboard, informes, economía |
+
+**Relación con ISO 23247-1** (marco de gemelo digital para fabricación, citado en la guía docente), por analogía de entidades:
+- elementos observables → la zona de toboganes;
+- entidad de comunicación con dispositivos (recogida de datos y control de dispositivos) → activo, bróker y conector;
+- entidad núcleo del gemelo (sincronización, modelado, analítica) → lago, M-HID, M-DIAG, M-DEC;
+- entidad de usuario → dashboard, AquaBot y API con roles.
+
+**RAMI 4.0 / AAS:** la maqueta (`estructura.yaml`) contiene la información típica de los submodelos de una *Asset Administration Shell*: placa de características (fabricante, modelo, nº de serie), datos técnicos (curva, rango) y datos operativos (tags). Exportarla al formato AAS sería el paso natural para interoperar en un espacio de datos industrial (evolución propuesta, **no implementada**).
+
+## 3.19 Riesgos técnicos y mitigación
 
 | Riesgo | Mitigación |
 |---|---|

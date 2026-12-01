@@ -39,7 +39,6 @@ def main() -> None:
     print("validación de M-BOMBA con el catálogo y maqueta digital", flush=True)
     from aquatwin import pump_model
     pump_model.guardar()
-    import subprocess
     subprocess.run([sys.executable, str(ROOT / "maqueta" / "generar_maqueta.py")], check=True)
     # M-HID se calibra con el sistema en marcha: scripts/campana_calibracion.py (no forma parte de este lote)
     m = build_manifest()

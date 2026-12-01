@@ -4,13 +4,13 @@
   "version_aquatwin": "1.0.0",
   "hash_parametros": "a2069e118f390066",
   "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
-  "commit_git": "sin-commit-modificado",
-  "fecha_ejecucion": "2026-11-26T16:44:02+01:00",
+  "commit_git": "eb165c6-modificado",
+  "fecha_ejecucion": "2026-12-01T10:47:34+01:00",
   "escenarios": {
     "S00": {
       "estado": "EJECUTADO",
       "pregunta": "¿Cumple el diseño del caso bajo su condición de referencia?",
-      "fecha": "2026-11-26T16:41:25+01:00",
+      "fecha": "2026-12-01T10:44:52+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -37,7 +37,7 @@
     "S01": {
       "estado": "EJECUTADO",
       "pregunta": "Degradación progresiva de P1: ¿la detectamos antes del fallo funcional y del fallo total?",
-      "fecha": "2026-11-26T16:41:29+01:00",
+      "fecha": "2026-12-01T10:44:56+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -55,7 +55,7 @@
     "S02": {
       "estado": "EJECUTADO",
       "pregunta": "Avería de P1 a las 14:00 sin respuesta: ¿qué caudal y presión quedan?",
-      "fecha": "2026-11-26T16:41:26+01:00",
+      "fecha": "2026-12-01T10:44:53+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -82,7 +82,7 @@
     "S03": {
       "estado": "EJECUTADO",
       "pregunta": "Respaldo con P2: ¿qué combinación de toboganes es admisible según el modelo?",
-      "fecha": "2026-11-26T16:41:27+01:00",
+      "fecha": "2026-12-01T10:44:54+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -110,7 +110,7 @@
     "S04": {
       "estado": "EJECUTADO",
       "pregunta": "Rotura en la zanja del ramal A (13:00): ¿qué zona pierde capacidad y cómo se aísla?",
-      "fecha": "2026-11-26T16:41:27+01:00",
+      "fecha": "2026-12-01T10:44:54+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -137,7 +137,7 @@
     "S05": {
       "estado": "EJECUTADO",
       "pregunta": "Fallos encadenados: P1 degradada (−8 % altura) + fuga de 6 cm² a las 13:00 + sesgo +10 % en FT-B desde las 12:00",
-      "fecha": "2026-11-26T16:41:29+01:00",
+      "fecha": "2026-12-01T10:44:56+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -164,7 +164,7 @@
     "S06": {
       "estado": "EJECUTADO",
       "pregunta": "Balance volumétrico del vaso: pérdidas, reposición y nivel; ¿es válida la hipótesis de carga constante?",
-      "fecha": "2026-11-26T16:41:31+01:00",
+      "fecha": "2026-12-01T10:44:58+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -190,7 +190,7 @@
     "S07": {
       "estado": "EJECUTADO",
       "pregunta": "Demanda alternativa: ¿qué margen hidráulico y energético tienen otras combinaciones y horarios?",
-      "fecha": "2026-11-26T16:41:43+01:00",
+      "fecha": "2026-12-01T10:45:11+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -216,7 +216,7 @@
     "S08": {
       "estado": "EJECUTADO",
       "pregunta": "Sensor averiado: ¿cuándo deja de ser fiable una recomendación?",
-      "fecha": "2026-11-26T16:41:43+01:00",
+      "fecha": "2026-12-01T10:45:12+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
@@ -240,7 +240,7 @@
     "S09": {
       "estado": "EJECUTADO",
       "pregunta": "Mejoras técnicas: reserva igual a P1 (B), ramal B en DN200 (C), variador en P1 (D)",
-      "fecha": "2026-11-26T16:43:41+01:00",
+      "fecha": "2026-12-01T10:47:11+01:00",
       "hash_parametros": "a2069e118f390066",
       "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
       "ficheros": [
