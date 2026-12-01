@@ -1,12 +1,12 @@
 # Pendientes (no completados o que requieren a las personas)
 
-Actualizado el 30/11/2026, tras contrastar la entrega con la **rúbrica oficial** (`Rubrica_proyecto_gemelo_digital_UIE.pdf`).
+Actualizado el 01/12/2026, tras contrastar la entrega con la **rúbrica oficial** (`Rubrica_proyecto_gemelo_digital_UIE.pdf`).
 
 | # | Pendiente | Criterio de la rúbrica | Responsable | Bloquea |
 |---|---|---|---|---|
 | 1 | **Probar el despliegue en otro ordenador**: clonar, `QUICKSTART.md`, `./scripts/arrancar_todo.sh`, `pytest` y la E2E. Anotar SO, fecha y resultado en `docs/evidencias/despliegue_otra_maquina.txt` y cambiar REQ-32 de `PENDIENTE-OTRA-MAQUINA` a esa evidencia en `docs/cap7/requisitos.yaml` | Condición mínima 4; A7 | [Integrante 2] | **Sí** (si falta, A7 y criterios relacionados no pasan de Suficiente) |
-| 2 | **Inicializar Git** y subir al repositorio del curso; commits pequeños a partir de ahora. No fabricar un historial falso | A7 (historial significativo) | Ambos | No, pero penaliza A7 |
-| 3 | **Construir y arrancar con Docker** en un equipo que lo tenga: `docker compose build && docker compose run --rm gemelo python scripts/configurar_credenciales.py --tls && docker compose up -d`. Registrar el resultado. Hoy está escrito pero **no probado** | A7 (contenedores, orquestación) | [Integrante 1] | No |
+| 2 | **Subir el repositorio Git** (ya inicializado, con commits desde el 01/12/2026) a GitHub o al repositorio del curso. Al subirlo a GitHub, la integración continua (`.github/workflows/ci.yml`) prueba el sistema en **otra máquina Linux** en cada push: guardad el enlace a la ejecución verde como evidencia de REQ-32 | A7, condición 4 | Ambos | Recomendado |
+| 3 | ~~Construir y arrancar con Docker~~ **Hecho el 01/12/2026** (Linux ARM64, desarrollo y producción con TLS; `docs/evidencias/docker_linux.txt`) | A7 | — | — |
 | 4 | **Conseguir la Guía para la construcción de un gemelo digital** (capítulo 7; anexos 10.1, 10.2 y 10.4) y adaptar las fichas REQ, las fichas de interfaz, la estructura del documento y la escala de madurez 0-5 si difieren de las nuestras | A2, A4, A9, B4 | Ambos | No, pero puede afectar a la nota |
 | 5 | **Contrastar el CONOPS con alguien ajeno** (plantilla en `docs/cap7/01_CONOPS.md` § 1.10) | A1 (Sobresaliente) | Ambos | No |
 | 6 | Pasar `docs/PROCEDENCIA_IA.md` a la plantilla oficial de declaración responsable y firmarla | Contrato, AE03 | Ambos | **Sí** |

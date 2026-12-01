@@ -147,7 +147,7 @@ requisitos:
   - {id: REQ-29, cap: CAP-07, comp: [DEP], prio: I, metodo: N,
      texto: "El sistema completo se levanta con una sola orden (scripts/arrancar_todo.sh o docker compose up) y se para de forma ordenada.",
      criterio: "Tres servicios en marcha y /api/health con gemelo_vivo.activo = online",
-     pruebas: ["E2E-01", "docs/evidencias/despliegue_limpio.txt"]}
+     pruebas: ["E2E-01", "docs/evidencias/despliegue_limpio.txt", "docs/evidencias/docker_linux.txt"]}
   - {id: REQ-30, cap: CAP-07, comp: [DEP], prio: I, metodo: N,
      texto: "Existen procedimientos probados de copia de seguridad y restauración del lago, el histórico y la calibración.",
      criterio: "Copia con SHA-256 verificada y restauración con el mismo número de lecturas",
@@ -158,5 +158,5 @@ requisitos:
      pruebas: ["test_m_hid_calibrado_cumple_criterios_en_validacion_independiente"]}
   - {id: REQ-32, cap: CAP-07, comp: [DEP], prio: D, metodo: N,
      texto: "El despliegue funciona en una máquina distinta de la de desarrollo.",
-     criterio: "Clonado limpio + arranque + pruebas en otra máquina",
-     pruebas: ["PENDIENTE-OTRA-MAQUINA"]}
+     criterio: "Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio)",
+     pruebas: ["docs/evidencias/docker_linux.txt", "PENDIENTE-OTRA-MAQUINA"]}

@@ -59,7 +59,7 @@ Generada desde estos resultados: **31 de 32 requisitos cumplen y 1 queda sin ver
 ## 7. Limitaciones de las pruebas
 
 - No hay datos reales de la instalación: el activo es un simulador y los únicos datos reales son los del catálogo del fabricante.
-- Docker no está probado.
+- Docker: probado en Linux ARM64 en la misma máquina física (ver § 8); no en otro ordenador.
 - No se ha probado en Windows ni en Linux.
 - No hay pruebas de carga.
 - Los tiempos de la E2E dependen del periodo de 2 s y de las constantes aceleradas del simulador.

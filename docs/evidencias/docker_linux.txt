@@ -1,0 +1,19 @@
+# Evidencia REQ-29/REQ-32 (parcial) · 2026-12-01T10:33:37Z · Docker Desktop 29.8.0, contenedores Linux 7.0.12-linuxkit aarch64, Python 3.11 (python:3.11-slim)
+# Entorno distinto del de desarrollo (Linux ARM64 frente a macOS), en la MISMA máquina física: no sustituye la prueba en otro ordenador.
+
+== Construcción: docker compose build -> aquatwin-sentinel:1.1 (exit 0)
+   Hallazgos y correcciones:
+   1) WNTR 1.5.0 no tiene rueda para Linux ARM64 -> se compila (g++).
+   2) WNTR solo trae libepanet para Linux x86-64 -> compilamos EPANET 2.2 (OpenWaterAnalytics v2.2, SHA-256 0deffd03…b1b) -> versión 20200 comprobada en la construcción.
+   3) EPANET (Linux) escribe temporales en el directorio de trabajo -> /app propiedad del usuario sin privilegios.
+   4) Carrera entre hilos en EPANET: sin cerrojo, 1 de 3 ejecuciones completas abortaba (exit 134) en runner._run desde el hilo de recomendación -> cerrojo global en runner.run.
+   5) El procedimiento documentado («compose run … configurar_credenciales») fallaba (el bróker no arranca sin credenciales) -> el bróker las genera al arrancar.
+
+== Pruebas dentro del contenedor (usuario aquatwin, no root): 105 passed, 3 ejecuciones seguidas sin fallos
+== docker compose up -d (desarrollo): broker healthy, activo online, gemelo conectado
+   prueba_broker_acl.py contra los contenedores: 7/7 OK
+   prueba_extremo_a_extremo.py contra los contenedores: 7/7 OK (docs/evidencias/e2e_resultados_docker.json)
+== docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d (producción)
+   salud: entorno=produccion, MQTT_TLS=1, conector conectado, activo online (MQTT sobre TLS entre contenedores)
+   GET /api/vivo/estado sin token -> 401 · con token LECTOR -> 200
+   Puertos en el host: 1883 cerrado · 8883 abierto (TLS) · 8766 (panel del activo) cerrado

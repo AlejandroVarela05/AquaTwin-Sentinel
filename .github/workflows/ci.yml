@@ -64,7 +64,6 @@ jobs:
       - name: Construir y levantar con Docker Compose
         run: |
           docker compose build
-          docker compose run --rm gemelo python scripts/configurar_credenciales.py --tls
           docker compose up -d
           for i in $(seq 1 60); do curl -fs http://127.0.0.1:8765/api/health | grep -q '"activo":"online"' && break; sleep 2; done
           curl -fs http://127.0.0.1:8765/api/health

@@ -1,5 +1,6 @@
 # Orquestación del sistema completo: docker compose up -d   (procedimientos en docs/cap7/07_DESPLIEGUE_Y_OPERACION.md)
-# Antes de la primera vez: docker compose run --rm gemelo python scripts/configurar_credenciales.py --tls
+# La primera vez, el bróker genera las credenciales y los certificados de pruebas en el volumen «secretos»
+# (scripts/configurar_credenciales.py es idempotente); activo y gemelo esperan a que el bróker esté sano.
 # Entorno de DESARROLLO por defecto. Producción: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 name: aquatwin
 x-comun: &comun
@@ -16,7 +17,7 @@ x-comun: &comun
 services:
   broker:
     <<: *comun
-    command: ["python", "broker/broker.py"]
+    command: ["sh", "-c", "python scripts/configurar_credenciales.py --tls && exec python broker/broker.py"]
     environment: {<<: *env, MQTT_BIND: 0.0.0.0}
     ports: ["127.0.0.1:1883:1883", "127.0.0.1:8883:8883"]
     healthcheck: {test: ["CMD", "nc", "-z", "127.0.0.1", "1883"], interval: 5s, retries: 10}

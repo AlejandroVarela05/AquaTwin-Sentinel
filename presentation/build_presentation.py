@@ -340,7 +340,7 @@ for k, (h, b) in enumerate(pr):
     card(s, 9.6, 1.75 + k * 1.62, 3.15, 1.45)
     text(s, 9.75, 1.82 + k * 1.62, 2.9, 1.35, [({"t": h, "b": True, "s": 15, "c": NAVY},), b], size=12)
 foot(s, "docs/cap7/03_DOCUMENTO_DISENO.md (principios, componentes, flujos, alternativas descartadas) · docs/cap7/04 (interfaces, V/Q/K).")
-notes(s, "Integrante 2", "Elegimos MQTT por su testamento y su QoS; OPC UA sería la opción para un PLC real y solo cambiaría el conector. Sin Docker en la máquina, probamos con scripts; el compose está escrito pero no construido.")
+notes(s, "Integrante 2", "Elegimos MQTT por su testamento y su QoS; OPC UA sería la opción para un PLC real y solo cambiaría el conector. Llevarlo a contenedores Linux destapó una carrera entre hilos en EPANET que podía tumbar el gemelo: la corregimos con un cerrojo y lo probamos 3 veces.")
 
 # 15 · modelos validados
 s = prs.slides.add_slide(BLANK); bg(s, WHITE)

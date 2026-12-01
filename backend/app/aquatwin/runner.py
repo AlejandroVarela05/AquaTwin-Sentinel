@@ -9,6 +9,7 @@ from __future__ import annotations
 import ctypes
 import re
 import tempfile
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -62,8 +63,20 @@ def parse_report(rpt: Path) -> tuple[list[str], list[str]]:
     return warnings, errors
 
 
+# El toolkit de EPANET 2.2 que usamos (API heredada EN*, un proyecto global por biblioteca) NO admite llamadas
+# simultáneas desde varios hilos. En el gemelo en vivo coinciden el ciclo, el hilo de recomendación y la API:
+# serializamos cada ejecución completa (también protege los ficheros temporales del directorio de trabajo).
+# Detectado al ejecutar las pruebas en Linux ARM64 (Docker), donde la carrera abortaba el proceso.
+_EPANET_LOCK = threading.RLock()
+
+
 def run(p: Params, cfg: ScenarioConfig, workdir: Path | None = None, keep: bool = True) -> RunResult:
-    """Genera el .inp del escenario, lo ejecuta con EPANET 2.2 y devuelve tablas de resultados."""
+    """Genera el .inp del escenario, lo ejecuta con EPANET 2.2 y devuelve tablas de resultados (un hilo cada vez)."""
+    with _EPANET_LOCK:
+        return _run(p, cfg, workdir, keep)
+
+
+def _run(p: Params, cfg: ScenarioConfig, workdir: Path | None = None, keep: bool = True) -> RunResult:
     workdir = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="aquatwin_"))
     workdir.mkdir(parents=True, exist_ok=True)
     inp, rpt, out = workdir / f"{cfg.scenario_id}.inp", workdir / f"{cfg.scenario_id}.rpt", workdir / f"{cfg.scenario_id}.out"

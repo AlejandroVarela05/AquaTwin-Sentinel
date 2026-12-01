@@ -14,7 +14,7 @@
 - **Despliegue:**
   - scripts de arranque, parada, copia y restauración (probados);
   - entornos de desarrollo y producción;
-  - Docker Compose (escrito, **no probado**).
+  - Docker Compose **probado** en contenedores Linux ARM64: 105 pruebas dentro del contenedor, E2E 7/7, producción con TLS (`docs/evidencias/docker_linux.txt`).
 - **Documentación técnica del capítulo 7** (`docs/cap7/`, PDF de 43 pp.):
   - CONOPS con OV-1, 32 requisitos con trazabilidad generada, diseño, interfaces y catálogo de tags;
   - maqueta, fichas de modelo, despliegue, V&V y sostenimiento, glosario.

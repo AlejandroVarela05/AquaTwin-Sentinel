@@ -20,8 +20,8 @@ La matriz completa (método, lugar, criterio, evidencias y resultado de los 32 r
 | Requisito | Situación | Causa | Acción propuesta | Responsable | Plazo |
 |---|---|---|---|---|---|
 | REQ-32 Despliegue en otra máquina | NO VERIFICADO | Solo hemos tenido una máquina. El despliegue limpio en otra carpeta funciona, pero no descarta diferencias de sistema operativo | Clonar en el portátil del otro integrante (o en Linux/Windows), seguir `QUICKSTART.md` y registrar el resultado | [Integrante 2] | Antes de la defensa |
-| (A7) Contenedores | Escritos, **no construidos** | Sin Docker en la máquina de desarrollo | `docker compose build && docker compose up -d` en una máquina con Docker; registrar el resultado | [Integrante 1] | Antes de la defensa |
-| (A7) Historial de versiones | Sin historial | El asistente no hace commits sin autorización | Inicializar Git y subir al repositorio del curso; no reescribir un historial ficticio | Equipo | Inmediato |
+| (A7) Contenedores | **Probados** en Linux ARM64 (01/12/2026) | — | Repetir en la CI de GitHub (x86-64) al subir el repositorio | [Integrante 1] | Al subir |
+| (A7) Historial de versiones | Desde el 01/12/2026 (antes, sin versionar) | El desarrollo inicial no se versionó | Mantener commits pequeños; no reescribir un historial ficticio | Equipo | Continuo |
 | REQ-06 Validación de M-HID | CUMPLE, pero frente al **simulador** | No hay instalación real | Si se consiguen datos de una instalación real: repetir la campaña (`campana_calibracion.py` admite cualquier fuente que publique el mismo catálogo) | — | Fuera del alcance académico |
 | Contraste del CONOPS | Pendiente | Requiere a una persona ajena | Entrevista breve (plantilla en CONOPS § 1.10) | Equipo | Antes de la entrega |
 

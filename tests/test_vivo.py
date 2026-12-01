@@ -254,3 +254,27 @@ def test_aquabot_responde_sobre_el_estado_en_vivo_con_cita(par):
     assert "fuga" in r["respuesta"].lower() and "L/s" in r["respuesta"]
     sin = answer("¿Qué está pasando ahora?", vivo_disponible=False)
     assert sin["estado"] == "SIN_DATOS"
+
+
+def test_epanet_admite_llamadas_concurrentes_desde_varios_hilos():
+    """Ciclo, recomendación y API llaman a EPANET a la vez: no debe abortar ni mezclar resultados."""
+    import threading
+    from aquatwin.live.hydro import Fisica, Hidraulica, Operacion
+    from aquatwin.params import load_params
+    ref = Hidraulica(load_params()).estado(Operacion(), Fisica(fuga_cm2=7.0))["Q_fuga"]
+    errores, res = [], []
+
+    def tarea():
+        try:
+            h = Hidraulica(load_params())
+            for a in (3.0, 7.0, 11.0):
+                res.append((a, h.estado(Operacion(), Fisica(fuga_cm2=a))["Q_fuga"]))
+        except Exception as e:  # noqa: BLE001
+            errores.append(e)
+    hs = [threading.Thread(target=tarea) for _ in range(6)]
+    for h in hs:
+        h.start()
+    for h in hs:
+        h.join()
+    assert not errores and len(res) == 18
+    assert all(abs(q - ref) < 1e-9 for a, q in res if a == 7.0)

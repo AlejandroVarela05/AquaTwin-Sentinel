@@ -13,7 +13,10 @@
 | `tests/` | Pruebas automáticas (pytest) |
 | `docs/cap7/` | Esta documentación técnica |
 
-**Control de versiones: PENDIENTE.** La rúbrica pide historial significativo desde el inicio. El repositorio **no** tiene commits: el asistente no hace commits sin permiso expreso del equipo. Que el historial no refleje el desarrollo es una limitación real que declaramos en lugar de simularla. Recomendación: inicializar Git ya, con un primer commit del estado actual y commits pequeños a partir de ahí (ver PENDIENTES).
+**Control de versiones:** repositorio Git con historial **desde el 01/12/2026**.
+- El primer commit recoge el estado del prototipo tras su desarrollo (26-30/11), que no se había versionado. **No reconstruimos un historial ficticio.**
+- Desde ese commit, cada corrección va en un commit propio con su motivo.
+- Integración continua en `.github/workflows/ci.yml`: pruebas, sistema completo + E2E + seguridad del bróker, e imagen Docker, en un *runner* Linux en cada push.
 
 ## 7.2 Entornos
 
@@ -31,13 +34,26 @@ Una imagen (`Dockerfile`, Python 3.11-slim, usuario sin privilegios) y tres serv
 
 ```bash
 docker compose build
-docker compose run --rm gemelo python scripts/configurar_credenciales.py --tls   # solo la primera vez
 docker compose up -d
 docker compose ps
 docker compose down          # parada (los volúmenes se conservan)
 ```
 
-**Estado de verificación:** en la máquina de desarrollo no hay Docker instalado, así que **la imagen y el compose no se han construido ni probado**. Lo declaramos en la matriz de verificación. El despliegue que sí está probado es el de los scripts sin contenedores (§ 7.4), que ejecutan exactamente los mismos procesos.
+**Estado de verificación (01/12/2026, `docs/evidencias/docker_linux.txt`):** probado con Docker Desktop en contenedores **Linux ARM64**:
+- la imagen se construye;
+- **105 pruebas pasan dentro del contenedor** con un usuario sin privilegios (3 ejecuciones seguidas);
+- `docker compose up -d` deja el bróker sano, el activo en línea y el gemelo conectado;
+- **la prueba de seguridad (7/7) y la E2E (7/7) pasan contra los contenedores**;
+- con la superposición de producción, el MQTT va cifrado entre contenedores, la API exige token para leer (401 sin él) y no se exponen ni 1883 ni el panel del activo.
+
+Llevarlo a Linux destapó cinco problemas reales, todos corregidos:
+1. WNTR no tiene rueda para ARM64.
+2. Tampoco trae la biblioteca EPANET para ARM64: la compilamos desde el código oficial con SHA-256 fijado.
+3. EPANET escribe temporales en el directorio de trabajo.
+4. Había una **carrera entre hilos** en EPANET que podía abortar el gemelo (1 de 3 ejecuciones sin cerrojo).
+5. El procedimiento de credenciales tenía un círculo vicioso con el bróker.
+
+Es la misma máquina física: la prueba en otro ordenador sigue pendiente (§ 7.5).
 
 ## 7.4 Procedimientos (probados en la máquina de desarrollo)
 

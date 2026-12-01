@@ -17,7 +17,7 @@ Fuentes leídas íntegramente (texto extraído en `research/_textos_fuentes_doce
 | A4 Interfaces y calidad del dato | 8 % | `docs/cap7/04*` | CUMPLE |
 | A5 Maqueta digital | 5 % | `maqueta/`, `docs/cap7/05*` | CUMPLE |
 | A6 Modelos | 12 % | `docs/cap7/06*`, `results/validacion_modelos/` | CUMPLE (M-HID frente a simulador) |
-| A7 Código y despliegue | 5 % | `Dockerfile`, `docker-compose*.yml`, `scripts/` | PARCIAL (Docker no probado, sin Git) |
+| A7 Código y despliegue | 5 % | `Dockerfile`, `docker-compose*.yml`, `scripts/` | CUMPLE en la misma máquina (Docker Linux probado, Git con historial desde el 01/12, CI escrita); falta otro ordenador |
 | A8 V&V y sostenimiento | 3 % | `docs/cap7/08*` | CUMPLE |
 | A9 Calidad formal | 3 % | `reports/DOCUMENTACION_TECNICA.pdf` | CUMPLE (plantilla 10.4 desconocida) |
 | B1-B5 Exposición y demo (15 min) | 40 % | `presentation/` | PREPARADO (requiere ensayo) |
