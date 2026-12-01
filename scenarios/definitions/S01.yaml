@@ -1,0 +1,9 @@
+scenario_id: S01
+pregunta: ¿Detectamos la degradación de P1 antes del fallo funcional?
+variable: 'Factor de altura de P1: 1 - 0,004·día (hipótesis C); rendimiento 1 - 0,6·(1
+  - factor)'
+modo: 45 estados estacionarios diarios + sensores 1 min
+evento: fallo total supuesto el día 45
+semilla: 7000+día; calibración M1 8000-8029
+funcion: aquatwin.scenarios_extra.s01
+salidas: results/S01/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

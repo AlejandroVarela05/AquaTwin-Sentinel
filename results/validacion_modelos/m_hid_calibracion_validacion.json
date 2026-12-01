@@ -1,0 +1,409 @@
+{
+  "aviso": "Datos del ACTIVO SIMULADO recibidos por MQTT (sintéticos), no medidas de campo.",
+  "criterios_aceptacion_RMSE": {
+    "caudal_tobogan_Ls": 1.0,
+    "caudal_total_Ls": 2.0,
+    "presion_m": 0.5,
+    "potencia_kW": 1.0
+  },
+  "configuraciones": {
+    "calibracion|P1|A+B+C": {
+      "grupo": "calibracion",
+      "bombas": [
+        "P1"
+      ],
+      "toboganes": [
+        "TBG-A",
+        "TBG-B",
+        "TBG-C"
+      ],
+      "n_muestras_por_tag": {
+        "FT-TOT": 15,
+        "FT-A": 15,
+        "FT-B": 15,
+        "FT-C": 15,
+        "PT-HDR": 15,
+        "PT-A": 15,
+        "PT-B": 15,
+        "PT-C": 15,
+        "JT-P1": 15,
+        "JT-P2": 15
+      }
+    },
+    "calibracion|P1|A+C": {
+      "grupo": "calibracion",
+      "bombas": [
+        "P1"
+      ],
+      "toboganes": [
+        "TBG-A",
+        "TBG-C"
+      ],
+      "n_muestras_por_tag": {
+        "FT-TOT": 15,
+        "FT-A": 15,
+        "FT-B": 15,
+        "FT-C": 15,
+        "PT-HDR": 15,
+        "PT-A": 15,
+        "PT-B": 15,
+        "PT-C": 15,
+        "JT-P1": 15,
+        "JT-P2": 15
+      }
+    },
+    "calibracion|P1|B+C": {
+      "grupo": "calibracion",
+      "bombas": [
+        "P1"
+      ],
+      "toboganes": [
+        "TBG-B",
+        "TBG-C"
+      ],
+      "n_muestras_por_tag": {
+        "FT-TOT": 15,
+        "FT-A": 15,
+        "FT-B": 15,
+        "FT-C": 15,
+        "PT-HDR": 15,
+        "PT-A": 15,
+        "PT-B": 15,
+        "PT-C": 15,
+        "JT-P1": 15,
+        "JT-P2": 15
+      }
+    },
+    "validacion|P1|A+B": {
+      "grupo": "validacion",
+      "bombas": [
+        "P1"
+      ],
+      "toboganes": [
+        "TBG-A",
+        "TBG-B"
+      ],
+      "n_muestras_por_tag": {
+        "FT-TOT": 15,
+        "FT-A": 15,
+        "FT-B": 15,
+        "FT-C": 15,
+        "PT-HDR": 15,
+        "PT-A": 15,
+        "PT-B": 15,
+        "PT-C": 15,
+        "JT-P1": 15,
+        "JT-P2": 15
+      }
+    },
+    "validacion|P2|A+B": {
+      "grupo": "validacion",
+      "bombas": [
+        "P2"
+      ],
+      "toboganes": [
+        "TBG-A",
+        "TBG-B"
+      ],
+      "n_muestras_por_tag": {
+        "FT-TOT": 15,
+        "FT-A": 15,
+        "FT-B": 15,
+        "FT-C": 15,
+        "PT-HDR": 15,
+        "PT-A": 15,
+        "PT-B": 15,
+        "PT-C": 15,
+        "JT-P1": 15,
+        "JT-P2": 15
+      }
+    },
+    "validacion|P2|C": {
+      "grupo": "validacion",
+      "bombas": [
+        "P2"
+      ],
+      "toboganes": [
+        "TBG-C"
+      ],
+      "n_muestras_por_tag": {
+        "FT-TOT": 15,
+        "FT-A": 15,
+        "FT-B": 15,
+        "FT-C": 15,
+        "PT-HDR": 15,
+        "PT-A": 15,
+        "PT-B": 15,
+        "PT-C": 15,
+        "JT-P1": 15,
+        "JT-P2": 15
+      }
+    },
+    "validacion|P1+P2|A+B+C": {
+      "grupo": "validacion",
+      "bombas": [
+        "P1",
+        "P2"
+      ],
+      "toboganes": [
+        "TBG-A",
+        "TBG-B",
+        "TBG-C"
+      ],
+      "n_muestras_por_tag": {
+        "FT-TOT": 15,
+        "FT-A": 15,
+        "FT-B": 15,
+        "FT-C": 15,
+        "PT-HDR": 15,
+        "PT-A": 15,
+        "PT-B": 15,
+        "PT-C": 15,
+        "JT-P1": 15,
+        "JT-P2": 15
+      }
+    }
+  },
+  "mejor_ajuste": {
+    "rugosidad_mm": 0.02,
+    "factor_altura_P1": 0.96,
+    "p_tobera_m": 1.75,
+    "chi2": 3.7246737762394133
+  },
+  "intervalo_identificabilidad": {
+    "rugosidad_mm": [
+      0.0015,
+      0.05
+    ],
+    "factor_altura_P1": [
+      0.96,
+      0.96
+    ],
+    "p_tobera_m": [
+      1.75,
+      1.75
+    ]
+  },
+  "chi2_reducido": 0.14,
+  "nominal_calibracion": {
+    "FT-TOT": {
+      "RMSE": 3.145,
+      "sesgo": 3.132,
+      "max_abs": 3.37
+    },
+    "FT-A": {
+      "RMSE": 0.956,
+      "sesgo": 0.764,
+      "max_abs": 1.329
+    },
+    "FT-B": {
+      "RMSE": 1.289,
+      "sesgo": 1.023,
+      "max_abs": 1.835
+    },
+    "FT-C": {
+      "RMSE": 1.485,
+      "sesgo": 1.473,
+      "max_abs": 1.67
+    },
+    "PT-HDR": {
+      "RMSE": 0.581,
+      "sesgo": 0.56,
+      "max_abs": 0.697
+    },
+    "PT-A": {
+      "RMSE": 0.379,
+      "sesgo": 0.204,
+      "max_abs": 0.656
+    },
+    "PT-B": {
+      "RMSE": 0.381,
+      "sesgo": 0.242,
+      "max_abs": 0.657
+    },
+    "PT-C": {
+      "RMSE": 0.106,
+      "sesgo": -0.106,
+      "max_abs": 0.117
+    },
+    "JT-P1": {
+      "RMSE": 0.946,
+      "sesgo": 0.943,
+      "max_abs": 1.022
+    },
+    "JT-P2": {
+      "RMSE": 0.023,
+      "sesgo": -0.022,
+      "max_abs": 0.028
+    }
+  },
+  "nominal_validacion": {
+    "FT-TOT": {
+      "RMSE": 2.416,
+      "sesgo": 1.975,
+      "max_abs": 3.602
+    },
+    "FT-A": {
+      "RMSE": 1.021,
+      "sesgo": 0.773,
+      "max_abs": 1.745
+    },
+    "FT-B": {
+      "RMSE": 1.224,
+      "sesgo": 0.908,
+      "max_abs": 2.102
+    },
+    "FT-C": {
+      "RMSE": 0.559,
+      "sesgo": 0.34,
+      "max_abs": 1.051
+    },
+    "PT-HDR": {
+      "RMSE": 0.491,
+      "sesgo": 0.306,
+      "max_abs": 0.925
+    },
+    "PT-A": {
+      "RMSE": 0.087,
+      "sesgo": -0.058,
+      "max_abs": 0.153
+    },
+    "PT-B": {
+      "RMSE": 0.086,
+      "sesgo": -0.016,
+      "max_abs": 0.133
+    },
+    "PT-C": {
+      "RMSE": 0.435,
+      "sesgo": 0.131,
+      "max_abs": 0.849
+    },
+    "JT-P1": {
+      "RMSE": 0.589,
+      "sesgo": 0.403,
+      "max_abs": 0.901
+    },
+    "JT-P2": {
+      "RMSE": 4.57,
+      "sesgo": -2.255,
+      "max_abs": 9.139
+    }
+  },
+  "calibrado_calibracion": {
+    "FT-TOT": {
+      "RMSE": 0.102,
+      "sesgo": -0.052,
+      "max_abs": 0.173
+    },
+    "FT-A": {
+      "RMSE": 0.026,
+      "sesgo": -0.006,
+      "max_abs": 0.03
+    },
+    "FT-B": {
+      "RMSE": 0.044,
+      "sesgo": 0.019,
+      "max_abs": 0.052
+    },
+    "FT-C": {
+      "RMSE": 0.118,
+      "sesgo": 0.063,
+      "max_abs": 0.146
+    },
+    "PT-HDR": {
+      "RMSE": 0.01,
+      "sesgo": -0.005,
+      "max_abs": 0.011
+    },
+    "PT-A": {
+      "RMSE": 0.053,
+      "sesgo": 0.032,
+      "max_abs": 0.064
+    },
+    "PT-B": {
+      "RMSE": 0.036,
+      "sesgo": 0.032,
+      "max_abs": 0.047
+    },
+    "PT-C": {
+      "RMSE": 0.044,
+      "sesgo": 0.042,
+      "max_abs": 0.058
+    },
+    "JT-P1": {
+      "RMSE": 0.105,
+      "sesgo": 0.097,
+      "max_abs": 0.152
+    },
+    "JT-P2": {
+      "RMSE": 0.023,
+      "sesgo": -0.022,
+      "max_abs": 0.028
+    }
+  },
+  "calibrado_validacion": {
+    "FT-TOT": {
+      "RMSE": 0.081,
+      "sesgo": -0.0,
+      "max_abs": 0.117
+    },
+    "FT-A": {
+      "RMSE": 0.079,
+      "sesgo": 0.057,
+      "max_abs": 0.11
+    },
+    "FT-B": {
+      "RMSE": 0.046,
+      "sesgo": 0.001,
+      "max_abs": 0.067
+    },
+    "FT-C": {
+      "RMSE": 0.046,
+      "sesgo": -0.013,
+      "max_abs": 0.063
+    },
+    "PT-HDR": {
+      "RMSE": 0.029,
+      "sesgo": 0.028,
+      "max_abs": 0.036
+    },
+    "PT-A": {
+      "RMSE": 0.033,
+      "sesgo": 0.033,
+      "max_abs": 0.042
+    },
+    "PT-B": {
+      "RMSE": 0.035,
+      "sesgo": 0.028,
+      "max_abs": 0.053
+    },
+    "PT-C": {
+      "RMSE": 0.05,
+      "sesgo": 0.012,
+      "max_abs": 0.06
+    },
+    "JT-P1": {
+      "RMSE": 0.062,
+      "sesgo": -0.054,
+      "max_abs": 0.085
+    },
+    "JT-P2": {
+      "RMSE": 0.032,
+      "sesgo": 0.006,
+      "max_abs": 0.058
+    }
+  },
+  "aceptacion_validacion_calibrado": {
+    "FT-TOT": true,
+    "FT-A": true,
+    "FT-B": true,
+    "FT-C": true,
+    "PT-HDR": true,
+    "PT-A": true,
+    "PT-B": true,
+    "PT-C": true,
+    "JT-P1": true,
+    "JT-P2": true
+  },
+  "acepta_global": true
+}

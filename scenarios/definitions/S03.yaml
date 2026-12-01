@@ -1,0 +1,9 @@
+scenario_id: S03
+pregunta: ¿Qué combinación de toboganes es admisible con P2?
+variable: P1 cae 14:00; P2 arranca 14:15 (reacción 15 min, hipótesis C); cierres y
+  reequilibrado recomendados
+modo: Motor de decisión (14 opciones instantáneas) + EPS
+evento: 14:00 / 14:15
+semilla: null
+funcion: aquatwin.scenarios.s03
+salidas: results/S03/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

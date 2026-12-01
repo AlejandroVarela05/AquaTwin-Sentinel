@@ -1,0 +1,8 @@
+scenario_id: S07
+pregunta: ¿Margen hidráulico y energético de otras combinaciones/horarios?
+variable: Combinaciones de toboganes, variador en P1 (velocidad 0,70-1,00)
+modo: Estados instantáneos + EPS
+evento: null
+semilla: null
+funcion: aquatwin.scenarios_extra.s07
+salidas: results/S07/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

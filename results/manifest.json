@@ -1,0 +1,265 @@
+{
+  "scenario_id": "MANIFIESTO",
+  "semilla": null,
+  "version_aquatwin": "1.0.0",
+  "hash_parametros": "a2069e118f390066",
+  "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+  "commit_git": "sin-commit-modificado",
+  "fecha_ejecucion": "2026-11-26T16:44:02+01:00",
+  "escenarios": {
+    "S00": {
+      "estado": "EJECUTADO",
+      "pregunta": "¿Cumple el diseño del caso bajo su condición de referencia?",
+      "fecha": "2026-11-26T16:41:25+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S00.inp",
+        "S00.rpt",
+        "S00_caudales.png",
+        "S00_instante.inp",
+        "S00_instante.rpt",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "timeseries.csv"
+      ],
+      "sha256_kpis": "9e7c47a26eb0c7d7",
+      "kpis_clave": {
+        "disponibilidad_servicio": 1.0,
+        "energia_kWh": 285.986,
+        "horas_tobogan_fuera_ventana": 0.0,
+        "Q_total_medio_Ls": 103.1,
+        "P_elec_media_marcha_kW": 30.104
+      },
+      "explicacion": "Con P1 en servicio y las válvulas de equilibrado ajustadas, EPANET da 28.0 L/s en TBG-A, 25.0 L/s en TBG-B y 50.0 L/s en TBG-C a las 13:00, dentro de sus ventanas. P1 trabaja a 104.4 L/s y 23.16 m, muy cerca de su punto de mejor rendimiento (102,5 L/s), con 30.1 kW eléctricos. La foto fija de las 13:00 y la EPS coinciden (diferencia máx. 0.0000 L/s) porque el vaso R0 es de carga constante y la demanda de los toboganes no cambia en el día: aquí la EPS solo aporta los arranques, paradas y eventos, no una evolución de niveles como en la práctica de Outeiro."
+    },
+    "S01": {
+      "estado": "EJECUTADO",
+      "pregunta": "Degradación progresiva de P1: ¿la detectamos antes del fallo funcional y del fallo total?",
+      "fecha": "2026-11-26T16:41:29+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S01_alarmas.png",
+        "S01_caudales_dias.png",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "trayectoria_diaria.csv"
+      ],
+      "sha256_kpis": "0e38674c49f8c344",
+      "kpis_clave": {},
+      "explicacion": "Suponemos que P1 pierde un 0.4 % de altura al día por desgaste. EPANET muestra que el primer tobogán que sale de su ventana es TBG-A el día 38. No es el más alto (TBG-B), sino el de ventana relativa más estrecha: diseño 28 L/s y mínimo 25 L/s (−10,7 %), frente a 25 y 19 L/s (−24 %) en TBG-B. El detector por residuos físicos (M1) declara alarma sostenida el día 2 (36 días antes del fallo funcional), mientras que las reglas de umbral (M0) no lo hacen hasta el día 30. M1 gana porque compara cada lectura con lo que EPANET espera para ese mismo estado de bombas y válvulas, así que ve desviaciones de décimas de metro que quedan dentro de las tolerancias fijas de M0. Además, con PT-HDR, PT-ASP y FT-TOT estimamos el factor de altura de la bomba con un error máximo de 0.037. No podemos prometer el día de rotura real: depende de una tasa de desgaste que aquí es hipotética."
+    },
+    "S02": {
+      "estado": "EJECUTADO",
+      "pregunta": "Avería de P1 a las 14:00 sin respuesta: ¿qué caudal y presión quedan?",
+      "fecha": "2026-11-26T16:41:26+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S02.inp",
+        "S02.rpt",
+        "S02_DDA.inp",
+        "S02_DDA.rpt",
+        "S02_caudales.png",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "timeseries.csv"
+      ],
+      "sha256_kpis": "1b0cc6dcd1afbdd8",
+      "kpis_clave": {
+        "disponibilidad_servicio": 0.3889,
+        "energia_kWh": 120.415,
+        "horas_tobogan_fuera_ventana": 0.0,
+        "Q_total_medio_Ls": 40.09,
+        "P_elec_media_marcha_kW": 30.104
+      },
+      "explicacion": "Al caer P1 a las 14:00 el caudal total pasa de 103.1 L/s a -0.0 L/s y la presión del colector de 24.53 m a 2.50 m: las retenciones de las bombas y de los montantes atrapan la columna de agua, pero no hay ninguna fuente de energía que la eleve a las toberas (12-15 m sobre el vaso). Los tres toboganes se quedan sin agua y deben cerrarse; el respaldo se estudia en S03. Comprobamos además el sesgo de modelar los toboganes como demandas fijas (DDA): con solo P2 y todo abierto, la versión DDA «sirve» 103 L/s exactos con una presión de tobera de -11.7 m en TBG-B (imposible: sería un vacío que aspira agua), mientras que con emisores EPANET da 72.8 L/s en total y 12.7 L/s en TBG-B. Por eso usamos emisores."
+    },
+    "S03": {
+      "estado": "EJECUTADO",
+      "pregunta": "Respaldo con P2: ¿qué combinación de toboganes es admisible según el modelo?",
+      "fecha": "2026-11-26T16:41:27+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S03.inp",
+        "S03.rpt",
+        "S03_caudales.png",
+        "S03_ingenua.png",
+        "S03_opciones.png",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "timeseries.csv",
+        "timeseries_politica_ingenua.csv"
+      ],
+      "sha256_kpis": "12ae36ea557c708f",
+      "kpis_clave": {
+        "disponibilidad_servicio": 0.7778,
+        "energia_kWh": 194.43,
+        "horas_tobogan_fuera_ventana": 0.0,
+        "Q_total_medio_Ls": 71.04,
+        "P_elec_media_marcha_kW": 21.019
+      },
+      "explicacion": "P2 (e-NSC 125-250/150, 15 kW) no puede alimentar los tres toboganes: con todo abierto da 19.5, 12.7 y 40.6 L/s, los tres por debajo de su mínimo, porque a 74.0 L/s su curva solo da 17.5 m, mientras que P1 da 23,4 m en el caso base y la tobera de TBG-B está 15 m sobre el vaso. El motor evaluó 14 opciones; 3 combinaciones de dos toboganes son admisibles. Recomienda TBG-A, TBG-B reequilibrando válvulas, con 14.1 kW, y cerrar el resto. La política ingenua deja 15.8 horas·tobogán fuera de ventana frente a 0.0 de la recomendada."
+    },
+    "S04": {
+      "estado": "EJECUTADO",
+      "pregunta": "Rotura en la zanja del ramal A (13:00): ¿qué zona pierde capacidad y cómo se aísla?",
+      "fecha": "2026-11-26T16:41:27+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S04.inp",
+        "S04.rpt",
+        "S04_caudales.png",
+        "S04_fuga.png",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "timeseries.csv",
+        "timeseries_sin_aislar.csv"
+      ],
+      "sha256_kpis": "e6fdd0fcd9731724",
+      "kpis_clave": {
+        "disponibilidad_servicio": 0.7593,
+        "energia_kWh": 273.955,
+        "horas_tobogan_fuera_ventana": 0.25,
+        "Q_total_medio_Ls": 90.48,
+        "P_elec_media_marcha_kW": 28.837
+      },
+      "explicacion": "La rotura de 20 cm² en mitad de la zanja del ramal A descarga 23.0 L/s con la presión de línea (~23 m). P1 se desplaza a la derecha de su curva (de 103.1 a 112.9 L/s) y pierde altura, así que la presión del colector cae de 24.53 a 22.55 m y TODOS los ramales pierden caudal: TBG-B, el más alto, baja a 21.1 L/s. La fuga no es solo un problema del ramal A. Al cerrar VS-A (13:15) la fuga se anula y B y C reciben 29.9 y 54.7 L/s (dentro de ventana en B). Sin aislar, la fuga perdería 542 m³ hasta el cierre del día."
+    },
+    "S05": {
+      "estado": "EJECUTADO",
+      "pregunta": "Fallos encadenados: P1 degradada (−8 % altura) + fuga de 6 cm² a las 13:00 + sesgo +10 % en FT-B desde las 12:00",
+      "fecha": "2026-11-26T16:41:29+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S05.inp",
+        "S05.rpt",
+        "S05_caudales.png",
+        "S05_sensor_FTB.png",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "sensores.csv",
+        "timeseries.csv"
+      ],
+      "sha256_kpis": "1344b8c4a16decec",
+      "kpis_clave": {
+        "disponibilidad_servicio": 1.0,
+        "energia_kWh": 274.178,
+        "horas_tobogan_fuera_ventana": 0.0,
+        "Q_total_medio_Ls": 100.54,
+        "P_elec_media_marcha_kW": 28.861
+      },
+      "explicacion": "Por separado, el desgaste baja TBG-B de 25.04 a 23.08 L/s y la fuga a 23.79 L/s; juntos lo dejan en 22.0 L/s (la suma de efectos aislados daría 21.83 L/s): los efectos son casi aditivos, con una pequeña interacción porque ambos desplazan a P1 por su curva Q-H. A las 14:00 los tres siguen dentro de su ventana. El caudalímetro FT-B lee un 10 % más de lo real desde las 12:00. M1 diagnostica la fase inicial frente al modelo nominal y cada cambio posterior por el incremento de residuo: 10:30-12:00 (P1 ya degradada): degradacion_bomba; 12:00 (aparece el sesgo de FT-B): sesgo_sensor (FT-B); 13:00 (aparece la fuga): fuga_ramal_A. La recomendación del motor es «OPERAR CON CONDICIONES» con TBG-A, TBG-B, TBG-C y bomba P1."
+    },
+    "S06": {
+      "estado": "EJECUTADO",
+      "pregunta": "Balance volumétrico del vaso: pérdidas, reposición y nivel; ¿es válida la hipótesis de carga constante?",
+      "fecha": "2026-11-26T16:41:31+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S06.inp",
+        "S06.rpt",
+        "S06_nivel.png",
+        "balance_vaso.csv",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "timeseries.csv"
+      ],
+      "sha256_kpis": "b7dd5a7bb5a476db",
+      "kpis_clave": {
+        "disponibilidad_servicio": 1.0,
+        "energia_kWh": 285.986,
+        "horas_tobogan_fuera_ventana": 0.0,
+        "Q_total_medio_Ls": 103.1,
+        "P_elec_media_marcha_kW": 30.104
+      },
+      "explicacion": "En un día normal recirculamos 3570 m³, pero solo perdemos 11.8 m³ netos (evaporación 1.8, arrastre 4.0, lavado 6.0): confundir recirculación con consumo inflaría el agua ~301 veces. El nivel oscila entre -2.63 y -0.0 cm (agua «en tránsito» en los canales al arrancar y la reposición), y bajar el vaso 20 cm cambia los caudales como máximo 0.18 L/s: la hipótesis de carga constante es razonable en operación normal. Con la fuga de S04 sin aislar y la reposición averiada, el nivel superaría el descenso admisible supuesto de 15 cm a las 13:43 y llegaría a 122 cm al cierre (un vaso de 1 m de profundidad se vaciaría: en la realidad la bomba perdería la aspiración antes). Ahí la hipótesis de carga constante deja de valer y habría que modelar R0 como depósito."
+    },
+    "S07": {
+      "estado": "EJECUTADO",
+      "pregunta": "Demanda alternativa: ¿qué margen hidráulico y energético tienen otras combinaciones y horarios?",
+      "fecha": "2026-11-26T16:41:43+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S07.inp",
+        "S07.rpt",
+        "S07_potencias.png",
+        "combinaciones.json",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "timeseries.csv"
+      ],
+      "sha256_kpis": "b9ab01f22baedccb",
+      "kpis_clave": {
+        "disponibilidad_servicio": 0.6667,
+        "energia_kWh": 268.718,
+        "horas_tobogan_fuera_ventana": 0.0,
+        "Q_total_medio_Ls": 85.95,
+        "P_elec_media_marcha_kW": 28.286
+      },
+      "explicacion": "Cerrar un tobogán no es neutro: con P1 a velocidad fija y solo A+B abiertos, TBG-A recibe 33.9 L/s, por encima de su máximo de 33,3 L/s, porque al bajar el caudal total P1 sube su altura (curva Q-H) y las válvulas de equilibrado ajustadas para tres toboganes ya no frenan lo suficiente. Con variador, P1 baja a 0.84 de su velocidad y la combinación A+B se vuelve admisible con 15.4 kW. Con los tres abiertos, el variador reduce la potencia de 30.1 a 26.9 kW porque deja de quemar altura en las válvulas. Un horario con A+C por la mañana gastaría 280 kWh frente a 286 kWh, a costa de servicio."
+    },
+    "S08": {
+      "estado": "EJECUTADO",
+      "pregunta": "Sensor averiado: ¿cuándo deja de ser fiable una recomendación?",
+      "fecha": "2026-11-26T16:41:43+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "S08.inp",
+        "S08.rpt",
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json",
+        "timeseries.csv"
+      ],
+      "sha256_kpis": "0acd5268068b7a4c",
+      "kpis_clave": {
+        "disponibilidad_servicio": 0.7593,
+        "energia_kWh": 290.535,
+        "horas_tobogan_fuera_ventana": 6.5,
+        "Q_total_medio_Ls": 110.17,
+        "P_elec_media_marcha_kW": 30.583
+      },
+      "explicacion": "Con sensores sanos, M1 detecta la fuga en el primer minuto tras su aparición (retardo 0.0 min con muestreo de 1 min). Si FT-A se congela a las 12:30, a las 13:30 sigue leyendo 28.42 L/s cuando TBG-A recibe en realidad 22.28 L/s, por debajo de su mínimo de 25 L/s: una regla basada solo en FT-A diría que el tobogán cumple. M1 salta antes de la fuga: a las 12:39 dice «indeterminado» y, en cuanto acumula 15 lecturas idénticas (sin ruido), a las 12:44 diagnostica «sensor_congelado» en FT-A. Con un 30 % de paquetes perdidos la fuga se detecta con 0.0 min de retardo (es un salto grande y basta con los sensores que llegan) y con 5 min de latencia, 5.0 min: la latencia se suma íntegra al tiempo de reacción. Cuando un sensor esencial no es fiable, el motor ya no puede comprobar la ventana y su salida pasa de «OPERAR CON CONDICIONES» a «PARADA / REVISIÓN POR PERSONAL COMPETENTE»: preferimos parar a recomendar a ciegas."
+    },
+    "S09": {
+      "estado": "EJECUTADO",
+      "pregunta": "Mejoras técnicas: reserva igual a P1 (B), ramal B en DN200 (C), variador en P1 (D)",
+      "fecha": "2026-11-26T16:43:41+01:00",
+      "hash_parametros": "a2069e118f390066",
+      "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+      "ficheros": [
+        "explicacion.md",
+        "ficha.json",
+        "kpis.json"
+      ],
+      "sha256_kpis": "299bbc5d24539572",
+      "kpis_clave": {},
+      "explicacion": "Con una reserva igual a P1 (alternativa B) el fallo de las 14:00 se resuelve con los tres toboganes: disponibilidad 0.972 frente a 0.7778 con la P2 actual. Ampliar el ramal B a DN200 (alternativa C) no permite a P2 alimentar los tres: el cuello de botella no es la tubería sino la curva de P2 (le falta altura por encima de ~75 L/s). El variador (D) baja P1 a 0.95 de su velocidad y ahorra 3.2 kW, unos 2771 kWh por temporada (452 € al precio de Eurostat), pero no aporta respaldo si P1 se avería."
+    }
+  },
+  "ia": "ai/experiments/resultados_ia.json",
+  "analisis": [
+    "calibracion_sintetica.json",
+    "economia.json",
+    "ficha.json",
+    "seleccion_bomba.json",
+    "sensibilidad.json",
+    "verificacion.json"
+  ]
+}

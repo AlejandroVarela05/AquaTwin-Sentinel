@@ -1,0 +1,83 @@
+[
+ {
+  "combinacion":"A+B+C",
+  "P1_fijo_admisible":true,
+  "P1_fijo_kW":30.1,
+  "P1_fijo_motivos":[
+
+  ],
+  "P1_fijo_caudales":{
+   "TBG-A":28.03,
+   "TBG-B":25.04,
+   "TBG-C":50.03
+  },
+  "VSD_velocidad":0.95,
+  "VSD_kW":26.93,
+  "VSD_caudales":{
+   "TBG-A":28.02,
+   "TBG-B":25.04,
+   "TBG-C":50.03
+  }
+ },
+ {
+  "combinacion":"A+B",
+  "P1_fijo_admisible":false,
+  "P1_fijo_kW":25.75,
+  "P1_fijo_motivos":[
+   "TBG-A: 33.9 L\/s por encima de su ventana [25.0, 33.3] L\/s",
+   "TBG-B: 32.4 L\/s dentro de la ventana pero sin el margen del 5% [19.9, 31.6] L\/s"
+  ],
+  "P1_fijo_caudales":{
+   "TBG-A":33.94,
+   "TBG-B":32.4,
+   "TBG-C":0.0
+  },
+  "VSD_velocidad":0.84,
+  "VSD_kW":15.44,
+  "VSD_caudales":{
+   "TBG-A":28.03,
+   "TBG-B":25.04,
+   "TBG-C":0.0
+  }
+ },
+ {
+  "combinacion":"A+C",
+  "P1_fijo_admisible":true,
+  "P1_fijo_kW":28.29,
+  "P1_fijo_motivos":[
+
+  ],
+  "P1_fijo_caudales":{
+   "TBG-A":31.61,
+   "TBG-B":0.0,
+   "TBG-C":54.34
+  },
+  "VSD_velocidad":0.82,
+  "VSD_kW":16.59,
+  "VSD_caudales":{
+   "TBG-A":27.56,
+   "TBG-B":0.0,
+   "TBG-C":50.03
+  }
+ },
+ {
+  "combinacion":"B+C",
+  "P1_fijo_admisible":false,
+  "P1_fijo_kW":28.15,
+  "P1_fijo_motivos":[
+   "TBG-C: 54.7 L\/s dentro de la ventana pero sin el margen del 5% [44.6, 54.6] L\/s"
+  ],
+  "P1_fijo_caudales":{
+   "TBG-A":0.0,
+   "TBG-B":29.87,
+   "TBG-C":54.66
+  },
+  "VSD_velocidad":0.87,
+  "VSD_kW":19.2,
+  "VSD_caudales":{
+   "TBG-A":0.0,
+   "TBG-B":24.75,
+   "TBG-C":50.03
+  }
+ }
+]

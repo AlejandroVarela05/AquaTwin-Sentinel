@@ -1,0 +1,162 @@
+# ESPECIFICACIÓN DE REQUISITOS (fuente única). scripts/generar_matrices.py genera a partir de aquí las fichas
+# REQ, la matriz de trazabilidad (capacidad -> requisito -> componente -> prueba) y la matriz de verificación
+# con el resultado de la última ejecución (pytest + prueba de extremo a extremo). tests/test_trazabilidad.py
+# comprueba que toda referencia apunta a una prueba que existe y que no quedan capacidades ni componentes huérfanos.
+# Prioridad: I = imprescindible, D = deseable. Método: P = prueba automática, E = prueba de extremo a extremo
+# con el sistema desplegado, A = análisis, N = inspección.
+
+capacidades:
+  CAP-01: {nombre: "Supervisión en vivo de la zona de toboganes", servicio: "SRV-1 Supervisión", usuario: "Operador de sala de bombas"}
+  CAP-02: {nombre: "Detección y diagnóstico de anomalías ligadas a modos de fallo", servicio: "SRV-2 Diagnóstico", usuario: "Jefe de mantenimiento"}
+  CAP-03: {nombre: "Recomendación operativa ante averías y lazo de retorno supervisado", servicio: "SRV-3 Recomendación", usuario: "Operador de sala de bombas"}
+  CAP-04: {nombre: "Vigilancia de la calidad del agua del vaso", servicio: "SRV-4 Alertas de calidad", usuario: "Responsable de calidad del agua"}
+  CAP-05: {nombre: "Análisis «qué pasaría si» y apoyo a la inversión", servicio: "SRV-5 Laboratorio de escenarios", usuario: "Dirección técnica del parque"}
+  CAP-06: {nombre: "Gestión, seguridad y trazabilidad del dato", servicio: "transversal", usuario: "Administrador del gemelo"}
+  CAP-07: {nombre: "Despliegue, operación y sostenimiento", servicio: "transversal", usuario: "Administrador del gemelo"}
+
+componentes:
+  ACT: "Activo simulado (simulador/): planta EPANET con verdad oculta, instrumentos, enclavamientos y panel local"
+  BRK: "Bróker MQTT (broker/): autenticación, ACL por tópico, TLS"
+  CON: "Conector MQTT único del gemelo (live/connector.py)"
+  LAG: "Lago de datos e histórico (live/lake.py)"
+  CAL: "Evaluación de la calidad del dato (live/engine.py, ingesta)"
+  HID: "Modelo hidráulico M-HID (EPANET 2.2) y su calibración"
+  BOM: "Modelo de bomba M-BOMBA (pump_model.py)"
+  DIA: "Detección y diagnóstico en vivo (live/engine.py) y modelos M0/M1/M2 (detection.py)"
+  DEC: "Motor de decisión con restricciones duras (decision.py)"
+  API: "API FastAPI, roles y suscripción SSE (api/)"
+  UI: "Dashboard y escena 3D (frontend/)"
+  MAQ: "Maqueta digital (maqueta/)"
+  ESC: "Escenarios S00-S09 y análisis (scenarios*.py, analysis.py)"
+  BOT: "Asistente AquaBot (aquabot.py)"
+  DEP: "Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)"
+
+requisitos:
+  - {id: REQ-01, cap: CAP-01, comp: [ACT, BRK, CON], prio: I, metodo: E,
+     texto: "El activo publica todas las señales del catálogo con un periodo de 2 s y el gemelo las recibe de forma automática por MQTT.",
+     criterio: "Mensajes perdidos por secuencia = 0 en operación normal; 27 tags presentes en /api/vivo/estado",
+     pruebas: ["E2E-01", "test_vqk_rechaza_mensajes_mal_formados"]}
+  - {id: REQ-02, cap: CAP-01, comp: [CON, CAL], prio: I, metodo: P,
+     texto: "Cada lectura llega con estructura V/Q/K y marca temporal UTC ISO 8601 de origen; los mensajes que no la cumplen se rechazan sin detener el conector.",
+     criterio: "Mensaje mal formado -> rechazado y registrado en el lago; el resto se procesa",
+     pruebas: ["test_vqk_rechaza_mensajes_mal_formados", "test_lago_guarda_en_bruto_antes_de_procesar_incluso_rechazados"]}
+  - {id: REQ-03, cap: CAP-01, comp: [CAL], prio: I, metodo: P,
+     texto: "El gemelo evalúa la calidad del dato: fuera de rango -> BAD; sin actualizar en 3 periodos -> BAD; 15 lecturas idénticas -> UNCERTAIN; activo desconectado -> BAD.",
+     criterio: "Cada regla produce la calidad y el motivo indicados",
+     pruebas: ["test_calidad_fuera_de_rango_y_dato_obsoleto", "test_sensor_congelado_se_detecta_por_calidad", "test_activo_desconectado_marca_todo_bad_y_suspende_diagnostico"]}
+  - {id: REQ-04, cap: CAP-01, comp: [UI, API], prio: I, metodo: E,
+     texto: "El operador ve en el panel, con un retardo inferior a 5 s, el valor, la calidad, la edad y el valor esperado por el modelo de cada señal.",
+     criterio: "Suscripción SSE con foto cada 1 s; edad mostrada < 5 s con el activo en línea",
+     pruebas: ["E2E-01", "test_frontend_y_figuras_servidos"]}
+  - {id: REQ-05, cap: CAP-01, comp: [HID], prio: I, metodo: P,
+     texto: "El modelo hidráulico reproduce el caso base: caudal de diseño de cada tobogán ±5 % y conservación de la masa.",
+     criterio: "28/25/50 L/s ±5 %; continuidad < 0,01 L/s",
+     pruebas: ["test_caso_base_entrega_caudal_de_diseno", "test_continuidad_y_ecuacion_de_energia", "test_inp_base_se_abre_y_ejecuta_sin_errores"]}
+  - {id: REQ-06, cap: CAP-01, comp: [HID], prio: I, metodo: A,
+     texto: "El modelo hidráulico calibrado predice las medidas del activo en configuraciones NO usadas para calibrar dentro de los criterios declarados.",
+     criterio: "RMSE validación: caudal tobogán ≤ 1,0 L/s; total ≤ 2,0 L/s; presión ≤ 0,5 m; potencia ≤ 1,0 kW",
+     pruebas: ["test_m_hid_calibrado_cumple_criterios_en_validacion_independiente"]}
+  - {id: REQ-07, cap: CAP-05, comp: [BOM], prio: I, metodo: A,
+     texto: "El modelo de bomba predice la curva H-Q de un rodete no usado en el ajuste con datos reales del fabricante.",
+     criterio: "Error máximo ≤ 5 % de H en los 9 puntos del rodete de validación",
+     pruebas: ["test_m_bomba_validada_con_datos_reales_de_catalogo", "test_curva_lowara_extraida_coincide_con_lecturas_de_la_grafica"]}
+  - {id: REQ-08, cap: CAP-02, comp: [DIA], prio: I, metodo: P,
+     texto: "En operación normal el gemelo no genera alarmas de diagnóstico.",
+     criterio: "0 ciclos con diagnóstico anómalo en 40 ciclos (prueba) y en 60 s con el sistema desplegado",
+     pruebas: ["test_operacion_normal_sin_falsas_alarmas", "E2E-01"]}
+  - {id: REQ-09, cap: CAP-02, comp: [DIA, HID], prio: I, metodo: P,
+     texto: "Una fuga en el ramal A se diagnostica como tal y el gemelo estima su caudal, que ningún sensor mide.",
+     criterio: "Diagnóstico «fuga_ramal_A» en < 60 s; error de la estimación del caudal de fuga < 25 %",
+     pruebas: ["test_fuga_ramal_A_se_diagnostica_y_se_estima", "E2E-03"]}
+  - {id: REQ-10, cap: CAP-02, comp: [DIA, CAL], prio: I, metodo: P,
+     texto: "Un instrumento congelado se detecta y se excluye del diagnóstico, con alerta a mantenimiento.",
+     criterio: "Motivo «posible_congelado» y alerta sensor_<tag> activas",
+     pruebas: ["test_sensor_congelado_se_detecta_por_calidad", "test_sensor_congelado_se_detecta", "E2E-04"]}
+  - {id: REQ-11, cap: CAP-02, comp: [DIA], prio: I, metodo: A,
+     texto: "La detección por residuos del modelo (M1) supera a las reglas de umbral (M0) en datos sintéticos con división por episodio.",
+     criterio: "F1(M1) > F1(M0); sin fuga de información entre entrenamiento y prueba",
+     pruebas: ["test_ia_metricas_calculadas_y_m1_supera_a_m0", "test_ia_division_por_episodio_sin_fuga_de_informacion"]}
+  - {id: REQ-12, cap: CAP-02, comp: [DIA, MAQ], prio: D, metodo: P,
+     texto: "El diagnóstico localiza el elemento afectado en la jerarquía de la maqueta y lista sus tags relacionados.",
+     criterio: "Para una fuga, la ruta termina en RAMAL-A",
+     pruebas: ["test_fuga_ramal_A_se_diagnostica_y_se_estima"]}
+  - {id: REQ-13, cap: CAP-03, comp: [DEC], prio: I, metodo: P,
+     texto: "El motor de decisión nunca recomienda una opción que viole una restricción dura, aunque consuma menos energía.",
+     criterio: "Opción elegida admisible; sin opción admisible -> PARADA / REVISIÓN",
+     pruebas: ["test_nunca_elige_inviable_aunque_gaste_menos", "test_sin_solucion_admisible_recomienda_parar"]}
+  - {id: REQ-14, cap: CAP-03, comp: [DEC, DIA], prio: I, metodo: P,
+     texto: "Ante el disparo de P1 el gemelo propone, en menos de 30 s, la mejor configuración con la reserva calculada con EPANET.",
+     criterio: "Recomendación con P2 y dos toboganes dentro de su ventana",
+     pruebas: ["test_disparo_P1_genera_recomendacion_y_el_lazo_la_ejecuta", "test_con_p2_gana_una_opcion_admisible_y_tres_toboganes_es_inviable", "E2E-02"]}
+  - {id: REQ-15, cap: CAP-03, comp: [API, CON, ACT], prio: I, metodo: E,
+     texto: "El operador puede aplicar la recomendación; el comando viaja al activo, este responde y todo queda auditado.",
+     criterio: "Estado de la recomendación «aplicada» tras la respuesta EJECUTADO; entrada en auditoria.jsonl",
+     pruebas: ["E2E-02", "E2E-03", "test_disparo_P1_genera_recomendacion_y_el_lazo_la_ejecuta"]}
+  - {id: REQ-16, cap: CAP-03, comp: [ACT], prio: I, metodo: P,
+     texto: "El activo aplica sus propios enclavamientos: no arranca una bomba disparada ni la rearma sin confirmación en campo.",
+     criterio: "Comandos inseguros -> RECHAZADO con motivo",
+     pruebas: ["test_enclavamientos_del_activo", "E2E-02"]}
+  - {id: REQ-17, cap: CAP-03, comp: [DEC, CAL], prio: I, metodo: P,
+     texto: "Sin datos fiables (activo desconectado o sensor esencial no fiable) el gemelo no recomienda operar.",
+     criterio: "Recomendación suspendida o PARADA / REVISIÓN",
+     pruebas: ["test_sensor_esencial_averiado_recomienda_parar", "test_activo_desconectado_marca_todo_bad_y_suspende_diagnostico", "E2E-05"]}
+  - {id: REQ-18, cap: CAP-04, comp: [DIA], prio: I, metodo: P,
+     texto: "Las lecturas de cloro, pH y turbidez fuera del valor paramétrico o en condición de cierre (RD 742/2013, anexo I) generan una alerta dirigida al responsable de calidad.",
+     criterio: "Alerta con destinatario «Responsable de calidad del agua» y referencia normativa",
+     pruebas: ["test_calidad_agua_alerta_al_responsable", "test_alarmas_de_calidad_con_umbrales_del_rd742", "E2E-07"]}
+  - {id: REQ-19, cap: CAP-05, comp: [ESC], prio: I, metodo: P,
+     texto: "Los diez escenarios S00-S09 son reproducibles y guardan .inp, .rpt, serie, KPI y explicación.",
+     criterio: "Misma configuración -> mismo resultado; ficheros presentes",
+     pruebas: ["test_cada_escenario_tiene_ficha_kpis_y_explicacion", "test_reproducibilidad_misma_configuracion_mismo_resultado", "test_escenarios_eps_guardan_inp_rpt_y_serie"]}
+  - {id: REQ-20, cap: CAP-05, comp: [API, HID], prio: I, metodo: P,
+     texto: "El usuario puede calcular con EPANET una configuración cualquiera desde el laboratorio y obtener la respuesta en < 5 s.",
+     criterio: "/api/simulate responde y coincide con el caso base",
+     pruebas: ["test_simulate_instante_coincide_con_caso_base", "test_simulate_parar_p1_cambia_resultado", "test_entradas_invalidas_dan_error_controlado"]}
+  - {id: REQ-21, cap: CAP-05, comp: [BOT], prio: D, metodo: P,
+     texto: "AquaBot responde con cifras citando escenario y fichero y dice «no lo sabemos» cuando no hay dato.",
+     criterio: "Prueba de veracidad superada",
+     pruebas: ["test_aquabot_veracidad", "test_aquabot_escenario_inexistente_dice_no_sabemos", "test_aquabot_cita_escenario_y_fichero"]}
+  - {id: REQ-22, cap: CAP-06, comp: [LAG, CON], prio: I, metodo: P,
+     texto: "Todo mensaje se guarda en bruto en el lago antes de procesarse; el histórico procesado se consulta por tag y ventana temporal.",
+     criterio: "Fichero raw/AAAA-MM-DD.jsonl con aceptados y rechazados; /api/vivo/historico responde",
+     pruebas: ["test_lago_guarda_en_bruto_antes_de_procesar_incluso_rechazados", "test_dato_reenviado_tras_corte_va_al_historico_sin_pisar_el_actual"]}
+  - {id: REQ-23, cap: CAP-06, comp: [ACT, CON, LAG], prio: I, metodo: E,
+     texto: "Tras un corte de comunicaciones el activo reenvía lo almacenado con su marca temporal original y el gemelo lo incorpora al histórico sin alterar el estado actual.",
+     criterio: "Lecturas «retrasado» en el histórico tras el corte; estado GOOD tras reconectar",
+     pruebas: ["E2E-05", "test_dato_reenviado_tras_corte_va_al_historico_sin_pisar_el_actual"]}
+  - {id: REQ-24, cap: CAP-06, comp: [BRK], prio: I, metodo: N,
+     texto: "El bróker exige usuario y contraseña (hash Argon2), aplica ACL por tópico y ofrece TLS.",
+     criterio: "Anónimo y contraseña errónea rechazados; el activo no puede publicar comandos ni el gemelo medidas",
+     pruebas: ["docs/evidencias/prueba_broker_acl.txt"]}
+  - {id: REQ-25, cap: CAP-06, comp: [API], prio: I, metodo: P,
+     texto: "Las acciones sobre el activo exigen rol OPERADOR; recargar la calibración, rol ADMIN.",
+     criterio: "Sin token -> 401; LECTOR -> 403",
+     pruebas: ["test_api_vivo_exige_roles", "E2E-06"]}
+  - {id: REQ-26, cap: CAP-06, comp: [HID, ESC], prio: I, metodo: P,
+     texto: "Todo parámetro del modelo tiene clase de dato (A/B/C) y fuente; sin procedencia no se genera el modelo.",
+     criterio: "Parámetro sin fuente -> error",
+     pruebas: ["test_todos_los_parametros_tienen_procedencia_y_fuente_registrada", "test_parametro_sin_fuente_bloquea", "test_hipotesis_no_puede_ser_clase_A"]}
+  - {id: REQ-27, cap: CAP-06, comp: [ACT, HID], prio: I, metodo: N,
+     texto: "El gemelo no tiene acceso a los parámetros ocultos del activo simulado: los estima calibrando.",
+     criterio: "Ningún módulo del gemelo referencia el fichero de verdad oculta",
+     pruebas: ["test_gemelo_no_lee_la_verdad_oculta_del_activo"]}
+  - {id: REQ-28, cap: CAP-01, comp: [MAQ, UI], prio: D, metodo: P,
+     texto: "La maqueta digital (glTF) usa los mismos identificadores que el modelo y el catálogo y enlaza cada elemento con sus tags.",
+     criterio: "Todos los tramos del modelo y todos los instrumentos están en el .glb con sus tags",
+     pruebas: ["test_maqueta_glb_ids_y_tags_coinciden", "test_ids_de_red_coinciden_con_el_inp"]}
+  - {id: REQ-29, cap: CAP-07, comp: [DEP], prio: I, metodo: N,
+     texto: "El sistema completo se levanta con una sola orden (scripts/arrancar_todo.sh o docker compose up) y se para de forma ordenada.",
+     criterio: "Tres servicios en marcha y /api/health con gemelo_vivo.activo = online",
+     pruebas: ["E2E-01", "docs/evidencias/despliegue_limpio.txt"]}
+  - {id: REQ-30, cap: CAP-07, comp: [DEP], prio: I, metodo: N,
+     texto: "Existen procedimientos probados de copia de seguridad y restauración del lago, el histórico y la calibración.",
+     criterio: "Copia con SHA-256 verificada y restauración con el mismo número de lecturas",
+     pruebas: ["docs/evidencias/copia_restauracion.txt"]}
+  - {id: REQ-31, cap: CAP-07, comp: [DEP, HID], prio: D, metodo: N,
+     texto: "El modelo se recalibra con un procedimiento reproducible (campaña) y el gemelo carga la nueva calibración sin reiniciarse.",
+     criterio: "scripts/campana_calibracion.py genera model/calibracion_activo.yaml y /api/vivo/calibracion/recargar lo aplica",
+     pruebas: ["test_m_hid_calibrado_cumple_criterios_en_validacion_independiente"]}
+  - {id: REQ-32, cap: CAP-07, comp: [DEP], prio: D, metodo: N,
+     texto: "El despliegue funciona en una máquina distinta de la de desarrollo.",
+     criterio: "Clonado limpio + arranque + pruebas en otra máquina",
+     pruebas: ["PENDIENTE-OTRA-MAQUINA"]}

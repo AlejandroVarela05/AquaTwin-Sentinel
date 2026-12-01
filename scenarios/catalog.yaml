@@ -1,0 +1,15 @@
+# Catálogo de escenarios. Todos parten del MISMO modelo base (model/parametros.yaml + model/equilibrado.yaml).
+# Cada ejecución crea una ScenarioConfig nueva: ningún fallo queda «puesto» para el siguiente.
+version: "1.0.0"
+modelo_base: model/base_aquatwin.inp
+escenarios:
+  - {id: S00, prioridad: 1, nombre: "Caso base", definicion: definitions/S00.yaml}
+  - {id: S01, prioridad: 1, nombre: "Degradación progresiva de P1", definicion: definitions/S01.yaml}
+  - {id: S02, prioridad: 1, nombre: "Avería de P1 sin respuesta", definicion: definitions/S02.yaml}
+  - {id: S03, prioridad: 1, nombre: "Respaldo con P2 y combinaciones", definicion: definitions/S03.yaml}
+  - {id: S04, prioridad: 1, nombre: "Rotura/fuga en el ramal A y aislamiento", definicion: definitions/S04.yaml}
+  - {id: S05, prioridad: 2, nombre: "Fallos encadenados", definicion: definitions/S05.yaml}
+  - {id: S06, prioridad: 2, nombre: "Pérdidas, reposición y nivel del vaso", definicion: definitions/S06.yaml}
+  - {id: S07, prioridad: 2, nombre: "Demanda alternativa y variador", definicion: definitions/S07.yaml}
+  - {id: S08, prioridad: 2, nombre: "Sensor averiado", definicion: definitions/S08.yaml}
+  - {id: S09, prioridad: 2, nombre: "Mejoras técnicas B/C/D/E", definicion: definitions/S09.yaml}

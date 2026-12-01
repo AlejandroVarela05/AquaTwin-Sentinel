@@ -1,0 +1,71 @@
+{
+  "tabla": [
+    {
+      "candidata": "e-NSC 150-250/300",
+      "estado": "nueva",
+      "Q_P1_Ls": 104.33,
+      "H_P1_m": 21.3,
+      "eta": 0.848,
+      "P_elec_kW": 27.47,
+      "margen_TBG-B_m": 1.38,
+      "Q_TBG-B_Ls": 25.048,
+      "alcanza_diseno_3": true
+    },
+    {
+      "candidata": "e-NSC 150-250/300",
+      "estado": "envejecida (ε=0,05 mm, −5 % altura)",
+      "Q_P1_Ls": 104.16,
+      "H_P1_m": 20.25,
+      "eta": 0.847,
+      "P_elec_kW": 26.09,
+      "margen_TBG-B_m": 0.12,
+      "Q_TBG-B_Ls": 25.042,
+      "alcanza_diseno_3": true
+    },
+    {
+      "candidata": "e-NSC 150-315/300",
+      "estado": "nueva",
+      "Q_P1_Ls": 104.4,
+      "H_P1_m": 23.16,
+      "eta": 0.842,
+      "P_elec_kW": 30.1,
+      "margen_TBG-B_m": 3.23,
+      "Q_TBG-B_Ls": 25.046,
+      "alcanza_diseno_3": true
+    },
+    {
+      "candidata": "e-NSC 150-315/300",
+      "estado": "envejecida (ε=0,05 mm, −5 % altura)",
+      "Q_P1_Ls": 104.23,
+      "H_P1_m": 22.03,
+      "eta": 0.842,
+      "P_elec_kW": 28.59,
+      "margen_TBG-B_m": 1.89,
+      "Q_TBG-B_Ls": 25.044,
+      "alcanza_diseno_3": true
+    },
+    {
+      "candidata": "e-NSC 150-315/370",
+      "estado": "nueva",
+      "Q_P1_Ls": 104.52,
+      "H_P1_m": 27.77,
+      "eta": 0.848,
+      "P_elec_kW": 35.76,
+      "margen_TBG-B_m": 7.85,
+      "Q_TBG-B_Ls": 25.034,
+      "alcanza_diseno_3": true
+    },
+    {
+      "candidata": "e-NSC 150-315/370",
+      "estado": "envejecida (ε=0,05 mm, −5 % altura)",
+      "Q_P1_Ls": 104.35,
+      "H_P1_m": 26.41,
+      "eta": 0.848,
+      "P_elec_kW": 33.95,
+      "margen_TBG-B_m": 6.27,
+      "Q_TBG-B_Ls": 25.044,
+      "alcanza_diseno_3": true
+    }
+  ],
+  "criterio": "Alcanzar el caudal de diseño en los tres toboganes también envejecida, con la menor potencia."
+}

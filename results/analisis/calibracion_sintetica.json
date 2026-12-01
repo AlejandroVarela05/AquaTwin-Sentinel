@@ -1,0 +1,149 @@
+{
+  "aviso": "Demostración metodológica con verdad virtual sintética; NO es una calibración de campo.",
+  "verdad_virtual": {
+    "eps": 0.035,
+    "hf": 0.962,
+    "pnoz": 1.7,
+    "prefiltro_factor_no_modelado": 1.5
+  },
+  "mejor_ajuste": {
+    "eps_mm": 0.01,
+    "factor_altura": 0.96,
+    "p_tobera_m": 1.8,
+    "chi2": 545.0219
+  },
+  "intervalo_identificabilidad": {
+    "eps_mm": [
+      0.0015,
+      0.02
+    ],
+    "factor_altura": [
+      0.96,
+      0.96
+    ],
+    "p_tobera_m": [
+      1.8,
+      1.8
+    ]
+  },
+  "errores_nominal": {
+    "FT-TOT": {
+      "MAE": 3.14,
+      "RMSE": 3.147,
+      "sesgo": 3.14
+    },
+    "FT-A": {
+      "MAE": 0.781,
+      "RMSE": 0.965,
+      "sesgo": 0.781
+    },
+    "FT-B": {
+      "MAE": 1.015,
+      "RMSE": 1.263,
+      "sesgo": 1.015
+    },
+    "FT-C": {
+      "MAE": 1.337,
+      "RMSE": 1.348,
+      "sesgo": 1.337
+    },
+    "PT-HDR": {
+      "MAE": 0.567,
+      "RMSE": 0.586,
+      "sesgo": 0.567
+    },
+    "PT-A": {
+      "MAE": 0.256,
+      "RMSE": 0.39,
+      "sesgo": 0.192
+    },
+    "PT-B": {
+      "MAE": 0.237,
+      "RMSE": 0.37,
+      "sesgo": 0.237
+    },
+    "PT-C": {
+      "MAE": 0.105,
+      "RMSE": 0.106,
+      "sesgo": -0.105
+    },
+    "JT-P1": {
+      "MAE": 0.782,
+      "RMSE": 0.784,
+      "sesgo": 0.782
+    }
+  },
+  "errores_calibrado": {
+    "FT-TOT": {
+      "MAE": 0.084,
+      "RMSE": 0.101,
+      "sesgo": -0.084
+    },
+    "FT-A": {
+      "MAE": 0.014,
+      "RMSE": 0.016,
+      "sesgo": 0.009
+    },
+    "FT-B": {
+      "MAE": 0.01,
+      "RMSE": 0.013,
+      "sesgo": 0.01
+    },
+    "FT-C": {
+      "MAE": 0.109,
+      "RMSE": 0.131,
+      "sesgo": -0.109
+    },
+    "PT-HDR": {
+      "MAE": 0.005,
+      "RMSE": 0.007,
+      "sesgo": 0.005
+    },
+    "PT-A": {
+      "MAE": 0.056,
+      "RMSE": 0.065,
+      "sesgo": 0.05
+    },
+    "PT-B": {
+      "MAE": 0.064,
+      "RMSE": 0.076,
+      "sesgo": 0.058
+    },
+    "PT-C": {
+      "MAE": 0.088,
+      "RMSE": 0.089,
+      "sesgo": 0.088
+    },
+    "JT-P1": {
+      "MAE": 0.065,
+      "RMSE": 0.066,
+      "sesgo": -0.065
+    }
+  },
+  "decision_S03_nominal": [
+    "TBG-A",
+    "TBG-B"
+  ],
+  "decision_S03_calibrado": [
+    "TBG-A",
+    "TBG-B"
+  ],
+  "admisibles_nominal": 9,
+  "admisibles_calibrado": 8,
+  "correccion_sesgo_puesta_en_marcha": {
+    "Q_TOT": 0.012,
+    "Q_TBG-A": -0.015,
+    "Q_TBG-B": -0.028,
+    "Q_TBG-C": 0.046,
+    "P_HDR_m": -0.007,
+    "P_A1_m": -0.078,
+    "P_B1_m": -0.08,
+    "P_C1_m": -0.083,
+    "Pel_P1_kW": 0.018
+  },
+  "M1_fraccion_jornada_en_alarma_sin_fallo": {
+    "modelo_nominal": 0.997,
+    "modelo_calibrado": 0.526,
+    "calibrado_y_sesgo_corregido": 0.0
+  }
+}

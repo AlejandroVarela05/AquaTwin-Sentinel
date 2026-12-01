@@ -1,0 +1,11 @@
+# «Verdad oculta» del ACTIVO SIMULADO (clase C, hipótesis). El gemelo NO lee este fichero
+# (test_gemelo_no_lee_verdad_oculta): debe estimar estos valores calibrando con los datos que recibe.
+# Son deliberadamente distintos de los nominales de model/parametros.yaml para que la calibración y la
+# validación tengan sentido, e incluyen una discrepancia estructural (prefiltro) que el modelo del
+# gemelo no tiene como parámetro calibrable.
+rugosidad_mm: 0.035          # nominal del gemelo: la de parametros.yaml
+factor_altura_P1: 0.962      # P1 con algo de desgaste desde el primer día
+p_tobera_m: 1.7              # nominal del gemelo: 1,5 m
+factor_prefiltro: 1.5        # NO calibrable en el gemelo (error estructural)
+calidad_agua: {cloro_mgL: 1.2, pH: 7.5, turbidez_UNF: 0.6}
+semilla_ruido: 7

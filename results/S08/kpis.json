@@ -1,0 +1,151 @@
+{
+  "n_instantes": 108,
+  "paso_h": 0.08333333333333215,
+  "toboganes": {
+    "TBG-A": {
+      "Q_min_obs_Ls": 22.28,
+      "Q_max_obs_Ls": 28.03,
+      "Q_medio_Ls": 23.87,
+      "fraccion_cumple": 0.2778,
+      "Q_min_caso": 25.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-B": {
+      "Q_min_obs_Ls": 21.06,
+      "Q_max_obs_Ls": 25.04,
+      "Q_medio_Ls": 22.16,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 19.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-C": {
+      "Q_min_obs_Ls": 46.56,
+      "Q_max_obs_Ls": 50.03,
+      "Q_medio_Ls": 47.52,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 42.5,
+      "Q_max_caso": 57.5
+    }
+  },
+  "horas_tobogan_fuera_ventana": 6.5,
+  "disponibilidad_servicio": 0.7593,
+  "horas_tobogan_servidas": 20.5,
+  "horas_tobogan_programadas": 27.0,
+  "P_elec_media_marcha_kW": 30.583,
+  "energia_kWh": 290.535,
+  "coste_energia_EUR": 47.39,
+  "Q_total_medio_Ls": 110.17,
+  "P_hdr_media_m": 23.1,
+  "fuga_Q_max_Ls": 23.0,
+  "fuga_volumen_m3": 542.35,
+  "P_hidraulica_disipada_valvulas_kW": 6.527,
+  "avisos_epanet": [],
+  "energia_epanet_rpt": {
+    "P1": {
+      "pct_uso": 39.58,
+      "eficiencia_media_pct": 77.76,
+      "kWh_por_m3": 0.08,
+      "kW_medio": 30.7,
+      "kW_pico": 30.96,
+      "coste_dia": 47.56
+    },
+    "P2": {
+      "pct_uso": 0.0,
+      "eficiencia_media_pct": 0.0,
+      "kWh_por_m3": 0.0,
+      "kW_medio": 0.0,
+      "kW_pico": 0.0,
+      "coste_dia": 0.0
+    }
+  },
+  "casos": {
+    "sanos": {
+      "primera_alarma_tras_fuga_h": 13.000000000000124,
+      "retardo_min": 0.0,
+      "alarma_antes_de_la_fuga": false,
+      "primer_diagnostico_previo": null,
+      "diagnostico_previo": null,
+      "diagnostico": [
+        "fuga_ramal_A",
+        null
+      ],
+      "FT-A_leido_13h30_Ls": 22.05,
+      "TBG-A_real_13h30_Ls": 22.28
+    },
+    "FT-A congelado 12:30": {
+      "primera_alarma_tras_fuga_h": 13.000000000000124,
+      "retardo_min": 0.0,
+      "alarma_antes_de_la_fuga": true,
+      "primer_diagnostico_previo": [
+        12.650000000000107,
+        "indeterminado"
+      ],
+      "diagnostico_previo": [
+        "sensor_congelado",
+        "FT-A",
+        12.733
+      ],
+      "diagnostico": [
+        "sensor_congelado",
+        "FT-A"
+      ],
+      "FT-A_leido_13h30_Ls": 28.42,
+      "TBG-A_real_13h30_Ls": 22.28
+    },
+    "PT-HDR congelado 12:30": {
+      "primera_alarma_tras_fuga_h": 13.000000000000124,
+      "retardo_min": 0.0,
+      "alarma_antes_de_la_fuga": true,
+      "primer_diagnostico_previo": [
+        12.733333333333444,
+        "sensor_congelado"
+      ],
+      "diagnostico_previo": [
+        "sensor_congelado",
+        "PT-HDR",
+        12.733
+      ],
+      "diagnostico": [
+        "sensor_congelado",
+        "PT-HDR"
+      ],
+      "FT-A_leido_13h30_Ls": 22.05,
+      "TBG-A_real_13h30_Ls": 22.28
+    },
+    "pérdida 30 % paquetes": {
+      "primera_alarma_tras_fuga_h": 13.000000000000124,
+      "retardo_min": 0.0,
+      "alarma_antes_de_la_fuga": false,
+      "primer_diagnostico_previo": null,
+      "diagnostico_previo": null,
+      "diagnostico": [
+        "fuga_ramal_A",
+        null
+      ],
+      "FT-A_leido_13h30_Ls": 22.59,
+      "TBG-A_real_13h30_Ls": 22.28
+    },
+    "latencia 5 min": {
+      "primera_alarma_tras_fuga_h": 13.083333333333462,
+      "retardo_min": 5.0,
+      "alarma_antes_de_la_fuga": true,
+      "primer_diagnostico_previo": [
+        10.5,
+        "fuga_ramal_A"
+      ],
+      "diagnostico_previo": [
+        "fuga_ramal_A",
+        null,
+        10.5
+      ],
+      "diagnostico": [
+        "fuga_ramal_A",
+        null
+      ],
+      "FT-A_leido_13h30_Ls": 22.58,
+      "TBG-A_real_13h30_Ls": 22.28
+    }
+  },
+  "decision_sensores_ok": "OPERAR CON CONDICIONES",
+  "decision_sensor_esencial_averiado": "PARADA / REVISIÓN POR PERSONAL COMPETENTE"
+}

@@ -1,0 +1,10 @@
+.venv
+.git
+**/__pycache__
+.pytest_cache
+data/lake
+config/secretos
+run
+backups
+results/_historico
+*.pyc

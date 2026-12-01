@@ -1,0 +1,449 @@
+# Generado por maqueta/generar_maqueta.py
+version: '1.0'
+convenio_ids: IDs = elementos del modelo EPANET (model/base_aquatwin.inp) y tags del catálogo (config/catalogo_tags.yaml)
+SITIO:
+  PARQUE-GAL-01:
+    tipo: parque acuático ficticio (Galicia)
+    nota: El resto del parque es entorno contextual no simulado
+    AREAS:
+      ZONA-TOBOGANES:
+        tipo: zona modelada
+        SISTEMAS:
+          SALA-BOMBAS:
+            tipo: sala de bombas
+            EQUIPOS:
+              P1:
+                tipo: bomba centrífuga
+                elemento_modelo: P1
+                tags:
+                - JT-P1
+                - XA-P1
+                - YS-P1
+                as_built:
+                  fabricante: Lowara (Xylem)
+                  modelo: e-NSC 150-315/300 (selección de proyecto, dato A)
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              P2:
+                tipo: bomba centrífuga
+                elemento_modelo: P2
+                tags:
+                - JT-P2
+                - XA-P2
+                - YS-P2
+                as_built:
+                  fabricante: Lowara (Xylem)
+                  modelo: e-NSC 125-250/150 (selección de proyecto, dato A)
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              PF-01:
+                tipo: prefiltro de cesta
+                elemento_modelo: PF-01
+              COL-ASP:
+                tipo: aspiración común
+                elemento_modelo: J-ASP
+                tags:
+                - PT-ASP
+              COL-01:
+                tipo: colector de impulsión
+                elemento_modelo: T-COL
+                tags:
+                - FT-TOT
+                - PT-HDR
+              BP-01:
+                tipo: bypass DN20 de reserva
+                elemento_modelo: BP-01
+          DISTRIBUCION-Y-ATRACCIONES:
+            tipo: ramales y toboganes
+            EQUIPOS:
+              RAMAL-A:
+                tipo: ramal de impulsión
+                tags:
+                - ZS-VS-A
+                - ZT-VE-A
+                componentes:
+                  VS-A:
+                    tipo: válvula de seccionamiento
+                    elemento_modelo: VS-A
+                    tags:
+                    - ZS-VS-A
+                  VE-A:
+                    tipo: válvula de equilibrado (TCV)
+                    elemento_modelo: VE-A
+                    tags:
+                    - ZT-VE-A
+                  T-A1:
+                    tipo: tubería enterrada
+                    elemento_modelo: T-A1
+                    DN_mm: 150.0
+                    longitud_m: 71.5
+                  T-A2:
+                    tipo: montante de la torre
+                    elemento_modelo: T-A2
+                    longitud_m: 17.0
+                    tags:
+                    - FT-A
+              TBG-A:
+                tipo: tobogán acuático (atracción tipo)
+                tags:
+                - FT-A
+                - PT-A
+                - ZS-VA-A
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: WhiteWater AquaTube (25 L/s, 11 m) y AQUARENA bodyslide (90-120 m3/h)
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+                componentes:
+                  VA-A:
+                    tipo: válvula de servicio
+                    elemento_modelo: VA-A
+                    tags:
+                    - ZS-VA-A
+                  N-A:
+                    tipo: tobera de salida (emisor)
+                    elemento_modelo: N-A
+                    cota_m: 112.0
+              RAMAL-B:
+                tipo: ramal de impulsión
+                tags:
+                - ZS-VS-B
+                - ZT-VE-B
+                componentes:
+                  VS-B:
+                    tipo: válvula de seccionamiento
+                    elemento_modelo: VS-B
+                    tags:
+                    - ZS-VS-B
+                  VE-B:
+                    tipo: válvula de equilibrado (TCV)
+                    elemento_modelo: VE-B
+                    tags:
+                    - ZT-VE-B
+                  T-B1:
+                    tipo: tubería enterrada
+                    elemento_modelo: T-B1
+                    DN_mm: 150.0
+                    longitud_m: 101.0
+                  T-B2:
+                    tipo: montante de la torre
+                    elemento_modelo: T-B2
+                    longitud_m: 20.0
+                    tags:
+                    - FT-B
+              TBG-B:
+                tipo: tobogán acuático (atracción tipo)
+                tags:
+                - FT-B
+                - PT-B
+                - ZS-VA-B
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: WhiteWater Speed Slide (19 L/s, 18 m) y AQUARENA TurboSlide (90-120 m3/h, 6-20 m)
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+                componentes:
+                  VA-B:
+                    tipo: válvula de servicio
+                    elemento_modelo: VA-B
+                    tags:
+                    - ZS-VA-B
+                  N-B:
+                    tipo: tobera de salida (emisor)
+                    elemento_modelo: N-B
+                    cota_m: 115.0
+              RAMAL-C:
+                tipo: ramal de impulsión
+                tags:
+                - ZS-VS-C
+                - ZT-VE-C
+                componentes:
+                  VS-C:
+                    tipo: válvula de seccionamiento
+                    elemento_modelo: VS-C
+                    tags:
+                    - ZS-VS-C
+                  VE-C:
+                    tipo: válvula de equilibrado (TCV)
+                    elemento_modelo: VE-C
+                    tags:
+                    - ZT-VE-C
+                  T-C1:
+                    tipo: tubería enterrada
+                    elemento_modelo: T-C1
+                    DN_mm: 200.0
+                    longitud_m: 63.5
+                  T-C2:
+                    tipo: montante de la torre
+                    elemento_modelo: T-C2
+                    longitud_m: 12.0
+                    tags:
+                    - FT-C
+              TBG-C:
+                tipo: tobogán acuático (atracción tipo)
+                tags:
+                - FT-C
+                - PT-C
+                - ZS-VA-C
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: WhiteWater Pool Sider (50 L/s, 6 m, canal 0,9 m)
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+                componentes:
+                  VA-C:
+                    tipo: válvula de servicio
+                    elemento_modelo: VA-C
+                    tags:
+                    - ZS-VA-C
+                  N-C:
+                    tipo: tobera de salida (emisor)
+                    elemento_modelo: N-C
+                    cota_m: 107.0
+          VASO:
+            tipo: vaso de recepción
+            EQUIPOS:
+              VASO-01:
+                tipo: vaso (depósito de carga constante)
+                elemento_modelo: R0
+                tags:
+                - AT-CL
+                - AT-PH
+                - AT-TUR
+          INSTRUMENTACION:
+            tipo: instrumentación de campo
+            EQUIPOS:
+              FT-TOT:
+                tipo: instrumento (Caudal total impulsado (colector))
+                tags:
+                - FT-TOT
+                ubicacion_modelo: T-COL
+                unidad: L/s
+                rango:
+                - 0
+                - 160
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              FT-A:
+                tipo: instrumento (Caudal al tobogán A (ramal A))
+                tags:
+                - FT-A
+                ubicacion_modelo: T-A2
+                unidad: L/s
+                rango:
+                - 0
+                - 60
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              FT-B:
+                tipo: instrumento (Caudal al tobogán B (ramal B))
+                tags:
+                - FT-B
+                ubicacion_modelo: T-B2
+                unidad: L/s
+                rango:
+                - 0
+                - 60
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              FT-C:
+                tipo: instrumento (Caudal al tobogán C (ramal C))
+                tags:
+                - FT-C
+                ubicacion_modelo: T-C2
+                unidad: L/s
+                rango:
+                - 0
+                - 100
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              PT-ASP:
+                tipo: instrumento (Presión en la aspiración común)
+                tags:
+                - PT-ASP
+                ubicacion_modelo: J-ASP
+                unidad: m
+                rango:
+                - -5
+                - 10
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              PT-HDR:
+                tipo: instrumento (Presión en el colector de impulsión)
+                tags:
+                - PT-HDR
+                ubicacion_modelo: J-HDR
+                unidad: m
+                rango:
+                - 0
+                - 60
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              PT-A:
+                tipo: instrumento (Presión a pie de torre A)
+                tags:
+                - PT-A
+                ubicacion_modelo: J-A1
+                unidad: m
+                rango:
+                - 0
+                - 60
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              PT-B:
+                tipo: instrumento (Presión a pie de torre B)
+                tags:
+                - PT-B
+                ubicacion_modelo: J-B1
+                unidad: m
+                rango:
+                - 0
+                - 60
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              PT-C:
+                tipo: instrumento (Presión a pie de torre C)
+                tags:
+                - PT-C
+                ubicacion_modelo: J-C1
+                unidad: m
+                rango:
+                - 0
+                - 60
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              JT-P1:
+                tipo: instrumento (Potencia eléctrica absorbida por P1)
+                tags:
+                - JT-P1
+                ubicacion_modelo: P1
+                unidad: kW
+                rango:
+                - 0
+                - 60
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              JT-P2:
+                tipo: instrumento (Potencia eléctrica absorbida por P2)
+                tags:
+                - JT-P2
+                ubicacion_modelo: P2
+                unidad: kW
+                rango:
+                - 0
+                - 40
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              AT-CL:
+                tipo: instrumento (Cloro libre residual en el vaso de recepción)
+                tags:
+                - AT-CL
+                ubicacion_modelo: R0
+                unidad: mg/L
+                rango:
+                - 0
+                - 10
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              AT-PH:
+                tipo: instrumento (pH en el vaso de recepción)
+                tags:
+                - AT-PH
+                ubicacion_modelo: R0
+                unidad: '-'
+                rango:
+                - 0
+                - 14
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'
+              AT-TUR:
+                tipo: instrumento (Turbidez en el vaso de recepción)
+                tags:
+                - AT-TUR
+                ubicacion_modelo: R0
+                unidad: UNF
+                rango:
+                - 0
+                - 50
+                as_built:
+                  fabricante: 'N/D (activo ficticio: completar en una instalación real)'
+                  modelo: 'N/D (activo ficticio: completar en una instalación real)'
+                  numero_serie: 'N/D (activo ficticio: completar en una instalación real)'
+                  firmware: 'N/D (activo ficticio: completar en una instalación real)'
+                  fecha_instalacion: 'N/D (activo ficticio: completar en una instalación real)'
+                  ultima_calibracion: 'N/D (activo ficticio: completar en una instalación real)'

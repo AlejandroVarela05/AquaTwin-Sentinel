@@ -1,0 +1,109 @@
+  Page 1                                    Thu Nov 26 16:41:26 2026
+
+  ******************************************************************
+  *                           E P A N E T                          *
+  *                   Hydraulic and Water Quality                  *
+  *                   Analysis for Pipe Networks                   *
+  *                         Version 2.2                            *
+  ******************************************************************
+  
+  Analysis begun Thu Nov 26 16:41:26 2026
+
+   
+  Hydraulic Status:
+  -----------------------------------------------------------------------
+     0:00:00: Balancing the network:
+
+              Trial  1: relative flow change = 0.782146
+              Trial  2: relative flow change = 0.012409
+              Trial  3: relative flow change = 0.005728
+              Trial  4: relative flow change = 0.002216
+              Trial  5: relative flow change = 0.000496
+              Trial  6: relative flow change = 0.000028
+              Trial  7: relative flow change = 0.000000
+                        maximum  flow change = 0.0000 for Link P2
+                        maximum  head error  = 0.0000 for Link BP-01
+
+     0:00:00: Balanced after 7 trials
+     0:00:00: Reservoir R0 is emptying
+   
+  WARNING: Negative pressures at 0:00:00 hrs.
+  WARNING: Pump P2 open but exceeds maximum flow at 0:00:00 hrs.
+   
+   
+   
+  Energy Usage:
+  ----------------------------------------------------------------
+             Usage   Avg.     Kw-hr      Avg.      Peak      Cost
+  Pump      Factor Effic.       /m3        Kw        Kw      /day
+  ----------------------------------------------------------------
+  P1          0.00   0.00      0.00      0.00      0.00      0.00
+  P2        100.00  67.35      0.04     15.06     15.06     58.95
+  ----------------------------------------------------------------
+                                         Demand Charge:      0.00
+                                         Total Cost:        58.95
+   
+   
+  Node Results:
+  ----------------------------------------------
+                     Demand      Head  Pressure
+  Node                  L/s         m         m
+  ----------------------------------------------
+  J-PF                 0.00     99.85      2.85
+  J-ASP                0.00     99.73      2.73
+  J-P1D                0.00    108.85     11.85
+  J-P2D                0.00    109.69     12.69
+  J-HDR                0.00    108.85     11.35
+  J-MAN                0.00    108.74     11.24
+  J-A1s                0.00    108.48     10.98
+  J-AL                 0.00    107.87      8.87
+  J-LK                 0.00    107.87      8.87
+  J-A0                 0.00    107.25      8.25
+  J-A1                 0.00    101.13      2.13
+  N-A                 28.00    100.34    -11.66
+  J-A2                 0.00    100.38    -11.12
+  J-B1s                0.00    108.53     11.03
+  J-B0                 0.00    107.22      8.22
+  J-B1                 0.00    104.00      5.00
+  N-B                 25.00    103.34    -11.66
+  J-B2                 0.00    103.37    -11.13
+  J-C1s                0.00    108.48     10.98
+  J-C0                 0.00    107.58      8.58
+  J-C1                 0.00     96.02     -2.98
+  N-C                 50.00     95.34    -11.66
+  J-C2                 0.00     95.38    -11.12
+  R0                -103.00    100.00     -0.00  Reservoir
+   
+   
+  Link Results:
+  ----------------------------------------------
+                       Flow  Velocity  Headloss
+  Link                  L/s       m/s    /1000m
+  ----------------------------------------------
+  T-ASP              103.80      1.08     12.73
+  PF-01              103.80      1.08    120.94
+  CV-P1               -0.00      0.00      0.00
+  CV-P2              103.80      2.11    211.25
+  BP-01                0.80      2.55    589.99
+  T-COL              103.00      1.46     26.51
+  VS-A                28.00      1.58    524.49
+  T-A1a               28.00      1.58     17.24
+  T-A1b               28.00      1.58     17.24
+  LK-A                 0.00      0.00      0.00
+  T-A2                28.00      1.58     43.79
+  VA-A                28.00      1.58     38.53
+  VS-B                25.00      1.41    418.34
+  T-B1                25.00      1.41     12.97
+  T-B2                25.00      1.41     31.44
+  VA-B                25.00      1.41     30.94
+  VS-C                50.00      1.59    525.38
+  T-C1                50.00      1.59     14.14
+  T-C2                50.00      1.59     53.35
+  VA-C                50.00      1.59     35.08
+  P1                   0.00      0.00      0.00  Pump
+  P2                 103.80      0.00     -9.97  Pump
+  VE-A                28.00      1.58      6.12  TCV
+  VE-B                25.00      1.41      3.22  TCV
+  VE-C                50.00      1.59     11.56  TCV
+   
+  Analysis ended Thu Nov 26 16:41:26 2026

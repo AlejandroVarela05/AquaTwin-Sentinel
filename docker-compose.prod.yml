@@ -1,0 +1,11 @@
+# Superposición de PRODUCCIÓN: TLS obligatorio en MQTT (8883), lectura de la API con token, sin puerto MQTT
+# en claro publicado y sin panel del activo simulado (en una planta real no existe: lo sustituye el PLC/SCADA).
+services:
+  broker:
+    environment: {AQUATWIN_ENTORNO: produccion, MQTT_TLS: "1", MQTT_BIND: 0.0.0.0}
+    ports: !override ["127.0.0.1:8883:8883"]
+  activo:
+    environment: {AQUATWIN_ENTORNO: produccion, MQTT_HOST: broker, MQTT_TLS: "1"}
+    ports: !reset []
+  gemelo:
+    environment: {AQUATWIN_ENTORNO: produccion, MQTT_HOST: broker, MQTT_TLS: "1", AQUATWIN_VIVO: "1"}

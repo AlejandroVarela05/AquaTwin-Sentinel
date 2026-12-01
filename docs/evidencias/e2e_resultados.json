@@ -1,0 +1,105 @@
+{
+ "E2E-01_normal": {
+  "muestras": 59,
+  "muestras_con_alarma": 0,
+  "ok": true
+ },
+ "E2E-02_disparo_P1": {
+  "t_alerta_s": 2.1,
+  "t_recomendacion_s": 0.5,
+  "recomendacion": "Arrancar P2, abrir TBG-A, TBG-B con válvulas reequilibradas (14,1 kW). Todos los toboganes abiertos quedan dentro de su ventana (margen mínimo 3,0 L/s).",
+  "aplicar_http": 200,
+  "t_aplicada_s": 0.5,
+  "bombas_tras_aplicar": [
+   "P2"
+  ],
+  "toboganes_tras_aplicar": [
+   "A",
+   "B"
+  ],
+  "caudales_tras_aplicar": {
+   "A": 27.9295,
+   "B": 24.9668,
+   "C": 0.1306
+  },
+  "ok": true,
+  "rearme_sin_confirmar": "RECHAZADO"
+ },
+ "E2E-03_fuga_A": {
+  "t_diagnostico_s": 9.5,
+  "fuga_estimada": {
+   "area_equivalente_cm2": 20,
+   "caudal_fuga_estimado_Ls": 22.8,
+   "punto_P1_con_fuga": {
+    "Q_Ls": 111.1,
+    "H_m": 21.08
+   },
+   "metodo": "búsqueda 1D del área de fuga en el ramal A con EPANET (resolución de la rejilla 2-10 cm²)"
+  },
+  "fuga_real_Ls_segun_activo": 22.8,
+  "maqueta": {
+   "ruta": [
+    "PARQUE-GAL-01",
+    "ZONA-TOBOGANES",
+    "DISTRIBUCION-Y-ATRACCIONES",
+    "RAMAL-A"
+   ],
+   "tipo": "ramal de impulsión",
+   "tags_relacionados": [
+    "FT-A",
+    "ZS-VS-A",
+    "ZT-VE-A"
+   ],
+   "componentes": [
+    "VS-A",
+    "VE-A",
+    "T-A1",
+    "T-A2"
+   ]
+  },
+  "recomendacion": "Arrancar P1, abrir TBG-B, TBG-C y aislar el ramal A con válvulas reequilibradas (25,8 kW). Todos los toboganes abiertos quedan dentro de su ventana (margen mínimo 6,0 L/s).",
+  "t_aplicada_s": 0.5,
+  "ok": true
+ },
+ "E2E-04_FT-B_congelado": {
+  "t_deteccion_s": 28.0,
+  "alerta": [
+   "Instrumento FT-B no fiable (posible_congelado): revisar/calibrar."
+  ],
+  "ok": true
+ },
+ "E2E-05_corte": {
+  "t_deteccion_s": 0.5,
+  "motivo_calidad": "activo_desconectado",
+  "estado_activo_en_corte": {
+   "estado": "offline",
+   "t": "2026-11-30T16:48:21.422840+00:00",
+   "motivo": "conexión perdida (LWT)"
+  },
+  "t_recuperacion_s": 2.6,
+  "lecturas_reenviadas_en_historico": 7,
+  "ok": true
+ },
+ "E2E-06_seguridad": {
+  "sin_token": 401,
+  "token_lector": 403,
+  "ok": true
+ },
+ "E2E-07_cloro": {
+  "t_alerta_s": 82.5,
+  "alertas": [
+   "AT-CL = 0.48 fuera del valor paramétrico (0.5-2.0). Investigar y corregir (RD 742/2013, anexo I (cloro libre residual: «en caso de ausencia o superación de 5 mg/L se cerrará el vaso»))."
+  ],
+  "destinatario": "Responsable de calidad del agua",
+  "ok": true
+ },
+ "resumen": {
+  "E2E-01_normal": true,
+  "E2E-02_disparo_P1": true,
+  "E2E-03_fuga_A": true,
+  "E2E-04_FT-B_congelado": true,
+  "E2E-05_corte": true,
+  "E2E-06_seguridad": true,
+  "E2E-07_cloro": true
+ }
+}

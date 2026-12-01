@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: aquatwin-sentinel
+Version: 1.0.0
+Summary: Gemelo digital académico de la zona de tres toboganes de un parque acuático ficticio (EPANET 2.2 + IA + 3D)
+Requires-Python: >=3.10
+Requires-Dist: wntr==1.5.0
+Requires-Dist: six
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scipy
+Requires-Dist: matplotlib
+Requires-Dist: pyyaml
+Requires-Dist: scikit-learn
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: pymupdf
+Requires-Dist: pypdf
+Requires-Dist: python-pptx
+Requires-Dist: markdown
+Requires-Dist: httpx
+Requires-Dist: pytest

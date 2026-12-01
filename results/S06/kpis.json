@@ -1,0 +1,95 @@
+{
+  "n_instantes": 108,
+  "paso_h": 0.08333333333333215,
+  "toboganes": {
+    "TBG-A": {
+      "Q_min_obs_Ls": 28.03,
+      "Q_max_obs_Ls": 28.03,
+      "Q_medio_Ls": 28.03,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 25.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-B": {
+      "Q_min_obs_Ls": 25.04,
+      "Q_max_obs_Ls": 25.04,
+      "Q_medio_Ls": 25.04,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 19.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-C": {
+      "Q_min_obs_Ls": 50.03,
+      "Q_max_obs_Ls": 50.03,
+      "Q_medio_Ls": 50.03,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 42.5,
+      "Q_max_caso": 57.5
+    }
+  },
+  "horas_tobogan_fuera_ventana": 0.0,
+  "disponibilidad_servicio": 1.0,
+  "horas_tobogan_servidas": 27.0,
+  "horas_tobogan_programadas": 27.0,
+  "P_elec_media_marcha_kW": 30.104,
+  "energia_kWh": 285.986,
+  "coste_energia_EUR": 46.64,
+  "Q_total_medio_Ls": 103.1,
+  "P_hdr_media_m": 24.53,
+  "fuga_Q_max_Ls": 0.0,
+  "fuga_volumen_m3": 0.0,
+  "P_hidraulica_disipada_valvulas_kW": 8.164,
+  "avisos_epanet": [],
+  "energia_epanet_rpt": {
+    "P1": {
+      "pct_uso": 39.58,
+      "eficiencia_media_pct": 78.67,
+      "kWh_por_m3": 0.08,
+      "kW_medio": 30.12,
+      "kW_pico": 30.12,
+      "coste_dia": 46.67
+    },
+    "P2": {
+      "pct_uso": 0.0,
+      "eficiencia_media_pct": 0.0,
+      "kWh_por_m3": 0.0,
+      "kW_medio": 0.0,
+      "kW_pico": 0.0,
+      "coste_dia": 0.0
+    }
+  },
+  "balance_normal": {
+    "volumen_recirculado_m3": 3570.4,
+    "perdidas_netas_m3": 11.85,
+    "evaporacion_m3": 1.8,
+    "arrastre_m3": 4.05,
+    "lavado_m3": 6.0,
+    "fuga_m3": 0.0,
+    "reposicion_m3": 0.0,
+    "nivel_min_cm": -2.63,
+    "nivel_max_cm": -0.0,
+    "nivel_final_cm": -2.63,
+    "cierre_balance_m3": 0.0
+  },
+  "balance_fuga_sin_reposicion": {
+    "volumen_recirculado_m3": 3798.1,
+    "perdidas_netas_m3": 554.12,
+    "evaporacion_m3": 1.8,
+    "arrastre_m3": 4.05,
+    "lavado_m3": 6.0,
+    "fuga_m3": 542.27,
+    "reposicion_m3": 0.0,
+    "nivel_min_cm": -122.25,
+    "nivel_max_cm": -0.0,
+    "nivel_final_cm": -122.25,
+    "cierre_balance_m3": 538.28
+  },
+  "hora_descenso_admisible_superado": "13:43",
+  "sensibilidad_nivel_R0": {
+    "descenso_m": 0.2,
+    "dQ_TBG-A_Ls": -0.143,
+    "dQ_TBG-B_Ls": -0.184,
+    "dQ_TBG-C_Ls": -0.168
+  },
+  "descenso_nivel_fuga_sin_reposicion_cm": 122.3
+}

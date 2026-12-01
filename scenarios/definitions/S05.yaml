@@ -1,0 +1,8 @@
+scenario_id: S05
+pregunta: 'Fallos encadenados: ¿la alerta distingue causas? ¿qué empeora?'
+variable: P1 −8 % altura; fuga 6 cm² a las 13:00; sesgo +10 % en FT-B desde 12:00
+modo: EPS 24 h + sensores + diagnóstico diferencial
+evento: 12:00 / 13:00
+semilla: 505
+funcion: aquatwin.scenarios_extra.s05
+salidas: results/S05/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

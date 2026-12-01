@@ -1,0 +1,1673 @@
+{
+  "meta": {
+    "scenario_id": "IA",
+    "semilla": null,
+    "version_aquatwin": "1.0.0",
+    "hash_parametros": "a2069e118f390066",
+    "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+    "commit_git": "sin-commit-modificado",
+    "fecha_ejecucion": "2026-11-26T16:41:47+01:00",
+    "ntrain": 150,
+    "ntest": 100,
+    "replicas": 3,
+    "clases": [
+      "normal",
+      "degradacion_bomba",
+      "fuga_ramal_A",
+      "prefiltro_colmatado",
+      "sesgo_sensor",
+      "sensor_congelado"
+    ],
+    "division": "por episodio (semillas disjuntas)"
+  },
+  "config_completa": {
+    "resumen": {
+      "M0_umbrales": {
+        "prueba": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.2623,
+            "desv": 0.0401,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.414,
+            "desv": 0.0504,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.6111,
+            "desv": 0.056,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 2.7333,
+            "desv": 0.1247,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.2638,
+            "desv": 0.0409,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.4159,
+            "desv": 0.0502,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.5564,
+            "desv": 0.0205,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 120.6667,
+            "desv": 85.0453,
+            "n_rep": 3
+          }
+        }
+      },
+      "M1_residuos_fisicos": {
+        "prueba": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.9505,
+            "desv": 0.0076,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.9746,
+            "desv": 0.004,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.067,
+            "desv": 0.0948,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.0138,
+            "desv": 0.0115,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 1.5,
+            "desv": 0.4243,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.9449,
+            "desv": 0.0017,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.9741,
+            "desv": 0.0064,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.9868,
+            "desv": 0.0033,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.152,
+            "desv": 0.215,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 5.2,
+            "desv": 1.5642,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.9716,
+            "desv": 0.024,
+            "n_rep": 3
+          }
+        }
+      },
+      "M2_random_forest": {
+        "prueba": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.8089,
+            "desv": 0.0681,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.8927,
+            "desv": 0.0425,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.1268,
+            "desv": 0.0576,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 7.6,
+            "desv": 1.9201,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.855,
+            "desv": 0.0627,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.7026,
+            "desv": 0.0614,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.8237,
+            "desv": 0.0433,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.165,
+            "desv": 0.093,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 11.8,
+            "desv": 2.9405,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.8018,
+            "desv": 0.0771,
+            "n_rep": 3
+          }
+        }
+      },
+      "M2b_isolation_forest": {
+        "prueba": {
+          "precision": {
+            "media": 0.7368,
+            "desv": 0.1731,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.0125,
+            "desv": 0.0043,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.0245,
+            "desv": 0.0085,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 6.4977,
+            "desv": 2.6397,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.6089,
+            "desv": 0.117,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 3.1333,
+            "desv": 0.2625,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 0.8336,
+            "desv": 0.1237,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.0146,
+            "desv": 0.004,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.0286,
+            "desv": 0.0077,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 5.1007,
+            "desv": 3.215,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.7066,
+            "desv": 0.0401,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 6.4,
+            "desv": 5.162,
+            "n_rep": 3
+          }
+        }
+      }
+    },
+    "replica0": {
+      "M0_umbrales": {
+        "prueba": {
+          "precision": 1.0,
+          "recall": 0.2635,
+          "F1": 0.4171,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.5775,
+          "retardo_mediano_min": 2.9,
+          "retardo_p90_min": 396.1,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 6345,
+            "FP": 0,
+            "FN": 17738,
+            "TN": 29917
+          }
+        },
+        "prueba_dificil": {
+          "precision": 1.0,
+          "recall": 0.2272,
+          "F1": 0.3703,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.561,
+          "retardo_mediano_min": 158.4,
+          "retardo_p90_min": 287.0,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 3142,
+            "FP": 0,
+            "FN": 10687,
+            "TN": 13171
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 0.45,
+          "fuga_ramal_A": 0.75,
+          "prefiltro_colmatado": 0.625,
+          "sesgo_sensor": 0.267,
+          "sensor_congelado": 0.0
+        }
+      },
+      "M1_residuos_fisicos": {
+        "prueba": {
+          "precision": 1.0,
+          "recall": 0.9406,
+          "F1": 0.9694,
+          "falsas_alarmas_por_100h": 0.201,
+          "tasa_no_detectados": 0.0282,
+          "retardo_mediano_min": 1.8,
+          "retardo_p90_min": 30.9,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 22653,
+            "FP": 1,
+            "FN": 1430,
+            "TN": 29916
+          },
+          "diagnostico_acierto": 0.9437,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 20,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 16,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 8,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 13,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 10
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 2,
+              "sensor_congelado": 0
+            }
+          }
+        },
+        "prueba_dificil": {
+          "precision": 0.9999,
+          "recall": 0.9719,
+          "F1": 0.9857,
+          "falsas_alarmas_por_100h": 0.456,
+          "tasa_no_detectados": 0.0,
+          "retardo_mediano_min": 4.3,
+          "retardo_p90_min": 23.3,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 13441,
+            "FP": 2,
+            "FN": 388,
+            "TN": 13169
+          },
+          "diagnostico_acierto": 1.0,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 11,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 9,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 7,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 9,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 5
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            }
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 1.0,
+          "fuga_ramal_A": 1.0,
+          "prefiltro_colmatado": 1.0,
+          "sesgo_sensor": 0.867,
+          "sensor_congelado": 1.0
+        }
+      },
+      "M2_random_forest": {
+        "prueba": {
+          "precision": 1.0,
+          "recall": 0.8322,
+          "F1": 0.9084,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.1268,
+          "retardo_mediano_min": 9.9,
+          "retardo_p90_min": 43.0,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 20041,
+            "FP": 0,
+            "FN": 4042,
+            "TN": 29917
+          },
+          "diagnostico_acierto": 0.8592,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 20,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 1,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 16,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 7,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 9,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 9
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 6,
+              "sensor_congelado": 3
+            }
+          }
+        },
+        "prueba_dificil": {
+          "precision": 1.0,
+          "recall": 0.7293,
+          "F1": 0.8434,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.122,
+          "retardo_mediano_min": 11.1,
+          "retardo_p90_min": 32.8,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 10085,
+            "FP": 0,
+            "FN": 3744,
+            "TN": 13171
+          },
+          "diagnostico_acierto": 0.8049,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 11,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 6,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 7,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 3,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 6,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 3
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 3,
+              "sensor_congelado": 2
+            }
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 1.0,
+          "fuga_ramal_A": 1.0,
+          "prefiltro_colmatado": 1.0,
+          "sesgo_sensor": 0.6,
+          "sensor_congelado": 0.75
+        }
+      },
+      "M2b_isolation_forest": {
+        "prueba": {
+          "precision": 0.7902,
+          "recall": 0.0127,
+          "F1": 0.0249,
+          "falsas_alarmas_por_100h": 5.415,
+          "tasa_no_detectados": 0.6197,
+          "retardo_mediano_min": 3.0,
+          "retardo_p90_min": 7.9,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 305,
+            "FP": 81,
+            "FN": 23778,
+            "TN": 29836
+          }
+        },
+        "prueba_dificil": {
+          "precision": 0.9458,
+          "recall": 0.0202,
+          "F1": 0.0395,
+          "falsas_alarmas_por_100h": 1.822,
+          "tasa_no_detectados": 0.7561,
+          "retardo_mediano_min": 2.7,
+          "retardo_p90_min": 18.0,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 279,
+            "FP": 16,
+            "FN": 13550,
+            "TN": 13155
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 0.2,
+          "fuga_ramal_A": 0.938,
+          "prefiltro_colmatado": 1.0,
+          "sesgo_sensor": 0.0,
+          "sensor_congelado": 0.0
+        }
+      },
+      "_m1_umbral_h": 1.0621816004447682,
+      "_m1_sigma": {
+        "FT-TOT": 0.5924301768554768,
+        "FT-A": 0.21924421274470426,
+        "FT-B": 0.22597651536950267,
+        "FT-C": 0.35898117785157513,
+        "PT-ASP": 0.0501754413332947,
+        "PT-HDR": 0.08007785244576596,
+        "PT-A": 0.07935403062466281,
+        "PT-B": 0.07938784364195649,
+        "PT-C": 0.08015024672809054,
+        "JT-P1": 0.3464422942172185,
+        "JT-P2": 0.05026488886001647
+      },
+      "_m2_importancias": {
+        "balance_masa": 0.1831,
+        "PT-ASP_m": 0.1432,
+        "FT-TOT_m": 0.0994,
+        "FT-B_m": 0.0735,
+        "JT-P1_m": 0.0719,
+        "PT-HDR_m": 0.0701,
+        "PT-A_m": 0.054,
+        "FT-C_m": 0.0497,
+        "FT-A_sd": 0.047,
+        "PT-B_m": 0.0469
+      }
+    }
+  },
+  "config_minima": {
+    "resumen": {
+      "M0_umbrales": {
+        "prueba": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.2259,
+            "desv": 0.0508,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.3657,
+            "desv": 0.0688,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.6384,
+            "desv": 0.0466,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 2.8,
+            "desv": 0.0816,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.2644,
+            "desv": 0.0405,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.4166,
+            "desv": 0.0497,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.5564,
+            "desv": 0.0205,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 122.1667,
+            "desv": 86.4714,
+            "n_rep": 3
+          }
+        }
+      },
+      "M1_residuos_fisicos": {
+        "prueba": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.6995,
+            "desv": 0.0277,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.8228,
+            "desv": 0.0193,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.2624,
+            "desv": 0.0297,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 1.0667,
+            "desv": 0.2055,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.7239,
+            "desv": 0.0361,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 1.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.7521,
+            "desv": 0.0511,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.8575,
+            "desv": 0.0338,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.0,
+            "desv": 0.0,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.2157,
+            "desv": 0.0575,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 7.6,
+            "desv": 4.8929,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.7843,
+            "desv": 0.0575,
+            "n_rep": 3
+          }
+        }
+      },
+      "M2_random_forest": {
+        "prueba": {
+          "precision": {
+            "media": 0.9997,
+            "desv": 0.0003,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.6193,
+            "desv": 0.0092,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.7648,
+            "desv": 0.007,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.404,
+            "desv": 0.1663,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.2993,
+            "desv": 0.0348,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 5.2333,
+            "desv": 0.3399,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.7007,
+            "desv": 0.0348,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 0.9999,
+            "desv": 0.0001,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.6369,
+            "desv": 0.0015,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.7781,
+            "desv": 0.0011,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 0.3023,
+            "desv": 0.2138,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.2501,
+            "desv": 0.0319,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 11.8667,
+            "desv": 3.6935,
+            "n_rep": 3
+          },
+          "diagnostico_acierto": {
+            "media": 0.7157,
+            "desv": 0.0359,
+            "n_rep": 3
+          }
+        }
+      },
+      "M2b_isolation_forest": {
+        "prueba": {
+          "precision": {
+            "media": 0.8835,
+            "desv": 0.0402,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.0186,
+            "desv": 0.0055,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.0363,
+            "desv": 0.0105,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 4.5263,
+            "desv": 1.055,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.51,
+            "desv": 0.0385,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 4.1333,
+            "desv": 1.0781,
+            "n_rep": 3
+          }
+        },
+        "prueba_dificil": {
+          "precision": {
+            "media": 0.8969,
+            "desv": 0.0756,
+            "n_rep": 3
+          },
+          "recall": {
+            "media": 0.0206,
+            "desv": 0.0148,
+            "n_rep": 3
+          },
+          "F1": {
+            "media": 0.04,
+            "desv": 0.0281,
+            "n_rep": 3
+          },
+          "falsas_alarmas_por_100h": {
+            "media": 3.784,
+            "desv": 1.1661,
+            "n_rep": 3
+          },
+          "tasa_no_detectados": {
+            "media": 0.5402,
+            "desv": 0.0283,
+            "n_rep": 3
+          },
+          "retardo_mediano_min": {
+            "media": 82.0667,
+            "desv": 57.5491,
+            "n_rep": 3
+          }
+        }
+      }
+    },
+    "replica0": {
+      "M0_umbrales": {
+        "prueba": {
+          "precision": 1.0,
+          "recall": 0.2389,
+          "F1": 0.3857,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.6056,
+          "retardo_mediano_min": 2.9,
+          "retardo_p90_min": 402.1,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 5754,
+            "FP": 0,
+            "FN": 18329,
+            "TN": 29917
+          }
+        },
+        "prueba_dificil": {
+          "precision": 1.0,
+          "recall": 0.2289,
+          "F1": 0.3725,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.561,
+          "retardo_mediano_min": 158.4,
+          "retardo_p90_min": 284.7,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 3165,
+            "FP": 0,
+            "FN": 10664,
+            "TN": 13171
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 0.45,
+          "fuga_ramal_A": 0.562,
+          "prefiltro_colmatado": 0.75,
+          "sesgo_sensor": 0.267,
+          "sensor_congelado": 0.0
+        }
+      },
+      "M1_residuos_fisicos": {
+        "prueba": {
+          "precision": 1.0,
+          "recall": 0.712,
+          "F1": 0.8317,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.2676,
+          "retardo_mediano_min": 1.1,
+          "retardo_p90_min": 35.2,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 17146,
+            "FP": 0,
+            "FN": 6937,
+            "TN": 29917
+          },
+          "diagnostico_acierto": 0.7324,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 20,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 16,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 8,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 5,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 3
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 10,
+              "sensor_congelado": 9
+            }
+          }
+        },
+        "prueba_dificil": {
+          "precision": 1.0,
+          "recall": 0.769,
+          "F1": 0.8694,
+          "falsas_alarmas_por_100h": 0.0,
+          "tasa_no_detectados": 0.1951,
+          "retardo_mediano_min": 6.1,
+          "retardo_p90_min": 22.2,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 10634,
+            "FP": 0,
+            "FN": 3195,
+            "TN": 13171
+          },
+          "diagnostico_acierto": 0.8049,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 11,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 9,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 7,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 5,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 1
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 4,
+              "sensor_congelado": 4
+            }
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 1.0,
+          "fuga_ramal_A": 1.0,
+          "prefiltro_colmatado": 1.0,
+          "sesgo_sensor": 0.333,
+          "sensor_congelado": 0.25
+        }
+      },
+      "M2_random_forest": {
+        "prueba": {
+          "precision": 0.9993,
+          "recall": 0.6285,
+          "F1": 0.7716,
+          "falsas_alarmas_por_100h": 0.602,
+          "tasa_no_detectados": 0.3239,
+          "retardo_mediano_min": 5.1,
+          "retardo_p90_min": 35.0,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 15135,
+            "FP": 10,
+            "FN": 8948,
+            "TN": 29907
+          },
+          "diagnostico_acierto": 0.6761,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 20,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 16,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 8,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 1,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 3
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 14,
+              "sensor_congelado": 9
+            }
+          }
+        },
+        "prueba_dificil": {
+          "precision": 0.9998,
+          "recall": 0.6387,
+          "F1": 0.7795,
+          "falsas_alarmas_por_100h": 0.456,
+          "tasa_no_detectados": 0.2195,
+          "retardo_mediano_min": 13.3,
+          "retardo_p90_min": 26.3,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 8833,
+            "FP": 2,
+            "FN": 4996,
+            "TN": 13169
+          },
+          "diagnostico_acierto": 0.7073,
+          "matriz_confusion_diagnostico": {
+            "degradacion_bomba": {
+              "degradacion_bomba": 11,
+              "fuga_ramal_A": 2,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 1
+            },
+            "fuga_ramal_A": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 7,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "prefiltro_colmatado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 7,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 0
+            },
+            "sesgo_sensor": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 3,
+              "sensor_congelado": 0
+            },
+            "sensor_congelado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 0,
+              "sensor_congelado": 1
+            },
+            "no_detectado": {
+              "degradacion_bomba": 0,
+              "fuga_ramal_A": 0,
+              "prefiltro_colmatado": 0,
+              "sesgo_sensor": 6,
+              "sensor_congelado": 3
+            }
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 1.0,
+          "fuga_ramal_A": 1.0,
+          "prefiltro_colmatado": 1.0,
+          "sesgo_sensor": 0.067,
+          "sensor_congelado": 0.25
+        }
+      },
+      "M2b_isolation_forest": {
+        "prueba": {
+          "precision": 0.8817,
+          "recall": 0.026,
+          "F1": 0.0505,
+          "falsas_alarmas_por_100h": 4.813,
+          "tasa_no_detectados": 0.493,
+          "retardo_mediano_min": 5.3,
+          "retardo_p90_min": 313.3,
+          "n_episodios": 100,
+          "n_fallos": 71,
+          "matriz_confusion_muestras": {
+            "TP": 626,
+            "FP": 84,
+            "FN": 23457,
+            "TN": 29833
+          }
+        },
+        "prueba_dificil": {
+          "precision": 0.9729,
+          "recall": 0.0415,
+          "F1": 0.0796,
+          "falsas_alarmas_por_100h": 2.733,
+          "tasa_no_detectados": 0.5122,
+          "retardo_mediano_min": 105.3,
+          "retardo_p90_min": 234.0,
+          "n_episodios": 50,
+          "n_fallos": 41,
+          "matriz_confusion_muestras": {
+            "TP": 574,
+            "FP": 16,
+            "FN": 13255,
+            "TN": 13155
+          }
+        },
+        "recall_por_clase": {
+          "degradacion_bomba": 0.7,
+          "fuga_ramal_A": 0.812,
+          "prefiltro_colmatado": 1.0,
+          "sesgo_sensor": 0.0,
+          "sensor_congelado": 0.083
+        }
+      },
+      "_m1_umbral_h": 1.0400355891037565,
+      "_m1_sigma": {
+        "FT-TOT": 0.5924301768554768,
+        "PT-HDR": 0.07995376306686408,
+        "PT-ASP": 0.04994044355190925,
+        "JT-P1": 0.3489476597719798
+      },
+      "_m2_importancias": {
+        "FT-TOT_m": 0.2744,
+        "PT-ASP_m": 0.2544,
+        "PT-HDR_m": 0.2392,
+        "JT-P1_m": 0.162,
+        "PT-HDR_sd": 0.0563,
+        "FT-TOT_sd": 0.0052,
+        "PT-ASP_sd": 0.0052,
+        "JT-P1_sd": 0.0035
+      }
+    }
+  },
+  "sensibilidad_ruido": {
+    "x2": {
+      "M0_umbrales": {
+        "precision": 1.0,
+        "recall": 0.2525,
+        "F1": 0.4032,
+        "falsas_alarmas_por_100h": 0.0,
+        "tasa_no_detectados": 0.5493,
+        "retardo_mediano_min": 2.9,
+        "retardo_p90_min": 379.6,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 6081,
+          "FP": 0,
+          "FN": 18002,
+          "TN": 29917
+        }
+      },
+      "M1_residuos_fisicos": {
+        "precision": 1.0,
+        "recall": 0.919,
+        "F1": 0.9578,
+        "falsas_alarmas_por_100h": 0.201,
+        "tasa_no_detectados": 0.0282,
+        "retardo_mediano_min": 3.8,
+        "retardo_p90_min": 57.2,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 22133,
+          "FP": 1,
+          "FN": 1950,
+          "TN": 29916
+        },
+        "diagnostico_acierto": 0.9014,
+        "matriz_confusion_diagnostico": {
+          "degradacion_bomba": {
+            "degradacion_bomba": 17,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "fuga_ramal_A": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 16,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "prefiltro_colmatado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 8,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "sesgo_sensor": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 13,
+            "sensor_congelado": 0
+          },
+          "sensor_congelado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 10
+          },
+          "no_detectado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 2,
+            "sensor_congelado": 0
+          }
+        }
+      },
+      "M2_random_forest": {
+        "precision": 1.0,
+        "recall": 0.7653,
+        "F1": 0.8671,
+        "falsas_alarmas_por_100h": 0.0,
+        "tasa_no_detectados": 0.1408,
+        "retardo_mediano_min": 13.6,
+        "retardo_p90_min": 63.2,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 18431,
+          "FP": 0,
+          "FN": 5652,
+          "TN": 29917
+        },
+        "diagnostico_acierto": 0.8592,
+        "matriz_confusion_diagnostico": {
+          "degradacion_bomba": {
+            "degradacion_bomba": 20,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "fuga_ramal_A": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 16,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "prefiltro_colmatado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 8,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "sesgo_sensor": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 7,
+            "sensor_congelado": 0
+          },
+          "sensor_congelado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 10
+          },
+          "no_detectado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 8,
+            "sensor_congelado": 2
+          }
+        }
+      },
+      "M2b_isolation_forest": {
+        "precision": 0.7075,
+        "recall": 0.0086,
+        "F1": 0.0171,
+        "falsas_alarmas_por_100h": 5.816,
+        "tasa_no_detectados": 0.6761,
+        "retardo_mediano_min": 3.8,
+        "retardo_p90_min": 7.7,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 208,
+          "FP": 86,
+          "FN": 23875,
+          "TN": 29831
+        }
+      }
+    },
+    "x3": {
+      "M0_umbrales": {
+        "precision": 1.0,
+        "recall": 0.2485,
+        "F1": 0.3981,
+        "falsas_alarmas_por_100h": 0.0,
+        "tasa_no_detectados": 0.5211,
+        "retardo_mediano_min": 4.4,
+        "retardo_p90_min": 340.2,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 5985,
+          "FP": 0,
+          "FN": 18098,
+          "TN": 29917
+        }
+      },
+      "M1_residuos_fisicos": {
+        "precision": 1.0,
+        "recall": 0.8996,
+        "F1": 0.9471,
+        "falsas_alarmas_por_100h": 0.201,
+        "tasa_no_detectados": 0.0282,
+        "retardo_mediano_min": 5.1,
+        "retardo_p90_min": 81.5,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 21666,
+          "FP": 1,
+          "FN": 2417,
+          "TN": 29916
+        },
+        "diagnostico_acierto": 0.9014,
+        "matriz_confusion_diagnostico": {
+          "degradacion_bomba": {
+            "degradacion_bomba": 17,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "fuga_ramal_A": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 16,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "prefiltro_colmatado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 8,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "sesgo_sensor": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 13,
+            "sensor_congelado": 0
+          },
+          "sensor_congelado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 10
+          },
+          "no_detectado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 2,
+            "sensor_congelado": 0
+          }
+        }
+      },
+      "M2_random_forest": {
+        "precision": 1.0,
+        "recall": 0.7341,
+        "F1": 0.8467,
+        "falsas_alarmas_por_100h": 0.0,
+        "tasa_no_detectados": 0.1268,
+        "retardo_mediano_min": 13.6,
+        "retardo_p90_min": 82.9,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 17680,
+          "FP": 0,
+          "FN": 6403,
+          "TN": 29917
+        },
+        "diagnostico_acierto": 0.8592,
+        "matriz_confusion_diagnostico": {
+          "degradacion_bomba": {
+            "degradacion_bomba": 20,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 1,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "fuga_ramal_A": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 16,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "prefiltro_colmatado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 7,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 0
+          },
+          "sesgo_sensor": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 8,
+            "sensor_congelado": 0
+          },
+          "sensor_congelado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 0,
+            "sensor_congelado": 10
+          },
+          "no_detectado": {
+            "degradacion_bomba": 0,
+            "fuga_ramal_A": 0,
+            "prefiltro_colmatado": 0,
+            "sesgo_sensor": 7,
+            "sensor_congelado": 2
+          }
+        }
+      },
+      "M2b_isolation_forest": {
+        "precision": 0.727,
+        "recall": 0.0092,
+        "F1": 0.0181,
+        "falsas_alarmas_por_100h": 5.415,
+        "tasa_no_detectados": 0.7183,
+        "retardo_mediano_min": 4.0,
+        "retardo_p90_min": 19.4,
+        "n_episodios": 100,
+        "n_fallos": 71,
+        "matriz_confusion_muestras": {
+          "TP": 221,
+          "FP": 83,
+          "FN": 23862,
+          "TN": 29834
+        }
+      }
+    }
+  },
+  "duracion_s": 111.2
+}

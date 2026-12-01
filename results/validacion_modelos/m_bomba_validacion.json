@@ -1,0 +1,278 @@
+{
+  "datos": "Catálogo Lowara e-NSC (B02_LOWARA_ENSC_2015_DE, pág. 43), clase A",
+  "criterio_aceptacion": "error máximo ≤ 5.0 % de H (criterio propio del caso)",
+  "familias": {
+    "e-NSC 150-315": {
+      "rodete_referencia": "e-NSC 150-315/450",
+      "D0_mm": 330.0,
+      "rodete_validacion": "e-NSC 150-315/370",
+      "Dv_mm": 310.0,
+      "estructura": {
+        "grado_polinomio": 3,
+        "RMSE_LOO_m_por_curva_de_calibracion": {
+          "grado_2": [
+            1.171,
+            1.113
+          ],
+          "grado_3": [
+            0.664,
+            0.595
+          ]
+        },
+        "regla": "menor RMSE medio «deja uno fuera» en las curvas de calibración"
+      },
+      "intra_curva": {
+        "n": 4,
+        "RMSE_m": 0.538,
+        "sesgo_m": 0.106,
+        "error_max_pct": 2.61,
+        "R2": 0.9774
+      },
+      "afinidad_clasica": {
+        "coeficientes": [
+          36.532725,
+          -0.004299,
+          0.000165,
+          -5e-06
+        ],
+        "m": 2.0,
+        "n": 1.0,
+        "calibracion": {
+          "n": 9,
+          "RMSE_m": 0.126,
+          "sesgo_m": -0.0,
+          "error_max_pct": 0.55,
+          "R2": 0.9992
+        },
+        "validacion": {
+          "n": 9,
+          "RMSE_m": 0.423,
+          "sesgo_m": 0.352,
+          "error_max_pct": 3.87,
+          "R2": 0.9928,
+          "puntos": [
+            {
+              "Q_Ls": 0.0,
+              "H_catalogo_m": 31.9,
+              "H_modelo_m": 32.24
+            },
+            {
+              "Q_Ls": 33.8,
+              "H_catalogo_m": 31.8,
+              "H_modelo_m": 32.1
+            },
+            {
+              "Q_Ls": 51.0,
+              "H_catalogo_m": 31.6,
+              "H_modelo_m": 31.82
+            },
+            {
+              "Q_Ls": 68.2,
+              "H_catalogo_m": 31.1,
+              "H_modelo_m": 31.19
+            },
+            {
+              "Q_Ls": 85.4,
+              "H_catalogo_m": 30.0,
+              "H_modelo_m": 30.07
+            },
+            {
+              "Q_Ls": 102.5,
+              "H_catalogo_m": 28.1,
+              "H_modelo_m": 28.32
+            },
+            {
+              "Q_Ls": 119.7,
+              "H_catalogo_m": 25.3,
+              "H_modelo_m": 25.78
+            },
+            {
+              "Q_Ls": 136.9,
+              "H_catalogo_m": 21.5,
+              "H_modelo_m": 22.3
+            },
+            {
+              "Q_Ls": 154.0,
+              "H_catalogo_m": 17.1,
+              "H_modelo_m": 17.76
+            }
+          ],
+          "acepta": true
+        }
+      },
+      "afinidad_generalizada": {
+        "coeficientes": [
+          36.383255,
+          0.000218,
+          0.000144,
+          -5e-06
+        ],
+        "m": 2.12,
+        "n": 1.2,
+        "calibracion": {
+          "n": 17,
+          "RMSE_m": 0.136,
+          "sesgo_m": -0.0,
+          "error_max_pct": 0.69,
+          "R2": 0.9995
+        },
+        "validacion": {
+          "n": 9,
+          "RMSE_m": 0.121,
+          "sesgo_m": -0.037,
+          "error_max_pct": 0.93,
+          "R2": 0.9994,
+          "puntos": [
+            {
+              "Q_Ls": 0.0,
+              "H_catalogo_m": 31.9,
+              "H_modelo_m": 31.87
+            },
+            {
+              "Q_Ls": 33.8,
+              "H_catalogo_m": 31.8,
+              "H_modelo_m": 31.85
+            },
+            {
+              "Q_Ls": 51.0,
+              "H_catalogo_m": 31.6,
+              "H_modelo_m": 31.59
+            },
+            {
+              "Q_Ls": 68.2,
+              "H_catalogo_m": 31.1,
+              "H_modelo_m": 30.96
+            },
+            {
+              "Q_Ls": 85.4,
+              "H_catalogo_m": 30.0,
+              "H_modelo_m": 29.81
+            },
+            {
+              "Q_Ls": 102.5,
+              "H_catalogo_m": 28.1,
+              "H_modelo_m": 28.0
+            },
+            {
+              "Q_Ls": 119.7,
+              "H_catalogo_m": 25.3,
+              "H_modelo_m": 25.34
+            },
+            {
+              "Q_Ls": 136.9,
+              "H_catalogo_m": 21.5,
+              "H_modelo_m": 21.7
+            },
+            {
+              "Q_Ls": 154.0,
+              "H_catalogo_m": 17.1,
+              "H_modelo_m": 16.95
+            }
+          ],
+          "acepta": true
+        }
+      },
+      "rango_validez_D_mm": [
+        291.0,
+        330.0
+      ]
+    },
+    "e-NSC 125-250": {
+      "rodete_referencia": "e-NSC 125-250/150",
+      "D0_mm": 259.0,
+      "rodete_validacion": "e-NSC 125-250/110",
+      "Dv_mm": 235.0,
+      "estructura": {
+        "grado_polinomio": 3,
+        "RMSE_LOO_m_por_curva_de_calibracion": {
+          "grado_2": [
+            0.849
+          ],
+          "grado_3": [
+            0.798
+          ]
+        },
+        "regla": "menor RMSE medio «deja uno fuera» en las curvas de calibración"
+      },
+      "intra_curva": {
+        "n": 5,
+        "RMSE_m": 0.403,
+        "sesgo_m": 0.142,
+        "error_max_pct": 3.34,
+        "R2": 0.9889
+      },
+      "afinidad_clasica": {
+        "coeficientes": [
+          21.912154,
+          0.004495,
+          0.000111,
+          -1.3e-05
+        ],
+        "m": 2.0,
+        "n": 1.0,
+        "calibracion": {
+          "n": 10,
+          "RMSE_m": 0.163,
+          "sesgo_m": -0.0,
+          "error_max_pct": 1.77,
+          "R2": 0.9978
+        },
+        "validacion": {
+          "n": 9,
+          "RMSE_m": 0.512,
+          "sesgo_m": 0.468,
+          "error_max_pct": 7.35,
+          "R2": 0.9684,
+          "puntos": [
+            {
+              "Q_Ls": 0.0,
+              "H_catalogo_m": 17.5,
+              "H_modelo_m": 18.04
+            },
+            {
+              "Q_Ls": 21.4,
+              "H_catalogo_m": 17.4,
+              "H_modelo_m": 18.04
+            },
+            {
+              "Q_Ls": 30.9,
+              "H_catalogo_m": 17.4,
+              "H_modelo_m": 17.85
+            },
+            {
+              "Q_Ls": 40.5,
+              "H_catalogo_m": 17.2,
+              "H_modelo_m": 17.44
+            },
+            {
+              "Q_Ls": 50.0,
+              "H_catalogo_m": 16.6,
+              "H_modelo_m": 16.74
+            },
+            {
+              "Q_Ls": 59.5,
+              "H_catalogo_m": 15.3,
+              "H_modelo_m": 15.68
+            },
+            {
+              "Q_Ls": 69.0,
+              "H_catalogo_m": 13.5,
+              "H_modelo_m": 14.17
+            },
+            {
+              "Q_Ls": 78.6,
+              "H_catalogo_m": 11.3,
+              "H_modelo_m": 12.13
+            },
+            {
+              "Q_Ls": 88.1,
+              "H_catalogo_m": 9.2,
+              "H_modelo_m": 9.52
+            }
+          ],
+          "acepta": false
+        }
+      }
+    }
+  }
+}

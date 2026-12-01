@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" font-family="Arial" font-size="12">
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b6e99"/></marker></defs>
+<rect width="1100" height="640" fill="white"/>
+<text x="20" y="28" font-size="17" font-weight="bold">P&amp;ID simplificado · zona de tres toboganes (AquaTwin Sentinel, parque ficticio)</text>
+<text x="20" y="46" fill="#555">IDs idénticos a model/base_aquatwin.inp · cotas en m (datum 100,00 = lámina del vaso R0) · flechas = sentido del flujo</text>
+<rect x="30" y="420" width="170" height="90" fill="#b3e5fc" stroke="#0277bd"/>
+<text x="40" y="445" font-weight="bold">R0 vaso de llegada</text>
+<text x="40" y="462" >lámina 100,00 m · 450 m²</text>
+<text x="40" y="478" >carga constante</text>
+<text x="40" y="498" fill="#555" font-size="11">balance fuera de EPANET (S06)</text>
+<line x1="200" y1="465" x2="270" y2="465" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<text x="205" y="455" >T-ASP DN350</text>
+<rect x="270" y="452" width="34" height="26" fill="#eee" stroke="#333"/>
+<text x="272" y="445" >PF-01 prefiltro</text>
+<line x1="304" y1="465" x2="360" y2="465" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="330" cy="495" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="319" y="499" font-size="9">PT-ASP</text>
+<text x="345" y="485" >J-ASP 97,0</text>
+<line x1="360" y1="465" x2="360" y2="400" stroke="#0b6e99" stroke-width="3"  />
+<line x1="360" y1="400" x2="400" y2="400" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="420" cy="400" r="20" fill="white" stroke="#4b3f72" stroke-width="2"/><polygon points="410,390 434,400 410,410" fill="#4b3f72"/>
+<text x="400" y="372" font-weight="bold">P1</text>
+<text x="400" y="436" font-size="11">e-NSC 150-315/300 · 30 kW</text>
+<circle cx="470" cy="366" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="459" y="370" font-size="9">JT-P1</text>
+<line x1="440" y1="400" x2="480" y2="400" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<polygon points="486,393 504,400 486,407" fill="white" stroke="#333"/><line x1="504" y1="393" x2="504" y2="407" stroke="#333"/>
+<text x="481" y="388" font-size="11">CV-P1</text>
+<line x1="505" y1="400" x2="550" y2="400" stroke="#0b6e99" stroke-width="3"  />
+<line x1="550" y1="400" x2="550" y2="465" stroke="#0b6e99" stroke-width="3"  />
+<line x1="360" y1="465" x2="360" y2="530" stroke="#0b6e99" stroke-width="3"  />
+<line x1="360" y1="530" x2="400" y2="530" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="420" cy="530" r="20" fill="white" stroke="#4b3f72" stroke-width="2"/><polygon points="410,520 434,530 410,540" fill="#4b3f72"/>
+<text x="400" y="502" font-weight="bold">P2</text>
+<text x="400" y="566" font-size="11">e-NSC 125-250/150 · 15 kW</text>
+<circle cx="470" cy="496" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="459" y="500" font-size="9">JT-P2</text>
+<line x1="440" y1="530" x2="480" y2="530" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<polygon points="486,523 504,530 486,537" fill="white" stroke="#333"/><line x1="504" y1="523" x2="504" y2="537" stroke="#333"/>
+<text x="481" y="518" font-size="11">CV-P2</text>
+<line x1="505" y1="530" x2="550" y2="530" stroke="#0b6e99" stroke-width="3"  />
+<line x1="550" y1="530" x2="550" y2="465" stroke="#0b6e99" stroke-width="3"  />
+<text x="20" y="632" fill="#555" font-size="10">Las válvulas de compuerta de cada bomba están incluidas en la pérdida singular de CV-Px.</text>
+<line x1="550" y1="465" x2="610" y2="465" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="580" cy="435" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="569" y="439" font-size="9">PT-HDR</text>
+<text x="568" y="548" >J-HDR 97,5 · colector C1</text>
+<line x1="560" y1="465" x2="560" y2="600" stroke="#888" stroke-width="3"  stroke-dasharray="4 3"/>
+<line x1="560" y1="600" x2="115" y2="600" stroke="#888" stroke-width="3" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<line x1="115" y1="600" x2="115" y2="510" stroke="#888" stroke-width="3" marker-end="url(#ar)" stroke-dasharray="4 3"/>
+<text x="200" y="595" fill="#555" font-size="11">BP-01 by-pass de caudal mínimo DN20 (válvula de globo) → vaso</text>
+<line x1="610" y1="465" x2="660" y2="465" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<text x="596" y="450" >T-COL DN300</text>
+<circle cx="640" cy="495" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="629" y="499" font-size="9">FT-TOT</text>
+<text x="668" y="485" >J-MAN</text>
+<line x1="660" y1="465" x2="660" y2="150" stroke="#0b6e99" stroke-width="3"  />
+<line x1="660" y1="150" x2="690" y2="150" stroke="#0b6e99" stroke-width="3"  />
+<polygon points="691,143 709,157 709,143 691,157" fill="white" stroke="#333"/>
+<text x="686" y="138" font-size="11">VS-A</text>
+<line x1="710" y1="150" x2="800" y2="150" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<text x="720" y="168" font-size="11">T-A1a/b DN150 · 71,5 m</text>
+<circle cx="755" cy="150" r="4" fill="red"/>
+<text x="700" y="216" fill="#c62828" font-size="10">J-AL → LK-A (punto de fuga, S04)</text>
+<polygon points="806,143 824,157 824,143 806,157" fill="#ffb300" stroke="#333"/>
+<text x="801" y="138" font-size="11">VE-A</text>
+<line x1="825" y1="150" x2="860" y2="150" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="845" cy="180" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="834" y="184" font-size="9">PT-A</text>
+<polygon points="866,143 884,150 866,157" fill="white" stroke="#333"/><line x1="884" y1="143" x2="884" y2="157" stroke="#333"/>
+<text x="861" y="138" font-size="11">VR-A</text>
+<line x1="885" y1="150" x2="930" y2="150" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="905" cy="180" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="894" y="184" font-size="9">FT-A</text>
+<polygon points="936,143 954,157 954,143 936,157" fill="white" stroke="#333"/>
+<text x="931" y="138" font-size="11">VA-A</text>
+<line x1="955" y1="150" x2="990" y2="150" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<path d="M990,136 l18,14 l-18,14 z" fill="#e4572e"/>
+<text x="1012" y="146" font-weight="bold">N-A</text>
+<text x="1012" y="162" font-size="10">emisor</text>
+<text x="700" y="124" font-weight="bold">TBG-A tubo · 11 m · N-A 112,0</text>
+<text x="700" y="200" font-size="11">Q diseño 28 L/s [25-33,3]</text>
+<line x1="660" y1="260" x2="690" y2="260" stroke="#0b6e99" stroke-width="3"  />
+<polygon points="691,253 709,267 709,253 691,267" fill="white" stroke="#333"/>
+<text x="686" y="248" font-size="11">VS-B</text>
+<line x1="710" y1="260" x2="800" y2="260" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<text x="720" y="252" font-size="11">T-B1 DN150 · 101 m</text>
+<polygon points="806,253 824,267 824,253 806,267" fill="#ffb300" stroke="#333"/>
+<text x="801" y="248" font-size="11">VE-B</text>
+<line x1="825" y1="260" x2="860" y2="260" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="845" cy="290" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="834" y="294" font-size="9">PT-B</text>
+<polygon points="866,253 884,260 866,267" fill="white" stroke="#333"/><line x1="884" y1="253" x2="884" y2="267" stroke="#333"/>
+<text x="861" y="248" font-size="11">VR-B</text>
+<line x1="885" y1="260" x2="930" y2="260" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="905" cy="290" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="894" y="294" font-size="9">FT-B</text>
+<polygon points="936,253 954,267 954,253 936,267" fill="white" stroke="#333"/>
+<text x="931" y="248" font-size="11">VA-B</text>
+<line x1="955" y1="260" x2="990" y2="260" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<path d="M990,246 l18,14 l-18,14 z" fill="#e4572e"/>
+<text x="1012" y="256" font-weight="bold">N-B</text>
+<text x="1012" y="272" font-size="10">emisor</text>
+<text x="700" y="234" font-weight="bold">TBG-B velocidad · 14 m · N-B 115,0</text>
+<text x="700" y="308" font-size="11">Q diseño 25 L/s [19-33,3]</text>
+<line x1="660" y1="370" x2="690" y2="370" stroke="#0b6e99" stroke-width="3"  />
+<polygon points="691,363 709,377 709,363 691,377" fill="white" stroke="#333"/>
+<text x="686" y="358" font-size="11">VS-C</text>
+<line x1="710" y1="370" x2="800" y2="370" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<text x="720" y="362" font-size="11">T-C1 DN200 · 63,5 m</text>
+<polygon points="806,363 824,377 824,363 806,377" fill="#ffb300" stroke="#333"/>
+<text x="801" y="358" font-size="11">VE-C</text>
+<line x1="825" y1="370" x2="860" y2="370" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="845" cy="400" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="834" y="404" font-size="9">PT-C</text>
+<polygon points="866,363 884,370 866,377" fill="white" stroke="#333"/><line x1="884" y1="363" x2="884" y2="377" stroke="#333"/>
+<text x="861" y="358" font-size="11">VR-C</text>
+<line x1="885" y1="370" x2="930" y2="370" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<circle cx="905" cy="400" r="13" fill="#e0f7fa" stroke="#00838f"/>
+<text x="894" y="404" font-size="9">FT-C</text>
+<polygon points="936,363 954,377 954,363 936,377" fill="white" stroke="#333"/>
+<text x="931" y="358" font-size="11">VA-C</text>
+<line x1="955" y1="370" x2="990" y2="370" stroke="#0b6e99" stroke-width="3" marker-end="url(#ar)" />
+<path d="M990,356 l18,14 l-18,14 z" fill="#e4572e"/>
+<text x="1012" y="366" font-weight="bold">N-C</text>
+<text x="1012" y="382" font-size="10">emisor</text>
+<text x="700" y="344" font-weight="bold">TBG-C familiar · 6 m · N-C 107,0</text>
+<text x="700" y="418" font-size="11">Q diseño 50 L/s [42,5-57,5]</text>
+<text x="640" y="540" font-weight="bold">Leyenda</text>
+<polygon points="645,552 663,566 663,552 645,566" fill="white" stroke="#333"/>
+<text x="670" y="563" font-size="11">válvula de aislamiento (VS, VA)</text>
+<polygon points="645,574 663,588 663,574 645,588" fill="#ffb300" stroke="#333"/>
+<text x="670" y="585" font-size="11">válvula de equilibrado TCV (VE)</text>
+<polygon points="645,596 663,603 645,610" fill="white" stroke="#333"/>
+<text x="670" y="607" font-size="11">retención (CV, VR)</text>
+<circle cx="654" cy="625" r="9" fill="#e0f7fa" stroke="#00838f"/>
+<text x="670" y="629" font-size="11">sensor virtual (FT caudal, PT presión, JT potencia)</text>
+<text x="870" y="563" font-size="11">Circuito de filtración/desinfección del vaso:</text>
+<text x="870" y="578" font-size="11">independiente y solo esquemático</text>
+<text x="870" y="593" font-size="11">(RD 742/2013 art. 6; D. 119/2019 art. 12.4)</text>
+</svg>

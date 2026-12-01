@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaTwin · Maqueta digital (glTF) con datos en vivo</title>
+<link rel="stylesheet" href="src/styles.css">
+<script type="importmap">{ "imports": { "three": "./public/vendor/three/three.module.js", "three/addons/": "./public/vendor/three/addons/" } }</script>
+<style>header.top a{color:#9fe0ff}#v{height:72vh;border:1px solid var(--line);border-radius:6px;background:#eef3f6}#side{max-height:72vh;overflow:auto}</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">≋</span><div><h1>Maqueta digital · zona de toboganes</h1>
+<p class="sub">Fichero estándar <a href="/maqueta/zona_toboganes.glb">zona_toboganes.glb</a> (glTF 2.0) + <a href="/maqueta/estructura.yaml">estructura.yaml</a> · cada objeto lleva su ID, su padre y sus tags · <a href="/">volver al dashboard</a></p></div></div></header>
+<main class="grid2" style="padding:14px">
+  <div class="card"><div id="v" aria-label="Visor de la maqueta glTF"></div><p class="note">Geometría esquemática (tuberías con radio visual ampliado ×3 para que se vean). Clic en un objeto: su identificador, su lugar en la jerarquía y los valores EN VIVO de sus tags. En rojo, los elementos señalados por el diagnóstico o con datos no fiables.</p></div>
+  <div class="card" id="side"><h3>Elemento</h3><div id="info" class="info">Haz clic en un objeto de la maqueta.</div><h3>Elementos señalados ahora</h3><div id="marcados" class="note">—</div></div>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const el = document.getElementById('v');
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(el.clientWidth, el.clientHeight); el.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0xeef3f6);
+const cam = new THREE.PerspectiveCamera(45, el.clientWidth / el.clientHeight, 0.1, 2000); cam.position.set(60, 55, 90);
+const ctl = new OrbitControls(cam, r.domElement); ctl.target.set(20, 5, -30); ctl.update();
+sc.add(new THREE.HemisphereLight(0xffffff, 0x667788, 2.2)); const d = new THREE.DirectionalLight(0xffffff, 1.2); d.position.set(50, 80, 40); sc.add(d);
+const objs = {}; let vivo = null, sel = null;
+new GLTFLoader().load('/maqueta/zona_toboganes.glb', g => {
+  g.scene.traverse(o => { if (o.isMesh) { const ex = o.userData.id ? o.userData : (o.parent?.userData || {}); o.userData = { ...ex, id: ex.id || o.name }; o.userData.color0 = o.material.color.clone(); o.material = o.material.clone(); objs[o.userData.id] = o; } });
+  sc.add(g.scene);
+  const box = new THREE.Box3().setFromObject(g.scene), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()).length();
+  ctl.target.copy(c); cam.position.copy(c).add(new THREE.Vector3(0.35, 0.45, 0.55).multiplyScalar(sz * 1.05)); cam.near = sz / 500; cam.far = sz * 10; cam.updateProjectionMatrix(); ctl.update();
+  window.__maqueta = { objs, cam, el: r.domElement, THREE };
+  document.body.dataset.ready = '1';
+});
+const ray = new THREE.Raycaster(), m = new THREE.Vector2();
+r.domElement.addEventListener('click', e => { const b = r.domElement.getBoundingClientRect(); m.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(m, cam);
+  const h = ray.intersectObjects(Object.values(objs), false)[0]; if (h) { sel = h.object.userData; info(); } });
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+function info() {
+  if (!sel) return;
+  const rows = (sel.tags || []).map(t => { const a = vivo?.tags?.[t]; return `<tr><td>${t}</td><td>${a ? (typeof a.v === 'number' ? a.v.toLocaleString('es-ES', { maximumFractionDigits: 2 }) : '—') + ' ' + esc(a.unidad) : '—'}</td><td><span class="st ${({ GOOD: 'ok', UNCERTAIN: 'warn', BAD: 'bad' })[a?.q] || 'sindatos'}">${a?.q || 'sin dato'}</span></td><td>${a?.edad_s ?? ''}</td></tr>`; }).join('');
+  document.getElementById('info').innerHTML = `<table><tr><th>ID</th><td><b>${esc(sel.id)}</b></td></tr><tr><th>Tipo</th><td>${esc(sel.tipo)}</td></tr><tr><th>Padre</th><td>${esc(sel.padre)}</td></tr></table>
+    ${rows ? `<table class="tbl"><tr><th>Tag</th><th>Valor en vivo</th><th>Calidad</th><th>Edad [s]</th></tr>${rows}</table>` : '<p class="note">Sin tags asociados.</p>'}`;
+}
+async function poll() {
+  try { vivo = await fetch('/api/vivo/estado').then(x => x.ok ? x.json() : null); } catch { vivo = null; }
+  const marc = new Set();
+  if (vivo) {
+    const e = vivo.diagnostico?.elemento; if (e) marc.add(e);
+    for (const [k, a] of Object.entries(vivo.tags)) if (a.q !== 'GOOD' && objs[k]) marc.add(k);
+    if (e === 'RAMAL-A') ['T-A1a', 'T-A1b', 'LK-A', 'VS-A'].forEach(x => marc.add(x));
+  }
+  for (const [id, o] of Object.entries(objs)) o.material.color.copy(marc.has(id) ? new THREE.Color(0xd32f2f) : o.userData.color0);
+  document.getElementById('marcados').innerHTML = vivo ? (marc.size ? [...marc].map(esc).join(', ') + ` · diagnóstico: ${esc(vivo.diagnostico?.estado)}` : 'Ninguno') : 'Gemelo en vivo no disponible (modo análisis).';
+  info();
+}
+setInterval(poll, 2000); poll();
+(function loop() { requestAnimationFrame(loop); r.render(sc, cam); })();
+</script>
+</body></html>

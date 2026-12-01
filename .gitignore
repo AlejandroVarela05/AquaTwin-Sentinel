@@ -1,0 +1,20 @@
+*.out
+*.pyc
+.DS_Store
+.env
+.pytest_cache/
+.venv/
+__pycache__/
+ai/datasets/*.csv.gz
+backups/
+config/secretos/
+data/lake/
+results/_historico/
+run/
+# Documentos de terceros: no se redistribuyen; se conserva su ficha (.meta.json: URL, fecha, SHA-256)
+# y se recuperan con scripts/fetch_source.py (ver data/DATA_DICTIONARY.md)
+data/raw/web/*.pdf
+data/raw/web/*.html
+data/raw/web/*.txt
+research/_textos_fuentes_docentes/
+reports/*.html

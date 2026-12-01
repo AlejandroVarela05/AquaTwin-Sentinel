@@ -1,0 +1,78 @@
+{
+  "alternativas": {
+    "A_actual_fallo_P1": {
+      "disponibilidad": 0.7778,
+      "toboganes_tras_fallo": [
+        "TBG-A",
+        "TBG-B"
+      ]
+    },
+    "B_reserva_igual": {
+      "disponibilidad": 0.9722,
+      "energia_kWh": 278.46,
+      "fuera_ventana_h": 0.0
+    },
+    "C_ramalB_DN200_con_P2": {
+      "decision": "OPERAR CON CONDICIONES",
+      "opcion": {
+        "bombas": [
+          "P2"
+        ],
+        "toboganes_abiertos": [
+          "TBG-A",
+          "TBG-B"
+        ],
+        "reequilibrado": true,
+        "velocidad_rel": 1.0,
+        "admisible": true,
+        "motivos_rechazo": [],
+        "caudales_Ls": {
+          "TBG-A": 28.03,
+          "TBG-B": 25.03,
+          "TBG-C": 0.0
+        },
+        "P_elec_kW": 14.1,
+        "margen_min_Ls": {
+          "TBG-A": 3.03,
+          "TBG-B": 6.03
+        },
+        "bombas_QH": {
+          "P2": [
+            54.3,
+            20.55
+          ]
+        },
+        "tcv_K": {
+          "VE-A": 34.508,
+          "VE-B": 95.86,
+          "VE-C": 0.0
+        },
+        "n_toboganes": 2,
+        "fuga_Ls": 0.0
+      },
+      "tres_abiertos_admisible": false
+    },
+    "D_variador_P1": {
+      "velocidad_optima": 0.95,
+      "P_kW_fijo": 30.1,
+      "P_kW_variador": 26.93,
+      "ahorro_kWh_temporada": 2771.0,
+      "ahorro_EUR_temporada": 452.0,
+      "caudales": {
+        "TBG-A": 28.02,
+        "TBG-B": 25.04,
+        "TBG-C": 50.03
+      }
+    },
+    "E_sensores": {
+      "minima": {
+        "F1_M1": 0.8228,
+        "diagnostico_M1": 0.7239
+      },
+      "completa": {
+        "F1_M1": 0.9746,
+        "diagnostico_M1": 0.9449
+      }
+    }
+  }
+}

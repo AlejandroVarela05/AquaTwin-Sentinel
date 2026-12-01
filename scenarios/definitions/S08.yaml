@@ -1,0 +1,9 @@
+scenario_id: S08
+pregunta: ¿Cuándo deja de ser fiable una recomendación con un sensor averiado?
+variable: FT-A o PT-HDR congelados 12:30; pérdida 30 % paquetes; latencia 5 min; fuga
+  13:00
+modo: EPS + sensores + M1
+evento: 12:30 / 13:00
+semilla: 808
+funcion: aquatwin.scenarios_extra.s08
+salidas: results/S08/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

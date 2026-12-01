@@ -1,0 +1,247 @@
+{
+  "tabla": [
+    {
+      "parametro": "rugosidad_mm",
+      "valor": 0.0015,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "rugosidad_mm",
+      "valor": 0.02,
+      "Q_base_TBG-A": 27.96,
+      "Q_base_TBG-B": 24.95,
+      "Q_base_TBG-C": 50.02,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.09,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "rugosidad_mm",
+      "valor": 0.05,
+      "Q_base_TBG-A": 27.88,
+      "Q_base_TBG-B": 24.84,
+      "Q_base_TBG-C": 50.0,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.09,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "rugosidad_mm",
+      "valor": 0.1,
+      "Q_base_TBG-A": 27.77,
+      "Q_base_TBG-B": 24.69,
+      "Q_base_TBG-C": 49.96,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.08,
+      "n_admisibles_P2": 8
+    },
+    {
+      "parametro": "factor_altura_P1",
+      "valor": 0.95,
+      "Q_base_TBG-A": 27.14,
+      "Q_base_TBG-B": 23.88,
+      "Q_base_TBG-C": 48.99,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "factor_altura_P1",
+      "valor": 0.975,
+      "Q_base_TBG-A": 27.61,
+      "Q_base_TBG-B": 24.5,
+      "Q_base_TBG-C": 49.54,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "factor_altura_P1",
+      "valor": 1.0,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "factor_altura_P1",
+      "valor": 1.025,
+      "Q_base_TBG-A": 28.43,
+      "Q_base_TBG-B": 25.56,
+      "Q_base_TBG-C": 50.51,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "factor_altura_P2",
+      "valor": 0.95,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 13.39,
+      "n_admisibles_P2": 6
+    },
+    {
+      "parametro": "factor_altura_P2",
+      "valor": 1.0,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "factor_altura_P2",
+      "valor": 1.05,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.65,
+      "n_admisibles_P2": 10
+    },
+    {
+      "parametro": "presion_tobera_m",
+      "valor": 0.5,
+      "Q_base_TBG-A": 28.77,
+      "Q_base_TBG-B": 26.04,
+      "Q_base_TBG-C": 50.88,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 13.92,
+      "n_admisibles_P2": 10
+    },
+    {
+      "parametro": "presion_tobera_m",
+      "valor": 1.5,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "presion_tobera_m",
+      "valor": 3.0,
+      "Q_base_TBG-A": 26.96,
+      "Q_base_TBG-B": 23.72,
+      "Q_base_TBG-C": 48.72,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 6
+    },
+    {
+      "parametro": "ventana_TBG-C_rel",
+      "valor": 0.1,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "ventana_TBG-C_rel",
+      "valor": 0.15,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    },
+    {
+      "parametro": "ventana_TBG-C_rel",
+      "valor": 0.2,
+      "Q_base_TBG-A": 28.03,
+      "Q_base_TBG-B": 25.04,
+      "Q_base_TBG-C": 50.03,
+      "mejor_opcion_P2": "A+B",
+      "P2_kW": 14.1,
+      "n_admisibles_P2": 9
+    }
+  ],
+  "parametros_que_cambian_la_decision": [],
+  "rango_Q_base_por_parametro": {
+    "factor_altura_P1": {
+      "TBG-A": [
+        27.14,
+        28.43
+      ],
+      "TBG-B": [
+        23.88,
+        25.56
+      ],
+      "TBG-C": [
+        48.99,
+        50.51
+      ]
+    },
+    "factor_altura_P2": {
+      "TBG-A": [
+        28.03,
+        28.03
+      ],
+      "TBG-B": [
+        25.04,
+        25.04
+      ],
+      "TBG-C": [
+        50.03,
+        50.03
+      ]
+    },
+    "presion_tobera_m": {
+      "TBG-A": [
+        26.96,
+        28.77
+      ],
+      "TBG-B": [
+        23.72,
+        26.04
+      ],
+      "TBG-C": [
+        48.72,
+        50.88
+      ]
+    },
+    "rugosidad_mm": {
+      "TBG-A": [
+        27.77,
+        28.03
+      ],
+      "TBG-B": [
+        24.69,
+        25.04
+      ],
+      "TBG-C": [
+        49.96,
+        50.03
+      ]
+    },
+    "ventana_TBG-C_rel": {
+      "TBG-A": [
+        28.03,
+        28.03
+      ],
+      "TBG-B": [
+        25.04,
+        25.04
+      ],
+      "TBG-C": [
+        50.03,
+        50.03
+      ]
+    }
+  }
+}

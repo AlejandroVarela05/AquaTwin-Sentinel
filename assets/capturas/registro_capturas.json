@@ -1,0 +1,19 @@
+{
+  "capturas": [
+    "01_vista_general_S00",
+    "02_S03_respaldo_toboganes_3D",
+    "03_S04_fuga_aislada_3D",
+    "04_sala_bombas_rayosX_S02",
+    "05_hidraulica_S03",
+    "06_prevencion_IA",
+    "08_normativa",
+    "09_fuentes",
+    "07_laboratorio_fuga_20cm2",
+    "10_decisiones_solo_P2",
+    "11_aquabot_S03"
+  ],
+  "errores_js": [],
+  "fecha": "2026-11-26 16:45:34",
+  "url": "http://127.0.0.1:8765",
+  "gif": "assets/demo_S03.gif"
+}

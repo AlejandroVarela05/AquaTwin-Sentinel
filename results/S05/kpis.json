@@ -1,0 +1,126 @@
+{
+  "n_instantes": 108,
+  "paso_h": 0.08333333333333215,
+  "toboganes": {
+    "TBG-A": {
+      "Q_min_obs_Ls": 25.03,
+      "Q_max_obs_Ls": 26.53,
+      "Q_medio_Ls": 25.45,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 25.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-B": {
+      "Q_min_obs_Ls": 22.0,
+      "Q_max_obs_Ls": 23.08,
+      "Q_medio_Ls": 22.3,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 19.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-C": {
+      "Q_min_obs_Ls": 47.35,
+      "Q_max_obs_Ls": 48.28,
+      "Q_medio_Ls": 47.61,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 42.5,
+      "Q_max_caso": 57.5
+    }
+  },
+  "horas_tobogan_fuera_ventana": 0.0,
+  "disponibilidad_servicio": 1.0,
+  "horas_tobogan_servidas": 27.0,
+  "horas_tobogan_programadas": 27.0,
+  "P_elec_media_marcha_kW": 28.861,
+  "energia_kWh": 274.178,
+  "coste_energia_EUR": 44.72,
+  "Q_total_medio_Ls": 100.54,
+  "P_hdr_media_m": 23.12,
+  "fuga_Q_max_Ls": 7.17,
+  "fuga_volumen_m3": 171.82,
+  "P_hidraulica_disipada_valvulas_kW": 6.725,
+  "avisos_epanet": [],
+  "energia_epanet_rpt": {
+    "P1": {
+      "pct_uso": 39.58,
+      "eficiencia_media_pct": 74.7,
+      "kWh_por_m3": 0.08,
+      "kW_medio": 28.95,
+      "kW_pico": 29.06,
+      "coste_dia": 44.86
+    },
+    "P2": {
+      "pct_uso": 0.0,
+      "eficiencia_media_pct": 0.0,
+      "kWh_por_m3": 0.0,
+      "kW_medio": 0.0,
+      "kW_pico": 0.0,
+      "coste_dia": 0.0
+    }
+  },
+  "efectos_Q_TBG-B_Ls": {
+    "base": 25.04,
+    "solo_degradacion": 23.08,
+    "solo_fuga": 23.79,
+    "ambos": 22.0,
+    "suma_efectos_aislados": 21.83
+  },
+  "diagnostico_por_fase": {
+    "10:30-12:00 (P1 ya degradada)": {
+      "alarma": true,
+      "diagnostico_M1": "degradacion_bomba"
+    },
+    "12:00 (aparece el sesgo de FT-B)": {
+      "diagnostico_M1": "sesgo_sensor",
+      "sensor": "FT-B",
+      "magnitud_cambio": 9.32
+    },
+    "13:00 (aparece la fuga)": {
+      "diagnostico_M1": "fuga_ramal_A",
+      "sensor": null,
+      "magnitud_cambio": 13.12
+    }
+  },
+  "recomendacion": {
+    "decision": "OPERAR CON CONDICIONES",
+    "opcion": {
+      "bombas": [
+        "P1"
+      ],
+      "toboganes_abiertos": [
+        "TBG-A",
+        "TBG-B",
+        "TBG-C"
+      ],
+      "reequilibrado": true,
+      "velocidad_rel": 1.0,
+      "admisible": true,
+      "motivos_rechazo": [],
+      "caudales_Ls": {
+        "TBG-A": 28.02,
+        "TBG-B": 25.04,
+        "TBG-C": 50.03
+      },
+      "P_elec_kW": 28.13,
+      "margen_min_Ls": {
+        "TBG-A": 3.02,
+        "TBG-B": 6.04,
+        "TBG-C": 7.47
+      },
+      "bombas_QH": {
+        "P1": [
+          111.13,
+          20.19
+        ]
+      },
+      "tcv_K": {
+        "VE-A": 19.906,
+        "VE-B": 0.96,
+        "VE-C": 65.407
+      },
+      "n_toboganes": 3,
+      "fuga_Ls": 6.85
+    }
+  },
+  "fuera_ventana_14h": {}
+}

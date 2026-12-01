@@ -1,0 +1,42 @@
+# Orquestación del sistema completo: docker compose up -d   (procedimientos en docs/cap7/07_DESPLIEGUE_Y_OPERACION.md)
+# Antes de la primera vez: docker compose run --rm gemelo python scripts/configurar_credenciales.py --tls
+# Entorno de DESARROLLO por defecto. Producción: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+name: aquatwin
+x-comun: &comun
+  build: .
+  image: aquatwin-sentinel:1.1
+  restart: unless-stopped
+  volumes:
+    - secretos:/app/config/secretos
+  environment: &env
+    AQUATWIN_ENTORNO: ${AQUATWIN_ENTORNO:-desarrollo}
+    MQTT_HOST: broker
+    MQTT_TLS: ${MQTT_TLS:-0}
+
+services:
+  broker:
+    <<: *comun
+    command: ["python", "broker/broker.py"]
+    environment: {<<: *env, MQTT_BIND: 0.0.0.0}
+    ports: ["127.0.0.1:1883:1883", "127.0.0.1:8883:8883"]
+    healthcheck: {test: ["CMD", "nc", "-z", "127.0.0.1", "1883"], interval: 5s, retries: 10}
+
+  activo:
+    <<: *comun
+    command: ["python", "-m", "uvicorn", "--app-dir", "simulador", "servicio:app", "--host", "0.0.0.0", "--port", "8766"]
+    depends_on: {broker: {condition: service_healthy}}
+    ports: ["127.0.0.1:8766:8766"]
+
+  gemelo:
+    <<: *comun
+    environment: {<<: *env, AQUATWIN_VIVO: "1"}
+    depends_on: {broker: {condition: service_healthy}}
+    ports: ["127.0.0.1:8765:8765"]
+    volumes:
+      - secretos:/app/config/secretos
+      - lago:/app/data/lake   # la calibración (model/calibracion_activo.yaml) va versionada en la imagen
+    healthcheck: {test: ["CMD", "curl", "-fs", "http://127.0.0.1:8765/api/health"], interval: 10s, retries: 10}
+
+volumes:
+  secretos: {}
+  lago: {}

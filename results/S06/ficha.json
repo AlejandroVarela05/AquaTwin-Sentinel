@@ -1,0 +1,58 @@
+{
+  "scenario_id": "S06",
+  "semilla": null,
+  "version_aquatwin": "1.0.0",
+  "hash_parametros": "a2069e118f390066",
+  "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+  "commit_git": "sin-commit-modificado",
+  "fecha_ejecucion": "2026-11-26T16:41:31+01:00",
+  "pregunta": "Balance volumétrico del vaso: pérdidas, reposición y nivel; ¿es válida la hipótesis de carga constante?",
+  "configuracion": {
+    "scenario_id": "S06",
+    "duration_h": 24.0,
+    "start_clock": "13:00",
+    "pumps_on": {
+      "P1": true,
+      "P2": false
+    },
+    "pump_models": {
+      "P1": "P1",
+      "P2": "P2"
+    },
+    "pump_speed": {
+      "P1": 1.0,
+      "P2": 1.0
+    },
+    "pump_head_factor": {
+      "P1": 1.0,
+      "P2": 1.0
+    },
+    "pump_eta_factor": {
+      "P1": 1.0,
+      "P2": 1.0
+    },
+    "pump_fail_at": {},
+    "pump_start_at": {},
+    "slides_open": {
+      "TBG-A": true,
+      "TBG-B": true,
+      "TBG-C": true
+    },
+    "slide_close_at": {},
+    "branch_isolate_at": {},
+    "leak": null,
+    "prefilter_k_factor": 1.0,
+    "roughness_mm": null,
+    "tcv_settings": null,
+    "tcv_change_at": null,
+    "branch_diam_mm": {},
+    "demand_model": "EMITTER",
+    "nozzle_pressure_m": null,
+    "r0_offset_m": 0.0,
+    "schedule": true,
+    "notes": ""
+  },
+  "avisos_solver": [],
+  "errores_solver": [],
+  "duracion_calculo_s": 0.013
+}

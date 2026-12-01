@@ -1,0 +1,13 @@
+{
+  "tasa_desgaste_altura_por_dia": 0.004,
+  "dia_fallo_total_supuesto": 45,
+  "dia_fallo_funcional": 38,
+  "dia_deteccion_M1": 2,
+  "dia_deteccion_M0": 30,
+  "anticipacion_M1_dias": 36,
+  "anticipacion_M0_dias": 8,
+  "tobogan_que_falla_primero": "TBG-A",
+  "error_estimacion_desgaste_max": 0.0367,
+  "m1_umbral_h": 1.1617855636143832,
+  "nota": "Detectar deterioro no equivale a predecir el día real de rotura: la tasa de desgaste es una hipótesis."
+}

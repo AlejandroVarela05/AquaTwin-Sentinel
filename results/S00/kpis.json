@@ -1,0 +1,82 @@
+{
+  "n_instantes": 108,
+  "paso_h": 0.08333333333333215,
+  "toboganes": {
+    "TBG-A": {
+      "Q_min_obs_Ls": 28.03,
+      "Q_max_obs_Ls": 28.03,
+      "Q_medio_Ls": 28.03,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 25.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-B": {
+      "Q_min_obs_Ls": 25.04,
+      "Q_max_obs_Ls": 25.04,
+      "Q_medio_Ls": 25.04,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 19.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-C": {
+      "Q_min_obs_Ls": 50.03,
+      "Q_max_obs_Ls": 50.03,
+      "Q_medio_Ls": 50.03,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 42.5,
+      "Q_max_caso": 57.5
+    }
+  },
+  "horas_tobogan_fuera_ventana": 0.0,
+  "disponibilidad_servicio": 1.0,
+  "horas_tobogan_servidas": 27.0,
+  "horas_tobogan_programadas": 27.0,
+  "P_elec_media_marcha_kW": 30.104,
+  "energia_kWh": 285.986,
+  "coste_energia_EUR": 46.64,
+  "Q_total_medio_Ls": 103.1,
+  "P_hdr_media_m": 24.53,
+  "fuga_Q_max_Ls": 0.0,
+  "fuga_volumen_m3": 0.0,
+  "P_hidraulica_disipada_valvulas_kW": 8.164,
+  "avisos_epanet": [],
+  "energia_epanet_rpt": {
+    "P1": {
+      "pct_uso": 39.58,
+      "eficiencia_media_pct": 78.67,
+      "kWh_por_m3": 0.08,
+      "kW_medio": 30.12,
+      "kW_pico": 30.12,
+      "coste_dia": 46.67
+    },
+    "P2": {
+      "pct_uso": 0.0,
+      "eficiencia_media_pct": 0.0,
+      "kWh_por_m3": 0.0,
+      "kW_medio": 0.0,
+      "kW_pico": 0.0,
+      "coste_dia": 0.0
+    }
+  },
+  "instantaneo_13h_Q_Ls": {
+    "TBG-A": 28.027,
+    "TBG-B": 25.037,
+    "TBG-C": 50.035
+  },
+  "eps_13h_Q_Ls": {
+    "TBG-A": 28.027,
+    "TBG-B": 25.037,
+    "TBG-C": 50.035
+  },
+  "diferencia_eps_vs_instante_Ls": {
+    "TBG-A": 0.0,
+    "TBG-B": 0.0,
+    "TBG-C": 0.0
+  },
+  "punto_P1": {
+    "Q_Ls": 104.4,
+    "H_m": 23.16,
+    "eta": 0.842,
+    "P_elec_kW": 30.1
+  }
+}

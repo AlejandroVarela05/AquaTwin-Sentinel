@@ -1,0 +1,181 @@
+[TITLE]
+AquaTwin Sentinel - zona de tres toboganes (parque FICTICIO) - escenario BASE
+Modelo academico. Datos A/B/C trazados en model/parametros.yaml. No es un proyecto visado.
+
+[JUNCTIONS]
+;ID              Elev(m)    Demand(L/s)  Pattern
+ J-PF             97.000     0.000         ;Entrada del prefiltro (cesta) de aspiración
+ J-ASP            97.000     0.000         ;Colector de aspiración (sensor PT-ASP)
+ J-P1D            97.000     0.000         ;Impulsión de P1
+ J-P2D            97.000     0.000         ;Impulsión de P2
+ J-HDR            97.500     0.000         ;Colector de impulsión C1 (sensor PT-HDR)
+ J-MAN            97.500     0.000         ;Distribuidor a ramales (sensor PT-MAN)
+ J-A1s            97.500     0.000         ;Salida del distribuidor al ramal A
+ J-AL             99.000     0.000         ;Mitad de zanja del ramal A (punto de fuga S04)
+ J-LK             99.000     0.000         ;Orificio de fuga (emisor) del ramal A
+ J-A0             99.000     0.000         ;Pie de torre TBG-A, aguas arriba de VE-A
+ J-A1             99.000     0.000         ;Pie de torre TBG-A, aguas abajo de VE-A (sensor PT-A)
+ N-A              112.000    0.000         ;Tobera de alimentación de TBG-A (emisor)
+ J-A2             111.500    0.000         ;Cabeza del montante de TBG-A
+ J-B1s            97.500     0.000         ;Salida del distribuidor al ramal B
+ J-B0             99.000     0.000         ;Pie de torre TBG-B, aguas arriba de VE-B
+ J-B1             99.000     0.000         ;Pie de torre TBG-B, aguas abajo de VE-B (sensor PT-B)
+ N-B              115.000    0.000         ;Tobera de alimentación de TBG-B (emisor)
+ J-B2             114.500    0.000         ;Cabeza del montante de TBG-B
+ J-C1s            97.500     0.000         ;Salida del distribuidor al ramal C
+ J-C0             99.000     0.000         ;Pie de torre TBG-C, aguas arriba de VE-C
+ J-C1             99.000     0.000         ;Pie de torre TBG-C, aguas abajo de VE-C (sensor PT-C)
+ N-C              107.000    0.000         ;Tobera de alimentación de TBG-C (emisor)
+ J-C2             106.500    0.000         ;Cabeza del montante de TBG-C
+
+[RESERVOIRS]
+;ID   Head(m)  Pattern
+ R0   100.000      ;Vaso de llegada (carga constante)
+
+[PIPES]
+;ID         Node1      Node2      Length(m)  Diam(mm)  Rough(mm)  MinorLoss  Status
+ T-ASP       R0         J-PF       12.00      350.0     0.0015     2.100      OPEN   ;Aspiración desde el vaso
+ PF-01       J-PF       J-ASP      1.00       350.0     0.0015     2.000      OPEN   ;Prefiltro de cesta
+ CV-P1       J-P1D      J-HDR      4.00       250.0     0.0015     3.500      CV     ;Retención + compuerta de P1
+ CV-P2       J-P2D      J-HDR      4.00       250.0     0.0015     3.500      CV     ;Retención + compuerta de P2
+ BP-01       J-HDR      R0         15.00      20.0      0.0015     11.000     OPEN   ;By-pass de caudal mínimo al vaso (válvula de globo)
+ T-COL       J-HDR      J-MAN      4.00       300.0     0.0015     0.800      OPEN   ;Colector (caudalímetro FT-TOT)
+ VS-A        J-MAN      J-A1s      0.50       150.0     0.0015     2.000      OPEN   ;Válvula de seccionamiento VS-A (aislamiento del ramal)
+ T-A1a       J-A1s      J-AL       35.75      150.0     0.0015     1.200      OPEN   ;Zanja ramal A (1/2)
+ T-A1b       J-AL       J-A0       35.75      150.0     0.0015     1.200      OPEN   ;Zanja ramal A (2/2)
+ LK-A        J-AL       J-LK       0.10       150.0     0.0015     0.000      CLOSED ;Conexión de la fuga (cerrada salvo S04/S05)
+ T-A2        J-A1       J-A2       17.00      150.0     0.0015     4.100      CV     ;Montante de TBG-A (caudalímetro FT-A, retención VR-A)
+ VA-A        J-A2       N-A        1.00       150.0     0.0015     0.200      OPEN   ;Válvula de aislamiento VA-A (cierre del tobogán)
+ VS-B        J-MAN      J-B1s      0.50       150.0     0.0015     2.000      OPEN   ;Válvula de seccionamiento VS-B (aislamiento del ramal)
+ T-B1        J-B1s      J-B0       101.00     150.0     0.0015     2.400      OPEN   ;Zanja ramal B
+ T-B2        J-B1       J-B2       20.00      150.0     0.0015     4.100      CV     ;Montante de TBG-B (caudalímetro FT-B, retención VR-B)
+ VA-B        J-B2       N-B        1.00       150.0     0.0015     0.200      OPEN   ;Válvula de aislamiento VA-B (cierre del tobogán)
+ VS-C        J-MAN      J-C1s      0.50       200.0     0.0015     2.000      OPEN   ;Válvula de seccionamiento VS-C (aislamiento del ramal)
+ T-C1        J-C1s      J-C0       63.50      200.0     0.0015     2.400      OPEN   ;Zanja ramal C
+ T-C2        J-C1       J-C2       12.00      200.0     0.0015     4.100      CV     ;Montante de TBG-C (caudalímetro FT-C, retención VR-C)
+ VA-C        J-C2       N-C        1.00       200.0     0.0015     0.200      OPEN   ;Válvula de aislamiento VA-C (cierre del tobogán)
+
+[PUMPS]
+;ID   Node1   Node2   Parameters
+ P1   J-ASP   J-P1D   HEAD C-P1  SPEED 1.000  ;e-NSC 150-315/300 (P1)
+ P2   J-ASP   J-P2D   HEAD C-P2  SPEED 1.000  ;e-NSC 125-250/150 (P2)
+
+[VALVES]
+;ID    Node1  Node2  Diam(mm)  Type  Setting  MinorLoss
+ VE-A   J-A0   J-A1   150.0     TCV   47.880   0  ;Válvula de equilibrado del ramal A
+ VE-B   J-B0   J-B1   150.0     TCV   31.599   0  ;Válvula de equilibrado del ramal B
+ VE-C   J-C0   J-C1   200.0     TCV   89.619   0  ;Válvula de equilibrado del ramal C
+
+[EMITTERS]
+;Junction  Coefficient((L/s)/m^0.5)
+ N-A       22.8619
+ N-B       20.4124
+ N-C       40.8248
+
+[STATUS]
+;ID  Status
+ P1  OPEN
+ P2  CLOSED
+
+[CURVES]
+;ID     X(L/s)   Y
+;PUMP: curva Q-H e-NSC 150-315/300 (Lowara e-NSC, catalogo pag. 43, factor altura 1.0)
+ C-P1  0.00     27.700
+ C-P1  51.00    27.600
+ C-P1  68.20    27.000
+ C-P1  85.40    25.700
+ C-P1  102.50   23.500
+ C-P1  119.70   20.400
+ C-P1  136.90   16.500
+;PUMP: curva Q-H e-NSC 125-250/150 (Lowara e-NSC, catalogo pag. 43, factor altura 1.0)
+ C-P2  0.00     22.000
+ C-P2  21.40    21.700
+ C-P2  40.50    21.500
+ C-P2  50.00    21.000
+ C-P2  59.50    20.000
+ C-P2  69.00    18.500
+ C-P2  78.60    16.500
+ C-P2  88.10    14.100
+ C-P2  97.60    11.600
+;EFFICIENCY: rendimiento bomba x motor IE3 (modelo parabolico derivado, clase B)
+ E-P1  10.95    15.94
+ E-P1  26.70    35.71
+ E-P1  42.44    51.75
+ E-P1  58.18    64.08
+ E-P1  73.93    72.69
+ E-P1  89.67    77.58
+ E-P1  105.41   78.75
+ E-P1  121.16   76.20
+ E-P1  136.90   69.93
+;EFFICIENCY: rendimiento bomba x motor IE3 (modelo parabolico derivado, clase B)
+ E-P2  7.81     17.36
+ E-P2  19.03    38.68
+ E-P2  30.26    55.68
+ E-P2  41.48    68.39
+ E-P2  52.70    76.79
+ E-P2  63.93    80.88
+ E-P2  75.15    80.68
+ E-P2  86.38    76.17
+ E-P2  97.60    67.35
+
+[CONTROLS]
+
+[ENERGY]
+ Global Price 0.1631
+ Pump P1 Efficiency E-P1
+ Pump P2 Efficiency E-P2
+
+[TIMES]
+ Duration 0:00
+ Hydraulic Timestep 0:05
+ Report Timestep 0:05
+ Pattern Timestep 1:00
+ Start ClockTime 13:00
+ Statistic NONE
+
+[REPORT]
+ Status Full
+ Summary No
+ Energy Yes
+ Nodes All
+ Links All
+
+[OPTIONS]
+ Units LPS
+ Headloss D-W
+ Specific Gravity 1.0
+ Viscosity 1.0
+ Trials 200
+ Accuracy 0.00001
+ Unbalanced Continue 10
+ Emitter Exponent 0.5
+ Demand Model DDA   ;las salidas son emisores (dependientes de presion por construccion)
+
+[COORDINATES]
+;Node  X(m)  Y(m)
+ R0       0.00 22.00
+ J-PF     0.00 6.00
+ J-ASP    0.00 4.00
+ J-P1D    -3.00 1.00
+ J-P2D    3.00 1.00
+ J-HDR    0.00 -1.00
+ J-MAN    0.00 -4.00
+ J-A1s    1.50 -5.00
+ J-AL     13.75 17.50
+ J-LK     15.25 17.50
+ J-A0     26.00 37.00
+ J-A1     26.00 38.00
+ N-A      26.00 40.00
+ J-A2     26.60 40.00
+ J-B1s    0.00 -5.00
+ J-B0     42.00 49.00
+ J-B1     42.00 50.00
+ N-B      42.00 52.00
+ J-B2     42.60 52.00
+ J-C1s    -1.50 -5.00
+ J-C0     -24.00 31.00
+ J-C1     -24.00 32.00
+ N-C      -24.00 34.00
+ J-C2     -23.40 34.00
+
+[END]

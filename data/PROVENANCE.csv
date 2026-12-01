@@ -1,0 +1,10 @@
+fichero,origen,generador,semilla,clase
+data/processed/lowara_ensc_4p50_qh.csv,data/raw/web/B02_LOWARA_ENSC_2015_DE.pdf pag. 43,scripts/extract_lowara_tables.py,,A
+model/equilibrado.yaml,EPANET 2.2,model/generar_modelo.py,,B
+results/S00..S09/timeseries.csv,EPANET 2.2,aquatwin.scenarios / scenarios_extra,,SINTETICO_SIMULADO
+results/S01/trayectoria_diaria.csv,EPANET 2.2 + sensores virtuales,aquatwin.scenarios_extra.s01,7000+dia,SINTETICO_CON_RUIDO
+results/S05/sensores.csv,EPANET 2.2 + sensores virtuales,aquatwin.scenarios_extra.s05,505,FALLO_INYECTADO
+results/S06/balance_vaso.csv,EPANET 2.2 + hipotesis de perdidas,aquatwin.balance,,B/C
+ai/datasets/*,EPANET 2.2 + sensores virtuales,ai/experiments/run_ai_experiments.py,1000+i / 5000+i / 9000+i,SINTETICO_CON_RUIDO
+results/analisis/calibracion_sintetica.json,verdad virtual sintetica,aquatwin.analysis,2026,SINTETICO (demostracion)
+research/FUENTES.csv,data/raw/web/*.meta.json,scripts/build_sources.py,,A

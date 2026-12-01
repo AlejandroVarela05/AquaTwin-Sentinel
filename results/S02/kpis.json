@@ -1,0 +1,98 @@
+{
+  "n_instantes": 108,
+  "paso_h": 0.08333333333333215,
+  "toboganes": {
+    "TBG-A": {
+      "Q_min_obs_Ls": 0.0,
+      "Q_max_obs_Ls": 28.03,
+      "Q_medio_Ls": 10.9,
+      "fraccion_cumple": 0.3889,
+      "Q_min_caso": 25.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-B": {
+      "Q_min_obs_Ls": 0.0,
+      "Q_max_obs_Ls": 25.04,
+      "Q_medio_Ls": 9.74,
+      "fraccion_cumple": 0.3889,
+      "Q_min_caso": 19.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-C": {
+      "Q_min_obs_Ls": 0.0,
+      "Q_max_obs_Ls": 50.03,
+      "Q_medio_Ls": 19.46,
+      "fraccion_cumple": 0.3889,
+      "Q_min_caso": 42.5,
+      "Q_max_caso": 57.5
+    }
+  },
+  "horas_tobogan_fuera_ventana": 0.0,
+  "disponibilidad_servicio": 0.3889,
+  "horas_tobogan_servidas": 10.5,
+  "horas_tobogan_programadas": 27.0,
+  "P_elec_media_marcha_kW": 30.104,
+  "energia_kWh": 120.415,
+  "coste_energia_EUR": 19.64,
+  "Q_total_medio_Ls": 40.09,
+  "P_hdr_media_m": 11.07,
+  "fuga_Q_max_Ls": 0.0,
+  "fuga_volumen_m3": 0.0,
+  "P_hidraulica_disipada_valvulas_kW": 3.175,
+  "avisos_epanet": [],
+  "energia_epanet_rpt": {
+    "P1": {
+      "pct_uso": 16.67,
+      "eficiencia_media_pct": 78.67,
+      "kWh_por_m3": 0.08,
+      "kW_medio": 30.12,
+      "kW_pico": 30.12,
+      "coste_dia": 19.65
+    },
+    "P2": {
+      "pct_uso": 0.0,
+      "eficiencia_media_pct": 0.0,
+      "kWh_por_m3": 0.0,
+      "kW_medio": 0.0,
+      "kW_pico": 0.0,
+      "coste_dia": 0.0
+    }
+  },
+  "pre_13h55": {
+    "Q_TOT": 103.1,
+    "P_HDR_m": 24.53
+  },
+  "post_14h05": {
+    "Q_TOT": -0.0,
+    "P_HDR_m": 2.5,
+    "Q_TBG-A": 0.0,
+    "Q_TBG-B": 0.0,
+    "Q_TBG-C": 0.0
+  },
+  "comparacion_DDA_bomba_parada": {
+    "Q_servido_DDA_Ls": {
+      "TBG-A": 28.0,
+      "TBG-B": 25.0,
+      "TBG-C": 50.0
+    },
+    "p_tobera_DDA_m": {
+      "TBG-A": -11.7,
+      "TBG-B": -11.7,
+      "TBG-C": -11.7
+    },
+    "Q_servido_emisores_Ls": {
+      "TBG-A": 19.5,
+      "TBG-B": 12.74,
+      "TBG-C": 40.6
+    },
+    "p_tobera_emisores_m": {
+      "TBG-A": 0.73,
+      "TBG-B": 0.39,
+      "TBG-C": 0.99
+    },
+    "avisos": [
+      "WARNING: Negative pressures at 0:00:00 hrs.",
+      "WARNING: Pump P2 open but exceeds maximum flow at 0:00:00 hrs."
+    ]
+  }
+}

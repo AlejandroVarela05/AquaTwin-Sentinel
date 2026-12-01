@@ -1,0 +1,15 @@
+scenario_id: S00
+pregunta: ¿Cumple el diseño del caso bajo su condición de referencia?
+variable: 'Configuración nominal: P1, tres toboganes, válvulas equilibradas'
+modo: EPS 24 h (paso 5 min) + foto fija 13:00
+evento: null
+semilla: null
+observacion:
+- T-A2
+- T-B2
+- T-C2
+- T-COL
+- J-HDR
+- P1
+funcion: aquatwin.scenarios.s00
+salidas: results/S00/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

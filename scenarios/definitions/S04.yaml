@@ -1,0 +1,9 @@
+scenario_id: S04
+pregunta: 'Rotura en la zanja del ramal A: ¿qué zona pierde capacidad y cómo se aísla?'
+variable: Orificio 20 cm², Cd 0,6 en J-AL desde 13:00 (hipótesis C); VS-A cerrada
+  13:15
+modo: EPS 24 h + decisión tras aislar
+evento: 13:00 / 13:15
+semilla: null
+funcion: aquatwin.scenarios.s04
+salidas: results/S04/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

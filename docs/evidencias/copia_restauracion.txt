@@ -1,0 +1,6 @@
+# Evidencia REQ-30 · copia de seguridad (SHA-256) y restauración probadas en el despliegue limpio (scripts/prueba_despliegue_limpio.sh)
+== copia de seguridad y restauración
+Copia: backups/aquatwin_20261130_163549.tar.gz ( 12K)
+parado broker (40010)
+Restaurado desde backups/aquatwin_20261130_163549.tar.gz
+== lecturas en el histórico: antes de restaurar >= 150 (sistema escribiendo) · restauradas 150 · copia backups/aquatwin_20261130_163549.tar.gz

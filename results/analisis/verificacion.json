@@ -1,0 +1,50 @@
+{
+  "max_dif_perdida_tramo_m": 0.0416,
+  "max_error_continuidad_Ls": 2.3e-05,
+  "bomba_P1": {
+    "Q_Ls": 104.398,
+    "Q_m3h": 375.83,
+    "H_epanet_m": 23.158,
+    "H_curva_manual_m": 23.158,
+    "eta_bomba": 0.8417,
+    "P_hidraulica_kW": 23.717,
+    "P_electrica_kW": 30.104
+  },
+  "energia_dia_S00": {
+    "aquatwin_kWh": 285.986,
+    "epanet_kW_medio": 30.12,
+    "epanet_eficiencia_media_pct": 78.67,
+    "epanet_kWh_aprox": 286.12
+  },
+  "ecuacion_energia_ramal_B": {
+    "H_bomba_m": 23.158,
+    "z_tobera_mas_p_menos_zR0_m": 16.5044,
+    "suma_perdidas_camino_m": 6.6535,
+    "residuo_m": -2e-06
+  },
+  "continuidad_por_nudo_Ls": {
+    "J-PF": 0.0,
+    "J-ASP": -2.3e-05,
+    "J-P1D": 0.0,
+    "J-P2D": 2.1e-05,
+    "J-HDR": 3e-06,
+    "J-MAN": -2e-06,
+    "J-A1s": 0.0,
+    "J-AL": 0.0,
+    "J-LK": 0.0,
+    "J-A0": 0.0,
+    "J-A1": 0.0,
+    "N-A": 0.0,
+    "J-A2": 0.0,
+    "J-B1s": 0.0,
+    "J-B0": 0.0,
+    "J-B1": 0.0,
+    "N-B": 0.0,
+    "J-B2": 0.0,
+    "J-C1s": 0.0,
+    "J-C0": 0.0,
+    "J-C1": 0.0,
+    "N-C": 0.0,
+    "J-C2": 0.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source_id": "R02_EUROSTAT_NRG_PC_205_ES",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=EN&geo=ES&nrg_cons=MWH500-1999&tax=X_VAT&currency=EUR&unit=KWH&sinceTimePeriod=2023-S1",
+  "fecha_consulta_utc": "2026-11-26T14:02:18+00:00",
+  "http_status": 200,
+  "content_type": "application/json",
+  "final_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=EN&geo=ES&nrg_cons=MWH500-1999&tax=X_VAT&currency=EUR&unit=KWH&sinceTimePeriod=2023-S1",
+  "sha256": "46f672d6269759bfabf2a1fa64f13c2e227be92e161dab601bd128bc4c10807e",
+  "bytes": 3890,
+  "chars_texto": 3308
+}

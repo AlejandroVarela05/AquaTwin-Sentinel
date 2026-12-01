@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aquatwin-sentinel"
+version = "1.0.0"
+description = "Gemelo digital académico de la zona de tres toboganes de un parque acuático ficticio (EPANET 2.2 + IA + 3D)"
+requires-python = ">=3.10"
+dependencies = [
+  "wntr==1.5.0", "six", "numpy", "pandas", "scipy", "matplotlib", "pyyaml",
+  "scikit-learn", "fastapi", "uvicorn", "pymupdf", "pypdf", "python-pptx", "markdown", "httpx", "pytest",
+  "amqtt==0.12.2", "paho-mqtt==2.2.0", "trimesh",
+]
+
+[tool.setuptools.packages.find]
+where = ["backend/app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "backend/tests"]
+addopts = "-q"

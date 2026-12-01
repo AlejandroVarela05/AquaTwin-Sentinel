@@ -1,0 +1,11 @@
+{
+  "source_id": "T01_EPANET_EPA",
+  "url": "https://www.epa.gov/water-research/epanet",
+  "fecha_consulta_utc": "2026-11-26T13:56:14+00:00",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "final_url": "https://www.epa.gov/water-research/epanet",
+  "sha256": "3d7e687cfbfdd980aaf90811af4429afd09f1bbc94d7401f65c48cf052fa3279",
+  "bytes": 77839,
+  "chars_texto": 12884
+}

@@ -1,0 +1,6 @@
+# Configuración de ejecución (no contiene datos del modelo: esos están en model/parametros.yaml)
+servidor: {host: 127.0.0.1, puerto: 8765}
+epanet: {version_esperada: 20200, paso_hidraulico: "0:05"}
+ia: {replicas: 3, episodios_entrenamiento: 150, episodios_prueba: 100, semilla_base_entrenamiento: 1000, semilla_base_prueba: 5000, semilla_base_dificil: 9000}
+aquabot: {modo_por_defecto: offline, variable_llm: AQUABOT_LLM}
+informes: {motor_pdf: playwright-chromium}

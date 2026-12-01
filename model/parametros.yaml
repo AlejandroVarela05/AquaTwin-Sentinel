@@ -1,0 +1,228 @@
+# =============================================================================
+# AquaTwin Sentinel · Parámetros versionados del modelo hidráulico (zona de 3 toboganes)
+# -----------------------------------------------------------------------------
+# Cada parámetro que alimenta el caso base lleva: valor, unidad, clase (A real documentado,
+# B derivado reproducible, C hipótesis del equipo), data_id (fila en research/MATRIZ_EQUIPOS.csv)
+# y fuente_id (fila en research/FUENTES.csv) o justificación si es hipótesis.
+# tests/test_provenance.py falla si algún parámetro carece de estos campos.
+#
+# Datum: cota 100,00 m = lámina de agua del vaso de llegada (R0). Es un parque FICTICIO en Galicia.
+# =============================================================================
+version: "1.0.0"
+fecha_parametros: "2026-11-26"
+unidades_modelo: {caudal: "L/s", presion: "m c.a.", longitud: "m", diametro: "mm", rugosidad_DW: "mm"}
+
+fluido:
+  densidad: {valor: 1000.0, unidad: kg/m3, clase: A, data_id: D-FLU-01, fuente_id: B02_LOWARA_ENSC_2015_DE,
+             nota: "Las curvas del catálogo son válidas para rho = 1,0 kg/dm3 y nu = 1 mm2/s (pie de pág. 109). Usamos el mismo valor para no mezclar bases."}
+  viscosidad_relativa: {valor: 1.0, unidad: "-", clase: A, data_id: D-FLU-02, fuente_id: T02_EPANET_MANUAL_22,
+             nota: "Viscosidad relativa 1 = agua a 20 °C (opción VISCOSITY por defecto de EPANET)."}
+  g: {valor: 9.81, unidad: m/s2, clase: A, data_id: D-FLU-03, fuente_id: T02_EPANET_MANUAL_22, nota: "Constante física."}
+
+vaso_R0:
+  cota_lamina: {valor: 100.0, unidad: m, clase: C, data_id: D-R0-01, fuente_id: HIP_EQUIPO,
+                nota: "Datum del proyecto. Lo tratamos como carga constante porque el retorno de los toboganes llega al mismo vaso en < 1 min; lo comprobamos con el balance de S06 (variación de nivel en cm)."}
+  superficie_lamina: {valor: 450.0, unidad: m2, clase: C, data_id: D-R0-02, fuente_id: HIP_EQUIPO,
+                nota: "Vaso de llegada común de 30 x 15 m (geometría 3D propia). Afecta solo al balance volumétrico (S06)."}
+  profundidad_media: {valor: 1.0, unidad: m, clase: C, data_id: D-R0-03, fuente_id: HIP_EQUIPO,
+                nota: "Profundidad media del vaso de llegada; volumen ~450 m3."}
+  coords: [0.0, 22.0]
+
+cotas:
+  sala_bombas: {valor: 97.0, unidad: m, clase: C, data_id: D-GEO-01, fuente_id: HIP_EQUIPO,
+                nota: "Sala de bombas semienterrada 3 m bajo la lámina: aspiración en carga (bombas inundadas)."}
+  colector_impulsion: {valor: 97.5, unidad: m, clase: C, data_id: D-GEO-02, fuente_id: HIP_EQUIPO, nota: "Eje del colector C1."}
+  suelo_parque: {valor: 99.5, unidad: m, clase: C, data_id: D-GEO-03, fuente_id: HIP_EQUIPO, nota: "Rasante de playas y bases de torre (zanja a -0,5 m del borde de vaso)."}
+  boquilla_sobre_salida: {valor: 1.0, unidad: m, clase: C, data_id: D-GEO-04, fuente_id: HIP_EQUIPO,
+                nota: "La alimentación de agua entra ~1 m por encima de la plataforma de salida del tobogán."}
+
+# -----------------------------------------------------------------------------
+# Toboganes: «atracciones tipo» ficticias dimensionadas con referencias de fabricantes.
+# No atribuimos estos valores a ningún producto concreto instalado.
+# -----------------------------------------------------------------------------
+toboganes:
+  TBG-A:
+    nombre: "Tobogán de tubo (tipo body slide cerrado)"
+    referencia_tipo: "WhiteWater AquaTube (25 L/s, 11 m) y AQUARENA bodyslide (90-120 m3/h)"
+    altura_salida: {valor: 11.0, unidad: m, clase: A, data_id: D-TBA-01, fuente_id: E03_WHITEWATER_301_GUIDE,
+                    nota: "Typical Ride Height AquaTube = 11 m (pág. PDF 29, impresa 57)."}
+    Q_min: {valor: 25.0, unidad: L/s, clase: A, data_id: D-TBA-02, fuente_id: E03_WHITEWATER_301_GUIDE,
+            nota: "Recommended Flow Rate AquaTube 25 l/s (pág. PDF 29). Lo usamos como mínimo del caso: es el menor caudal documentado para el tipo."}
+    Q_diseno: {valor: 28.0, unidad: L/s, clase: B, data_id: D-TBA-03, fuente_id: E07_AQUARENA_FLUMES,
+            nota: "Punto medio entre 25 L/s (WhiteWater) y 31,7 L/s (mitad del rango 90-120 m3/h de AQUARENA). Derivado."}
+    Q_max: {valor: 33.3, unidad: L/s, clase: B, data_id: D-TBA-04, fuente_id: E07_AQUARENA_FLUMES,
+            nota: "120 m3/h / 3,6 = 33,3 L/s, techo del rango bodyslide de AQUARENA. Criterio del caso: más agua = más velocidad."}
+    longitud_recorrido: {valor: 85.0, unidad: m, clase: C, data_id: D-TBA-05, fuente_id: E07_AQUARENA_FLUMES,
+            nota: "Dentro del rango típico 40-100 m de AQUARENA; solo geometría 3D (no se calcula el canal abierto)."}
+    torre: [26.0, 40.0]
+    color: "#e4572e"
+  TBG-B:
+    nombre: "Tobogán de velocidad (tipo speed slide)"
+    referencia_tipo: "WhiteWater Speed Slide (19 L/s, 18 m) y AQUARENA TurboSlide (90-120 m3/h, 6-20 m)"
+    altura_salida: {valor: 14.0, unidad: m, clase: C, data_id: D-TBB-01, fuente_id: E06_AQUARENA_TURBOSLIDE,
+                    nota: "Hipótesis dentro del rango de altura de salida 6-20 m de AQUARENA TurboSlide."}
+    Q_min: {valor: 19.0, unidad: L/s, clase: A, data_id: D-TBB-02, fuente_id: E03_WHITEWATER_301_GUIDE,
+            nota: "Recommended Flow Rate Speed Slide = 19 l/s (pág. PDF 28, impresa 55)."}
+    Q_diseno: {valor: 25.0, unidad: L/s, clase: B, data_id: D-TBB-03, fuente_id: E06_AQUARENA_TURBOSLIDE,
+            nota: "90 m3/h / 3,6 = 25 L/s: suelo del rango AQUARENA TurboSlide y por encima del valor WhiteWater."}
+    Q_max: {valor: 33.3, unidad: L/s, clase: B, data_id: D-TBB-04, fuente_id: E06_AQUARENA_TURBOSLIDE,
+            nota: "120 m3/h / 3,6. En un tobogán de velocidad el exceso de agua es un riesgo: lo tratamos como límite duro del caso."}
+    longitud_recorrido: {valor: 60.0, unidad: m, clase: C, data_id: D-TBB-05, fuente_id: E06_AQUARENA_TURBOSLIDE,
+            nota: "Rango 20-80 m de AQUARENA TurboSlide."}
+    torre: [42.0, 52.0]
+    color: "#2e86ab"
+  TBG-C:
+    nombre: "Tobogán familiar ancho (tipo pool sider)"
+    referencia_tipo: "WhiteWater Pool Sider (50 L/s, 6 m, canal 0,9 m)"
+    altura_salida: {valor: 6.0, unidad: m, clase: A, data_id: D-TBC-01, fuente_id: E03_WHITEWATER_301_GUIDE,
+                    nota: "Typical Ride Height Pool Sider = 6 m (pág. PDF 30, impresa 59)."}
+    Q_min: {valor: 42.5, unidad: L/s, clase: C, data_id: D-TBC-02, fuente_id: HIP_EQUIPO,
+            nota: "Solo hay un valor documentado (50 L/s). Fijamos una ventana de ±15 % como hipótesis y la sometemos a sensibilidad."}
+    Q_diseno: {valor: 50.0, unidad: L/s, clase: A, data_id: D-TBC-03, fuente_id: E03_WHITEWATER_301_GUIDE,
+            nota: "Recommended Flow Rate Pool Sider = 50 l/s (pág. PDF 30)."}
+    Q_max: {valor: 57.5, unidad: L/s, clase: C, data_id: D-TBC-04, fuente_id: HIP_EQUIPO, nota: "+15 % sobre 50 L/s (hipótesis)."}
+    longitud_recorrido: {valor: 45.0, unidad: m, clase: C, data_id: D-TBC-05, fuente_id: HIP_EQUIPO, nota: "Geometría 3D propia."}
+    torre: [-24.0, 34.0]
+    color: "#3bb273"
+
+boquillas:
+  presion_residual_diseno: {valor: 1.5, unidad: m, clase: C, data_id: D-BOQ-01, fuente_id: HIP_EQUIPO,
+       nota: "Presión residual en la tobera de alimentación del tobogán con el caudal de diseño. No hay dato público; sensibilidad 0,5-3 m."}
+  exponente_emisor: {valor: 0.5, unidad: "-", clase: A, data_id: D-BOQ-02, fuente_id: T02_EPANET_MANUAL_22,
+       nota: "Descarga por orificio a la atmósfera: q = C p^0,5 (manual EPANET 2.2, apartado Emisores)."}
+
+# -----------------------------------------------------------------------------
+# Tuberías: PVC-U a presión (plástico). Diámetros interiores elegidos con el criterio de velocidad
+# 1-2 m/s (práctica de diseño, NO requisito normativo verificado) y comprobados en la memoria.
+# -----------------------------------------------------------------------------
+tuberias:
+  rugosidad_nueva: {valor: 0.0015, unidad: mm, clase: A, data_id: D-TUB-01, fuente_id: T02_EPANET_MANUAL_22,
+       nota: "Tabla 3.2 manual EPANET 2.2: plástico, Darcy-Weisbach 0,005 pies x 1e-3 = 0,0015 mm."}
+  rugosidad_envejecida: {valor: 0.05, unidad: mm, clase: C, data_id: D-TUB-02, fuente_id: HIP_EQUIPO,
+       nota: "Valor de sensibilidad por biopelícula/incrustación; rango estudiado 0,0015-0,10 mm."}
+  K_codo_radio_medio: {valor: 0.8, unidad: "-", clase: A, data_id: D-TUB-03, fuente_id: T02_EPANET_MANUAL_22, nota: "Tabla 3.3."}
+  K_compuerta_abierta: {valor: 0.2, unidad: "-", clase: A, data_id: D-TUB-04, fuente_id: T02_EPANET_MANUAL_22, nota: "Tabla 3.3."}
+  K_retencion_clapeta: {valor: 2.5, unidad: "-", clase: A, data_id: D-TUB-05, fuente_id: T02_EPANET_MANUAL_22, nota: "Tabla 3.3."}
+  K_entrada_recta: {valor: 0.5, unidad: "-", clase: A, data_id: D-TUB-06, fuente_id: T02_EPANET_MANUAL_22, nota: "Tabla 3.3."}
+  K_te_desvio: {valor: 1.8, unidad: "-", clase: A, data_id: D-TUB-07, fuente_id: T02_EPANET_MANUAL_22, nota: "Tabla 3.3."}
+  K_prefiltro_limpio: {valor: 2.0, unidad: "-", clase: C, data_id: D-TUB-08, fuente_id: HIP_EQUIPO,
+       nota: "Cesta de prefiltro limpia. Sin ficha de fabricante: hipótesis y escenario de colmatación (K x5)."}
+  D_aspiracion: {valor: 350.0, unidad: mm, clase: C, data_id: D-TUB-09, fuente_id: HIP_EQUIPO, nota: "v ~ 1,1 m/s con 103 L/s."}
+  D_impulsion_bomba: {valor: 250.0, unidad: mm, clase: C, data_id: D-TUB-10, fuente_id: HIP_EQUIPO, nota: "Tramo corto de cada bomba al colector."}
+  D_colector: {valor: 300.0, unidad: mm, clase: C, data_id: D-TUB-11, fuente_id: HIP_EQUIPO, nota: "v ~ 1,5 m/s con 103 L/s."}
+  D_bypass_minimo: {valor: 20.0, unidad: mm, clase: C, data_id: D-TUB-15, fuente_id: HIP_EQUIPO,
+       nota: "By-pass de caudal mínimo del colector al vaso (protege las bombas si se cierran todos los toboganes y evita bolsas de agua desconectadas en el modelo). Hipótesis; ~1,5 L/s."}
+  K_globo_abierta: {valor: 10.0, unidad: "-", clase: A, data_id: D-TUB-16, fuente_id: T02_EPANET_MANUAL_22, nota: "Tabla 3.3: válvula esférica (globo) totalmente abierta."}
+  D_ramal_A: {valor: 150.0, unidad: mm, clase: C, data_id: D-TUB-12, fuente_id: HIP_EQUIPO, nota: "v ~ 1,6 m/s con 28 L/s."}
+  D_ramal_B: {valor: 150.0, unidad: mm, clase: C, data_id: D-TUB-13, fuente_id: HIP_EQUIPO, nota: "v ~ 1,4 m/s con 25 L/s."}
+  D_ramal_C: {valor: 200.0, unidad: mm, clase: C, data_id: D-TUB-14, fuente_id: HIP_EQUIPO, nota: "v ~ 1,6 m/s con 50 L/s."}
+
+# -----------------------------------------------------------------------------
+# Bombas: curvas Q-H reales del catálogo Lowara e-NSC 4 polos 50 Hz (Xylem), ISO 9906:2012 grado 3B.
+# Puntos extraídos con scripts/extract_lowara_tables.py -> data/processed/lowara_ensc_4p50_qh.csv
+# -----------------------------------------------------------------------------
+bombas:
+  P1:
+    rol: "Bomba principal de atracciones"
+    modelo: "e-NSC 150-315/300"
+    curva_csv_modelo: "e-NSC 150-315/300"
+    P2_nominal: {valor: 30.0, unidad: kW, clase: A, data_id: D-P1-01, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43."}
+    eta_max: {valor: 84.2, unidad: "%", clase: A, data_id: D-P1-02, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Rendimiento hidráulico máximo, tabla pág. 43 y curva pág. 109."}
+    Q_bep: {valor: 102.5, unidad: L/s, clase: B, data_id: D-P1-03, fuente_id: B02_LOWARA_ENSC_2015_DE,
+            nota: "Caudal del punto de mejor rendimiento leído en la curva pág. 109 (~370 m3/h); coincide con la columna 102,5 L/s de la tabla."}
+    eta_motor: {valor: 93.6, unidad: "%", clase: A, data_id: D-P1-04, fuente_id: R01_UE_2019_1781_DOUE,
+            nota: "Mínimo IE3, 30 kW, 4 polos, 50 Hz (Reglamento UE 2019/1781, anexo I, cuadro 2). El catálogo declara motores IE3."}
+    NPSHr_curva: {valor: [[20, 2.1], [60, 2.2], [100, 2.5], [120, 2.9], [140, 3.6], [150, 4.2]], unidad: "[L/s, m]", clase: B,
+            data_id: D-P1-05, fuente_id: B02_LOWARA_ENSC_2015_DE,
+            nota: "Lectura visual de la curva NPSH pág. 109 (incertidumbre ±0,3 m). El fabricante recomienda sumar 0,5 m."}
+  P2:
+    rol: "Bomba de reserva (existente, menor)"
+    modelo: "e-NSC 125-250/150"
+    curva_csv_modelo: "e-NSC 125-250/150"
+    P2_nominal: {valor: 15.0, unidad: kW, clase: A, data_id: D-P2-01, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43."}
+    eta_max: {valor: 88.3, unidad: "%", clase: A, data_id: D-P2-02, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43 y curva pág. 104."}
+    Q_bep: {valor: 69.0, unidad: L/s, clase: B, data_id: D-P2-03, fuente_id: B02_LOWARA_ENSC_2015_DE,
+            nota: "Punto 88,3 % en la curva pág. 104 (~1120 US gpm = 70,7 L/s); tomamos la columna 69,0 L/s."}
+    eta_motor: {valor: 92.1, unidad: "%", clase: A, data_id: D-P2-04, fuente_id: R01_UE_2019_1781_DOUE, nota: "Mínimo IE3, 15 kW, 4 polos."}
+    NPSHr_curva: {valor: [[20, 1.5], [50, 1.8], [70, 2.2], [80, 2.6], [90, 3.6], [100, 6.3]], unidad: "[L/s, m]", clase: B,
+            data_id: D-P2-05, fuente_id: B02_LOWARA_ENSC_2015_DE,
+            nota: "Lectura visual de la curva NPSH pág. 104 (±0,3 m)."}
+  P3_mejora:
+    rol: "Alternativa B: reserva de igual capacidad que P1 (sustituye a P2)"
+    modelo: "e-NSC 150-315/300"
+    curva_csv_modelo: "e-NSC 150-315/300"
+    P2_nominal: {valor: 30.0, unidad: kW, clase: A, data_id: D-P3-01, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43."}
+    eta_max: {valor: 84.2, unidad: "%", clase: A, data_id: D-P3-02, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43."}
+    Q_bep: {valor: 102.5, unidad: L/s, clase: B, data_id: D-P3-03, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Igual que P1."}
+    eta_motor: {valor: 93.6, unidad: "%", clase: A, data_id: D-P3-04, fuente_id: R01_UE_2019_1781_DOUE, nota: "IE3 30 kW 4 polos."}
+  C1_150-250-300:
+    rol: "Candidata descartada/estudiada para P1"
+    modelo: "e-NSC 150-250/300"
+    curva_csv_modelo: "e-NSC 150-250/300"
+    P2_nominal: {valor: 30.0, unidad: kW, clase: A, data_id: D-C1-01, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43."}
+    eta_max: {valor: 86.2, unidad: "%", clase: A, data_id: D-C1-02, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43 y curva pág. 108."}
+    Q_bep: {valor: 119.7, unidad: L/s, clase: B, data_id: D-C1-03, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Punto 86,2 % de la curva pág. 108 (~1920 US gpm); columna 119,7 L/s."}
+    eta_motor: {valor: 93.6, unidad: "%", clase: A, data_id: D-C1-04, fuente_id: R01_UE_2019_1781_DOUE, nota: "IE3 30 kW 4 polos."}
+  C3_150-315-370:
+    rol: "Candidata estudiada para P1 (mayor altura)"
+    modelo: "e-NSC 150-315/370"
+    curva_csv_modelo: "e-NSC 150-315/370"
+    P2_nominal: {valor: 37.0, unidad: kW, clase: A, data_id: D-C3-01, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Tabla pág. 43."}
+    eta_max: {valor: 85.1, unidad: "%", clase: A, data_id: D-C3-02, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Etiqueta 85.1 y Ø310 en la curva pág. 109 (la tabla no imprime este valor)."}
+    Q_bep: {valor: 111.0, unidad: L/s, clase: B, data_id: D-C3-03, fuente_id: B02_LOWARA_ENSC_2015_DE, nota: "Lectura visual del punto 85,1 % en la curva pág. 109 (~400 m3/h)."}
+    eta_motor: {valor: 93.9, unidad: "%", clase: A, data_id: D-C3-04, fuente_id: R01_UE_2019_1781_DOUE, nota: "IE3 37 kW 4 polos."}
+  modelo_rendimiento:
+    forma: "parabolica"
+    nota: "eta(Q) = eta_max * (2 Q/Qbep - (Q/Qbep)^2). Contrastada con las isolíneas 70 % y 80 % de la curva pág. 109 (error < 1 punto)."
+    clase: B
+    data_id: D-BOM-01
+    fuente_id: B02_LOWARA_ENSC_2015_DE
+  margen_NPSH: {valor: 0.5, unidad: m, clase: A, data_id: D-BOM-03, fuente_id: B02_LOWARA_ENSC_2015_DE,
+       nota: "Pie de las curvas: «Für die Praxis empfehlen wir, die Werte um 0,5 m zu erhöhen» (pág. 104 y 109)."}
+  presion_atmosferica: {valor: 10.33, unidad: m, clase: C, data_id: D-BOM-04, fuente_id: HIP_EQUIPO,
+       nota: "Atmósfera estándar a nivel del mar (101,325 kPa); parque en costa gallega. Valor físico estándar, sin fuente descargada."}
+  presion_vapor: {valor: 0.43, unidad: m, clase: C, data_id: D-BOM-05, fuente_id: HIP_EQUIPO,
+       nota: "Presión de vapor del agua a ~30 °C (conservador para agua de piscina). Valor físico aproximado."}
+  rango_operativo_rel_bep: {valor: [0.3, 1.25], unidad: "Q/Qbep", clase: C, data_id: D-BOM-06, fuente_id: HIP_EQUIPO,
+       nota: "Ventana de funcionamiento preferente supuesta; además nunca por encima del último punto tabulado de la curva."}
+  eficiencia_variador: {valor: 97.0, unidad: "%", clase: C, data_id: D-BOM-02, fuente_id: HIP_EQUIPO,
+       nota: "Rendimiento de variador de frecuencia supuesto (alternativa D). No verificado con ficha."}
+
+operacion:
+  hora_arranque: {valor: "10:00", unidad: hh:mm, clase: C, data_id: D-OPE-01, fuente_id: HIP_EQUIPO, nota: "30 min de puesta en marcha antes de abrir."}
+  hora_apertura: {valor: "10:30", unidad: hh:mm, clase: C, data_id: D-OPE-02, fuente_id: HIP_EQUIPO, nota: "Horario de temporada supuesto."}
+  hora_cierre: {valor: "19:30", unidad: hh:mm, clase: C, data_id: D-OPE-03, fuente_id: HIP_EQUIPO, nota: "Bombas paran al cierre."}
+  dias_temporada: {valor: 92, unidad: d, clase: C, data_id: D-OPE-04, fuente_id: HIP_EQUIPO, nota: "15 de junio a 15 de septiembre (hipótesis)."}
+  paso_hidraulico: {valor: "0:05", unidad: h:mm, clase: C, data_id: D-OPE-05, fuente_id: HIP_EQUIPO, nota: "Paso EPS de 5 min."}
+  tiempo_reaccion_operador: {valor: 15, unidad: min, clase: C, data_id: D-OPE-06, fuente_id: HIP_EQUIPO, nota: "Tiempo desde alarma hasta maniobra manual (sensibilidad 5-45 min)."}
+
+balance_agua:
+  evaporacion: {valor: 4.0, unidad: mm/d, clase: C, data_id: D-BAL-01, fuente_id: HIP_EQUIPO,
+       nota: "Evaporación estival supuesta en Galicia (sensibilidad 2-6 mm/d). No medida."}
+  arrastre_por_usuario: {valor: 1.0, unidad: L/usuario, clase: C, data_id: D-BAL-02, fuente_id: HIP_EQUIPO,
+       nota: "Agua que sale del vaso con los bañistas y salpicaduras (hipótesis, sensibilidad 0,5-2)."}
+  usuarios_hora_por_tobogan: {valor: 150, unidad: usuarios/h, clase: A, data_id: D-BAL-03, fuente_id: E07_AQUARENA_FLUMES,
+       nota: "Capacity bodyslide 150 persons/h (AQUARENA). Aplicado a los tres como orden de magnitud."}
+  retardo_retorno: {valor: 60, unidad: s, clase: C, data_id: D-BAL-04, fuente_id: HIP_EQUIPO,
+       nota: "Tiempo de tránsito del agua por el canal del tobogán hasta el vaso (orden de 1 min)."}
+  nivel_reposicion_on: {valor: -0.05, unidad: m, clase: C, data_id: D-BAL-05, fuente_id: HIP_EQUIPO, nota: "Arranca la reposición si el nivel baja 5 cm."}
+  nivel_reposicion_off: {valor: 0.0, unidad: m, clase: C, data_id: D-BAL-06, fuente_id: HIP_EQUIPO, nota: "Para al recuperar el nivel nominal."}
+  caudal_reposicion: {valor: 3.0, unidad: L/s, clase: C, data_id: D-BAL-07, fuente_id: HIP_EQUIPO, nota: "Acometida de red municipal."}
+  descenso_maximo_admisible: {valor: 0.15, unidad: m, clase: C, data_id: D-BAL-09, fuente_id: HIP_EQUIPO,
+       nota: "Descenso de lámina a partir del cual suponemos riesgo de entrada de aire por la aspiración/rebosadero. Sin dato de diseño real."}
+  volumen_contralavado_dia: {valor: 6.0, unidad: m3/d, clase: C, data_id: D-BAL-08, fuente_id: HIP_EQUIPO,
+       nota: "Purga por lavado de filtros atribuible a este vaso (hipótesis; el circuito de filtración no se simula)."}
+
+decision:
+  objetivo_variador: {valor: 0.98, unidad: "Q/Qdiseño", clase: C, data_id: D-DEC-02, fuente_id: HIP_EQUIPO,
+       nota: "Con variador buscamos la velocidad mínima que mantiene cada tobogán abierto a ≥ 98 % de su caudal de diseño (no al mínimo de la ventana)."}
+  margen_seguridad_rel: {valor: 0.05, unidad: "-", clase: C, data_id: D-DEC-01, fuente_id: HIP_EQUIPO,
+       nota: "Una opción solo es admisible si cada caudal queda al menos un 5 % dentro de su ventana. Cubre parte de la incertidumbre del modelo (ver sensibilidad); valor del equipo."}
+
+economia:
+  precio_electricidad: {valor: 0.1631, unidad: EUR/kWh, clase: A, data_id: D-ECO-01, fuente_id: R02b_EUROSTAT_NRG_PC_205_ES_MWH20_499,
+       nota: "Eurostat nrg_pc_205, España, no doméstico, banda 20-499 MWh, sin IVA, 2026-S1."}
+  precio_agua: {valor: 1.29, unidad: EUR/m3, clase: A, data_id: D-ECO-02, fuente_id: R03_INE_ESSA2024,
+       nota: "INE, coste unitario del agua 2024, Galicia. El INE advierte que NO es una tarifa: lo usamos como orden de magnitud."}
+  tasa_descuento: {valor: 0.06, unidad: "1/año", clase: C, data_id: D-ECO-03, fuente_id: HIP_EQUIPO, nota: "Sensibilidad 3-10 %."}
+  horizonte: {valor: 10, unidad: años, clase: C, data_id: D-ECO-04, fuente_id: HIP_EQUIPO, nota: "Vida útil supuesta de bombas y variador."}

@@ -1,0 +1,361 @@
+{
+  "n_instantes": 108,
+  "paso_h": 0.08333333333333215,
+  "toboganes": {
+    "TBG-A": {
+      "Q_min_obs_Ls": 0.0,
+      "Q_max_obs_Ls": 28.03,
+      "Q_medio_Ls": 8.4,
+      "fraccion_cumple": 0.2778,
+      "Q_min_caso": 25.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-B": {
+      "Q_min_obs_Ls": 21.06,
+      "Q_max_obs_Ls": 29.87,
+      "Q_medio_Ls": 28.29,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 19.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-C": {
+      "Q_min_obs_Ls": 46.56,
+      "Q_max_obs_Ls": 54.66,
+      "Q_medio_Ls": 53.15,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 42.5,
+      "Q_max_caso": 57.5
+    }
+  },
+  "horas_tobogan_fuera_ventana": 0.25,
+  "disponibilidad_servicio": 0.7593,
+  "horas_tobogan_servidas": 20.5,
+  "horas_tobogan_programadas": 27.0,
+  "P_elec_media_marcha_kW": 28.837,
+  "energia_kWh": 273.955,
+  "coste_energia_EUR": 44.68,
+  "Q_total_medio_Ls": 90.48,
+  "P_hdr_media_m": 26.44,
+  "fuga_Q_max_Ls": 23.0,
+  "fuga_volumen_m3": 20.7,
+  "P_hidraulica_disipada_valvulas_kW": 8.514,
+  "avisos_epanet": [],
+  "energia_epanet_rpt": {
+    "P1": {
+      "pct_uso": 39.58,
+      "eficiencia_media_pct": 77.15,
+      "kWh_por_m3": 0.09,
+      "kW_medio": 28.91,
+      "kW_pico": 30.96,
+      "coste_dia": 44.8
+    },
+    "P2": {
+      "pct_uso": 0.0,
+      "eficiencia_media_pct": 0.0,
+      "kWh_por_m3": 0.0,
+      "kW_medio": 0.0,
+      "kW_pico": 0.0,
+      "coste_dia": 0.0
+    }
+  },
+  "fuga": {
+    "area_cm2": 20.0,
+    "cd": 0.6,
+    "start": "13:00",
+    "data_id": "D-ESC-04",
+    "clase": "C",
+    "nota": "Área de rotura supuesta (orificio de 20 cm2, Cd 0,6)"
+  },
+  "pre": {
+    "Q_TOT": 103.1,
+    "P_HDR_m": 24.53,
+    "Q_TBG-A": 28.03,
+    "Q_TBG-B": 25.04,
+    "Q_TBG-C": 50.03,
+    "Q_fuga": 0.0,
+    "Pel_P1_kW": 30.1
+  },
+  "durante": {
+    "Q_TOT": 112.89,
+    "P_HDR_m": 22.55,
+    "Q_TBG-A": 22.28,
+    "Q_TBG-B": 21.06,
+    "Q_TBG-C": 46.56,
+    "Q_fuga": 23.0,
+    "Pel_P1_kW": 30.8
+  },
+  "tras_aislar": {
+    "Q_TOT": 84.54,
+    "P_HDR_m": 27.36,
+    "Q_TBG-A": 0.0,
+    "Q_TBG-B": 29.87,
+    "Q_TBG-C": 54.66,
+    "Q_fuga": 0.0,
+    "Pel_P1_kW": 28.15
+  },
+  "sin_aislar": {
+    "fuga_volumen_m3": 542.35,
+    "disponibilidad_servicio": 0.7593,
+    "horas_tobogan_fuera_ventana": 6.5
+  },
+  "recomendacion_tras_aislar": {
+    "decision": "OPERAR CON CONDICIONES",
+    "opcion": {
+      "bombas": [
+        "P2"
+      ],
+      "toboganes_abiertos": [
+        "TBG-B",
+        "TBG-C"
+      ],
+      "reequilibrado": true,
+      "velocidad_rel": 1.0,
+      "admisible": true,
+      "motivos_rechazo": [],
+      "caudales_Ls": {
+        "TBG-A": 0.0,
+        "TBG-B": 20.17,
+        "TBG-C": 50.03
+      },
+      "P_elec_kW": 15.52,
+      "margen_min_Ls": {
+        "TBG-B": 1.17,
+        "TBG-C": 7.47
+      },
+      "bombas_QH": {
+        "P2": [
+          71.35,
+          18.01
+        ]
+      },
+      "tcv_K": {
+        "VE-A": 0.0,
+        "VE-B": 0.0,
+        "VE-C": 54.866
+      },
+      "n_toboganes": 2,
+      "fuga_Ls": 0.0
+    },
+    "opciones": [
+      {
+        "bombas": [
+          "P2"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B",
+          "TBG-C"
+        ],
+        "reequilibrado": true,
+        "admisible": true,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 20.17,
+          "TBG-C": 50.03
+        },
+        "P_elec_kW": 15.52,
+        "motivos_rechazo": []
+      },
+      {
+        "bombas": [
+          "P1"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B",
+          "TBG-C"
+        ],
+        "reequilibrado": true,
+        "admisible": true,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 25.03,
+          "TBG-C": 50.03
+        },
+        "P_elec_kW": 26.84,
+        "motivos_rechazo": []
+      },
+      {
+        "bombas": [
+          "P2"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B"
+        ],
+        "reequilibrado": false,
+        "admisible": true,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 24.4,
+          "TBG-C": 0.0
+        },
+        "P_elec_kW": 11.07,
+        "motivos_rechazo": []
+      },
+      {
+        "bombas": [
+          "P2"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B"
+        ],
+        "reequilibrado": true,
+        "admisible": true,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 25.03,
+          "TBG-C": 0.0
+        },
+        "P_elec_kW": 11.13,
+        "motivos_rechazo": []
+      },
+      {
+        "bombas": [
+          "P2"
+        ],
+        "toboganes_abiertos": [
+          "TBG-C"
+        ],
+        "reequilibrado": false,
+        "admisible": true,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 0.0,
+          "TBG-C": 48.04
+        },
+        "P_elec_kW": 13.62,
+        "motivos_rechazo": []
+      },
+      {
+        "bombas": [
+          "P2"
+        ],
+        "toboganes_abiertos": [
+          "TBG-C"
+        ],
+        "reequilibrado": true,
+        "admisible": true,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 0.0,
+          "TBG-C": 50.03
+        },
+        "P_elec_kW": 13.82,
+        "motivos_rechazo": []
+      },
+      {
+        "bombas": [
+          "P1"
+        ],
+        "toboganes_abiertos": [
+          "TBG-C"
+        ],
+        "reequilibrado": true,
+        "admisible": true,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 0.0,
+          "TBG-C": 50.03
+        },
+        "P_elec_kW": 23.5,
+        "motivos_rechazo": []
+      },
+      {
+        "bombas": [
+          "P2"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B",
+          "TBG-C"
+        ],
+        "reequilibrado": false,
+        "admisible": false,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 18.45,
+          "TBG-C": 44.47
+        },
+        "P_elec_kW": 14.98,
+        "motivos_rechazo": [
+          "TBG-B: 18.4 L/s por debajo de su ventana [19.0, 33.3] L/s",
+          "TBG-C: 44.5 L/s dentro de la ventana pero sin el margen del 5% [44.6, 54.6] L/s"
+        ]
+      },
+      {
+        "bombas": [
+          "P1"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B"
+        ],
+        "reequilibrado": true,
+        "admisible": false,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 25.03,
+          "TBG-C": 0.0
+        },
+        "P_elec_kW": 20.26,
+        "motivos_rechazo": [
+          "P1: Q/Qbep = 0.26 fuera del rango operativo [0.3, 1.25]"
+        ]
+      },
+      {
+        "bombas": [
+          "P1"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B"
+        ],
+        "reequilibrado": false,
+        "admisible": false,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 33.81,
+          "TBG-C": 0.0
+        },
+        "P_elec_kW": 21.29,
+        "motivos_rechazo": [
+          "TBG-B: 33.8 L/s por encima de su ventana [19.0, 33.3] L/s"
+        ]
+      },
+      {
+        "bombas": [
+          "P1"
+        ],
+        "toboganes_abiertos": [
+          "TBG-C"
+        ],
+        "reequilibrado": false,
+        "admisible": false,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 0.0,
+          "TBG-C": 57.83
+        },
+        "P_elec_kW": 24.51,
+        "motivos_rechazo": [
+          "TBG-C: 57.8 L/s por encima de su ventana [42.5, 57.5] L/s"
+        ]
+      },
+      {
+        "bombas": [
+          "P1"
+        ],
+        "toboganes_abiertos": [
+          "TBG-B",
+          "TBG-C"
+        ],
+        "reequilibrado": false,
+        "admisible": false,
+        "caudales_Ls": {
+          "TBG-A": 0.0,
+          "TBG-B": 29.87,
+          "TBG-C": 54.66
+        },
+        "P_elec_kW": 28.15,
+        "motivos_rechazo": [
+          "TBG-C: 54.7 L/s dentro de la ventana pero sin el margen del 5% [44.6, 54.6] L/s"
+        ]
+      }
+    ]
+  }
+}

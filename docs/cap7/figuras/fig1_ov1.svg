@@ -1,0 +1,77 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='555' viewBox='0 0 1280 555'><defs><marker id='m8d6e63' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#8d6e63'/></marker><marker id='m546e7a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#546e7a'/></marker><marker id='m2e7d32' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2e7d32'/></marker><marker id='m37474f' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#37474f'/></marker><marker id='m0b6e99' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#0b6e99'/></marker><marker id='mc62828' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#c62828'/></marker></defs><rect width='1280' height='555' fill='white'/><text x='14' y='22' font-family='Helvetica,Arial,sans-serif' font-size='15' font-weight='bold' fill='#14212b'>OV-1 · AquaTwin Sentinel: gemelo digital de la zona de toboganes</text><rect x='20' y='45' width='330' height='470' rx='10' fill='#efebe9' stroke='#8d6e63' stroke-dasharray='5 4'/>
+<text x='185' y='66' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#8d6e63'>ACTIVO · zona de 3 toboganes (simulado)</text>
+<rect x='40' y='80' width='290' height='78' rx='8' fill='#ffffff' stroke='#8d6e63' stroke-width='2'/>
+<text x='185.0' y='100' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#8d6e63'>Sala de bombas</text>
+<text x='185.0' y='118' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>P1 e-NSC 150-315/300 · P2 reserva 125-250/150</text>
+<text x='185.0' y='133' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>prefiltro · colector · bypass</text>
+<text x='185.0' y='148' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>tags: JT-P1/2, YS, XA, PT-ASP, PT-HDR, FT-TOT</text>
+<rect x='40' y='172' width='290' height='78' rx='8' fill='#ffffff' stroke='#8d6e63' stroke-width='2'/>
+<text x='185.0' y='192' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#8d6e63'>Ramales A · B · C</text>
+<text x='185.0' y='210' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>válvulas de seccionamiento VS, equilibrado VE</text>
+<text x='185.0' y='225' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>fuga posible en el ramal A</text>
+<text x='185.0' y='240' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>tags: FT-A/B/C, ZS-VS, ZT-VE</text>
+<rect x='40' y='264' width='290' height='78' rx='8' fill='#ffffff' stroke='#8d6e63' stroke-width='2'/>
+<text x='185.0' y='284' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#8d6e63'>Toboganes TBG-A/B/C + vaso R0</text>
+<text x='185.0' y='302' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>ventana de caudal del fabricante (tipo)</text>
+<text x='185.0' y='317' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>calidad del agua del vaso</text>
+<text x='185.0' y='332' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>tags: PT-A/B/C, ZS-VA, AT-CL/PH/TUR</text>
+<rect x='40' y='356' width='290' height='70' rx='8' fill='#ffffff' stroke='#8d6e63' stroke-width='2'/>
+<text x='185.0' y='376' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#8d6e63'>Autómata / pasarela (simulador)</text>
+<text x='185.0' y='394' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>27 señales V/Q/K cada 2 s · enclavamientos</text>
+<text x='185.0' y='409' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>panel local para provocar fallos (demo)</text>
+<text x='185' y='450' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#5d4037'>Resto del parque: entorno contextual NO simulado</text>
+<text x='185' y='468' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#5d4037'>Parque ficticio en Galicia · datos sintéticos</text>
+<rect x='420' y='205' width='150' height='90' rx='8' fill='#ffffff' stroke='#546e7a' stroke-width='2'/>
+<text x='495.0' y='225' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#546e7a'>Bróker MQTT</text>
+<text x='495.0' y='243' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>usuario + contraseña</text>
+<text x='495.0' y='258' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>ACL por tópico · TLS</text>
+<text x='495.0' y='273' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>LWT del activo</text>
+<rect x='640' y='45' width='330' height='470' rx='10' fill='#e3f2fd' stroke='#0b6e99' stroke-dasharray='5 4'/>
+<text x='805' y='66' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#0b6e99'>GEMELO DIGITAL · AquaTwin Sentinel</text>
+<rect x='660' y='80' width='290' height='62' rx='8' fill='#ffffff' stroke='#0b6e99' stroke-width='2'/>
+<text x='805.0' y='100' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#0b6e99'>Conector único + lago de datos</text>
+<text x='805.0' y='118' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>bruto antes de procesar · histórico SQLite</text>
+<text x='805.0' y='133' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>calidad del dato (rango, edad, congelado)</text>
+<rect x='660' y='154' width='290' height='78' rx='8' fill='#ffffff' stroke='#0b6e99' stroke-width='2'/>
+<text x='805.0' y='174' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#0b6e99'>Modelos</text>
+<text x='805.0' y='192' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>M-HID EPANET 2.2 calibrado · M-BOMBA</text>
+<text x='805.0' y='207' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>residuos + EWMA · diagnóstico por firmas</text>
+<text x='805.0' y='222' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>estimación de fuga y de altura de P1</text>
+<rect x='660' y='244' width='290' height='78' rx='8' fill='#ffffff' stroke='#0b6e99' stroke-width='2'/>
+<text x='805.0' y='264' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#0b6e99'>Servicios</text>
+<text x='805.0' y='282' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>SRV-1 supervisión · SRV-2 diagnóstico</text>
+<text x='805.0' y='297' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>SRV-3 recomendación (restricciones duras)</text>
+<text x='805.0' y='312' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>SRV-4 calidad del agua · SRV-5 qué pasaría si</text>
+<rect x='660' y='334' width='290' height='62' rx='8' fill='#ffffff' stroke='#0b6e99' stroke-width='2'/>
+<text x='805.0' y='354' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#0b6e99'>Interfaz</text>
+<text x='805.0' y='372' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>dashboard 8 pestañas + «En vivo» · 3D</text>
+<text x='805.0' y='387' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>maqueta glTF · AquaBot · API con roles</text>
+<rect x='660' y='408' width='290' height='50' rx='8' fill='#fff8e1' stroke='#0b6e99' stroke-width='2'/>
+<text x='805.0' y='428' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='13' font-weight='bold' fill='#0b6e99'>Nivel de madurez objetivo</text>
+<text x='805.0' y='446' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>prescriptivo, lazo cerrado SUPERVISADO</text>
+<rect x='1040' y='85' width='220' height='70' rx='8' fill='#f1f8e9' stroke='#2e7d32' stroke-width='2'/>
+<text x='1150.0' y='105' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='12' font-weight='bold' fill='#2e7d32'>Operador de sala de bombas</text>
+<text x='1150.0' y='123' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>alertas · recomendación · aplicar</text>
+<line x1='975' y1='120' x2='1036' y2='120' stroke='#2e7d32' stroke-width='2' marker-end='url(#m2e7d32)'/>
+<rect x='1040' y='190' width='220' height='70' rx='8' fill='#f1f8e9' stroke='#2e7d32' stroke-width='2'/>
+<text x='1150.0' y='210' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='12' font-weight='bold' fill='#2e7d32'>Jefe de mantenimiento</text>
+<text x='1150.0' y='228' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>diagnóstico · histórico · revisiones</text>
+<line x1='975' y1='225' x2='1036' y2='225' stroke='#2e7d32' stroke-width='2' marker-end='url(#m2e7d32)'/>
+<rect x='1040' y='295' width='220' height='70' rx='8' fill='#f1f8e9' stroke='#2e7d32' stroke-width='2'/>
+<text x='1150.0' y='315' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='12' font-weight='bold' fill='#2e7d32'>Responsable de calidad del agua</text>
+<text x='1150.0' y='333' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>alertas RD 742/2013</text>
+<line x1='975' y1='330' x2='1036' y2='330' stroke='#2e7d32' stroke-width='2' marker-end='url(#m2e7d32)'/>
+<rect x='1040' y='400' width='220' height='70' rx='8' fill='#f1f8e9' stroke='#2e7d32' stroke-width='2'/>
+<text x='1150.0' y='420' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='12' font-weight='bold' fill='#2e7d32'>Dirección técnica</text>
+<text x='1150.0' y='438' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#263238'>escenarios · inversión</text>
+<line x1='975' y1='435' x2='1036' y2='435' stroke='#2e7d32' stroke-width='2' marker-end='url(#m2e7d32)'/>
+<line x1='330' y1='375' x2='440' y2='299' stroke='#546e7a' stroke-width='2' marker-end='url(#m546e7a)'/>
+<text x='356' y='326' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#546e7a'>medidas V/Q/K</text>
+<line x1='570' y1='225' x2='656' y2='112' stroke='#546e7a' stroke-width='2' marker-end='url(#m546e7a)'/>
+<text x='520' y='168' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#546e7a'>suscripción</text>
+<line x1='656' y1='283' x2='574' y2='262' stroke='#c62828' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#mc62828)'/>
+<text x='590' y='300' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#c62828'>comando</text>
+<line x1='470' y1='299' x2='334' y2='410' stroke='#c62828' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#mc62828)'/>
+<text x='420' y='400' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#c62828'>comando</text>
+<text x='420' y='414' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#c62828'>(operador confirma)</text>
+<text x='14' y='540' font-family='Helvetica,Arial,sans-serif' font-size='11' fill='#455a64'>Fig. 1. OV-1: concepto de operación. Línea continua: flujo automático activo → gemelo. Discontinua roja: lazo de retorno, solo tras confirmación de un operador con rol OPERADOR; el activo aplica sus enclavamientos.</text></svg>

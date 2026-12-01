@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AquaTwin Sentinel · gemelo digital (prototipo académico)</title>
+<link rel="stylesheet" href="src/styles.css">
+<script type="importmap">
+{ "imports": { "three": "./public/vendor/three/three.module.js", "three/addons/": "./public/vendor/three/addons/" } }
+</script>
+<script src="public/vendor/chart.umd.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">≋</span>
+    <div><h1>AquaTwin Sentinel</h1>
+    <p class="sub">Gemelo digital académico de la zona de tres toboganes · parque <b>ficticio</b> en Galicia · <span id="engine">motor: …</span></p></div>
+  </div>
+  <div class="ctrl">
+    <label>Escenario <select id="scenario"></select></label>
+    <span class="legend">
+      <span class="badge A">REAL DOCUMENTADO</span><span class="badge B">DERIVADO</span>
+      <span class="badge C">SIMULADO/HIPÓTESIS</span><span class="badge P">PENDIENTE DE VERIFICACIÓN</span>
+    </span>
+  </div>
+</header>
+<div class="disclaimer" role="note">Prototipo académico. «Cumple criterios del caso» ≠ autorización de apertura. Ningún resultado sustituye inspecciones, controles de calidad del agua (RD 742/2013) ni la decisión de personal competente. El sistema no envía órdenes a equipos reales.</div>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="vivo" class="on">0 · En vivo</button>
+  <button role="tab" data-tab="general">1 · Vista general</button>
+  <button role="tab" data-tab="hidraulica">2 · Hidráulica</button>
+  <button role="tab" data-tab="lab">3 · Laboratorio de escenarios</button>
+  <button role="tab" data-tab="prevencion">4 · Prevención (IA)</button>
+  <button role="tab" data-tab="decisiones">5 · Decisiones</button>
+  <button role="tab" data-tab="normativa">6 · Normativa y calidad</button>
+  <button role="tab" data-tab="fuentes">7 · Fuentes y limitaciones</button>
+  <button role="tab" data-tab="aquabot">8 · AquaBot</button>
+</nav>
+<main>
+<section id="tab-vivo" class="tab on">
+  <div class="card vivo-status" id="vivo-status">Conectando con el gemelo en vivo…</div>
+  <div class="grid2">
+    <div class="card"><h3>Diagnóstico del gemelo (modelo EPANET frente a medidas)</h3><div id="vivo-diag" class="info">—</div>
+      <label class="note"><input type="checkbox" id="vivo-3d"> Llevar los datos en vivo a la escena 3D (pestaña 1)</label></div>
+    <div class="card"><h3>Recomendación y lazo de retorno</h3><div id="vivo-reco" class="info">—</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Caudal medido frente a esperado por el modelo (últimos minutos)</h3><canvas id="vivo-chserie" height="210"></canvas>
+      <p class="note">Línea continua: medida del activo (MQTT). Discontinua: EPANET para la configuración leída de los estados. Gris: estadístico de detección.</p></div>
+    <div class="card"><h3>Alertas por destinatario</h3><div id="vivo-alertas" class="alertas"></div></div>
+  </div>
+  <div class="card"><h3>Señales recibidas (V/Q/K con marca temporal) y residuo frente al modelo</h3><div id="vivo-tags"></div>
+    <p class="note">Q = calidad: la de origen empeorada por la evaluación del gemelo (rango, marca temporal, obsolescencia, congelado, activo desconectado). Catálogo: config/catalogo_tags.yaml.</p></div>
+  <div class="card"><h3>Histórico (acceso a datos almacenados)</h3>
+    <div class="row"><select id="vivo-histtag"></select><label>últimos <input id="vivo-histmin" type="number" value="10" min="1" max="1440" style="width:60px"> min</label><button id="vivo-histbtn">Consultar</button></div>
+    <canvas id="vivo-chhist" height="160"></canvas><p class="note" id="vivo-histnote"></p></div>
+</section>
+
+<section id="tab-general" class="tab">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="card scene-card">
+      <div class="scene-tools">
+        <button data-view="general">Vista general</button><button data-view="top">Superior</button>
+        <button data-view="pumps">Sala de bombas</button><button data-view="slides">Toboganes</button>
+        <label><input type="checkbox" id="xray"> Rayos X (tuberías)</label>
+        <label><input type="checkbox" id="lowfx"> Bajo rendimiento</label>
+        <label><input type="checkbox" id="ctxlabels" checked> Etiquetas de contexto</label>
+      </div>
+      <div id="scene" aria-label="Escena 3D interactiva del parque"></div>
+      <div class="timebar">
+        <button id="play" aria-label="Reproducir">▶</button><button id="reset" aria-label="Reiniciar">⟲</button>
+        <input type="range" id="time" min="0" max="0" value="0" aria-label="Instante de la jornada">
+        <span id="clock">--:--</span>
+        <span class="scale-note">Animación: velocidad de partículas ∝ Q/Q<sub>diseño</sub> (escala cualitativa, no física)</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Elemento seleccionado</h3>
+      <div id="info" class="info">Haz clic en una bomba, tobogán, válvula, sensor o tubería de la escena.</div>
+      <h3>Estado de la zona modelada</h3>
+      <div id="states"></div>
+      <h3>Explicación del escenario</h3>
+      <p id="expl" class="expl"></p>
+      <div class="exports" id="exports"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-hidraulica" class="tab">
+  <div class="grid2">
+    <div class="card"><h3>Caudal por tobogán (serie del escenario)</h3><canvas id="chFlows" height="220"></canvas>
+      <p class="note">Líneas discontinuas: Q mínimo del caso de cada tobogán (fuentes en «Fuentes»). Fuente de la serie: EPANET 2.2, <span id="tsfile"></span>.</p></div>
+    <div class="card"><h3>Curvas Q-H de bombas (catálogo Lowara e-NSC, pág. 43) y punto de trabajo</h3><canvas id="chQH" height="220"></canvas>
+      <p class="note">Curvas: dato A (fabricante). Punto: EPANET en el instante seleccionado.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Vista 2D accesible de la red (mismos IDs que el .inp)</h3><div id="svg2d"></div></div>
+    <div class="card"><h3>Presión y potencia</h3><canvas id="chPress" height="220"></canvas>
+      <h3>Verificación independiente</h3><div id="verif"></div></div>
+  </div>
+</section>
+
+<section id="tab-lab" class="tab">
+  <div class="grid2">
+    <form class="card" id="labform">
+      <h3>Configurar y calcular con EPANET (siempre parte del caso base)</h3>
+      <fieldset><legend>Bombas</legend>
+        <label><input type="checkbox" name="p1" checked> P1 (e-NSC 150-315/300)</label>
+        <label><input type="checkbox" name="p2"> Bomba de reserva</label>
+        <select name="p2_modelo"><option value="P2">P2 actual (125-250/150, 15 kW)</option><option value="P3_mejora">Alternativa B (150-315/300)</option></select>
+        <label>Factor de altura P1 (desgaste) <input type="number" name="factor_altura_p1" value="1" step="0.01" min="0.5" max="1.1"></label>
+        <label>Velocidad P1 (variador) <input type="number" name="velocidad_p1" value="1" step="0.01" min="0.6" max="1"></label>
+      </fieldset>
+      <fieldset><legend>Toboganes abiertos</legend>
+        <label><input type="checkbox" name="TBG-A" checked> TBG-A</label><label><input type="checkbox" name="TBG-B" checked> TBG-B</label><label><input type="checkbox" name="TBG-C" checked> TBG-C</label>
+      </fieldset>
+      <fieldset><legend>Averías</legend>
+        <label>Fuga en ramal A [cm²] <input type="number" name="fuga_cm2" value="0" min="0" max="60" step="1"></label>
+        <label><input type="checkbox" name="aislar_ramal_A"> Cerrar VS-A (aislar ramal A)</label>
+        <label>Colmatación de prefiltro (×K) <input type="number" name="prefiltro_factor" value="1" min="1" max="100" step="1"></label>
+      </fieldset>
+      <fieldset><legend>Modo</legend>
+        <label><input type="radio" name="modo" value="instante" checked> Instante</label>
+        <label><input type="radio" name="modo" value="jornada"> Jornada 24 h</label>
+        <label>Fallo P1 a las <input type="text" name="fallo_p1_hora" placeholder="14:00" size="5"></label>
+        <label>Arranque reserva <input type="text" name="arranque_p2_hora" placeholder="14:15" size="5"></label>
+      </fieldset>
+      <div class="row"><button type="submit" class="primary">Calcular con EPANET</button><button type="button" id="labreset">Restablecer caso base</button></div>
+      <p class="note">Los resultados se muestran también en la escena 3D (pestaña 1). Clase de dato: SIMULADO.</p>
+    </form>
+    <div class="card"><h3>Resultado</h3><div id="labout" class="info">Sin cálculo todavía.</div><canvas id="chLab" height="200"></canvas></div>
+  </div>
+</section>
+
+<section id="tab-prevencion" class="tab">
+  <div class="grid2">
+    <div class="card"><h3>Detección y diagnóstico: M0 umbrales · M1 residuos físicos · M2 bosque aleatorio</h3><div id="aitable"></div>
+      <p class="note">Datos SINTÉTICOS (EPANET + modelo de ruido). División por episodio, 3 réplicas. Fuente: ai/experiments/resultados_ia.json.</p></div>
+    <div class="card"><h3>S01 · Degradación progresiva de P1: ¿cuándo saltan las alarmas?</h3><img id="s01img" alt="Alarmas por día de desgaste" class="fig">
+      <img id="s01img2" alt="Caudales por día de desgaste" class="fig"></div>
+  </div>
+  <div class="card"><h3>Sensores virtuales (ubicación, precisión supuesta)</h3><div id="sensortable"></div></div>
+</section>
+
+<section id="tab-decisiones" class="tab">
+  <div class="grid2">
+    <form class="card" id="decform">
+      <h3>Motor prescriptivo (restricciones duras → servicio → energía → intervención)</h3>
+      <label>Bombas disponibles <label><input type="checkbox" name="P1"> P1</label><label><input type="checkbox" name="P2" checked> P2</label></label>
+      <label><input type="checkbox" name="aislarA"> Ramal A aislado</label>
+      <label>Fuga [cm²] <input type="number" name="fuga" value="0" min="0" max="60"></label>
+      <label>Factor altura P1 <input type="number" name="hf" value="1" step="0.01"></label>
+      <label><input type="checkbox" name="sensores" checked> Sensores esenciales fiables</label>
+      <label><input type="checkbox" name="vfd"> Variador en P1</label>
+      <div class="row"><button class="primary" type="submit">Evaluar alternativas</button></div>
+    </form>
+    <div class="card"><h3>Recomendación</h3><div id="decout" class="info">—</div></div>
+  </div>
+  <div class="card"><h3>Opciones evaluadas (EPANET en cada una)</h3><div id="dectable"></div></div>
+  <div class="grid2">
+    <div class="card"><h3>Alternativas de inversión (S09 y economía)</h3><div id="ecotable"></div><img src="results/analisis/eco_capex.png" class="fig" alt="CAPEX de alternativas"></div>
+    <div class="card"><h3>Sensibilidad</h3><div id="sentable"></div></div>
+  </div>
+</section>
+
+<section id="tab-normativa" class="tab">
+  <div class="card"><h3>Matriz normativa (una fila por requisito; ningún «apto» global)</h3><div id="legaltable"></div></div>
+</section>
+
+<section id="tab-fuentes" class="tab">
+  <div class="grid2">
+    <div class="card"><h3>Parámetros del modelo y su procedencia</h3><div id="paramtable"></div></div>
+    <div class="card"><h3>Fuentes consultadas</h3><div id="srctable"></div>
+      <h3>Alcance y límites</h3>
+      <ul class="limits">
+        <li>Solo la zona de tres toboganes se calcula (EPANET 2.2). El resto del parque es <b>entorno contextual no simulado</b>.</li>
+        <li>EPANET no modela el canal abierto del tobogán, el deslizamiento de personas, golpes de ariete ni turbulencia local.</li>
+        <li>Los toboganes son «atracciones tipo» ficticias dimensionadas con fichas de WhiteWater y AQUARENA; no son productos instalados.</li>
+        <li>Sensores, fallos y calidad del agua son sintéticos. La calibración es una demostración metodológica, no de campo.</li>
+        <li>Las normas UNE/EN no se han leído: solo sus fichas públicas en AENOR.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="tab-aquabot" class="tab">
+  <div class="card chat">
+    <h3>AquaBot <small id="botmode"></small></h3>
+    <div id="chatlog" aria-live="polite"></div>
+    <div class="quick" id="quick"></div>
+    <form id="chatform" class="row"><input id="chatin" placeholder="Pregunta sobre el escenario seleccionado…" autocomplete="off"><button class="primary">Preguntar</button></form>
+  </div>
+</section>
+</main>
+<footer>AquaTwin Sentinel v1.1 · EPANET 2.2 (EPA) vía WNTR 1.5.0 · Three.js r170 (MIT) · Chart.js 4.4.6 (MIT) · Geometría 3D original · <a href="/api/model.inp">modelo .inp</a> · <a href="/maqueta.html">maqueta glTF</a> · <a href="/reports/MEMORIA_FINAL.pdf">memoria (PDF)</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

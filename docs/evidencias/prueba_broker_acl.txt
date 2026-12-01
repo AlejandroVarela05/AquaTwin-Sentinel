@@ -1,0 +1,10 @@
+# Evidencia REQ-24 · 2026-11-30T16:25:25Z · .venv/bin/python scripts/prueba_broker_acl.py (bróker broker/broker.py con AclEstricta + BrokerSeguro)
+# Hallazgo previo (corregido): con la ACL estándar de amqtt 0.12.2 la cuenta 'simulador', con la suscripción a R/# DENEGADA (SUBACK 0x80), recibía igualmente 14 mensajes retenidos. Corrección: filtro de entrega (RECEIVE) y filtro de retenidos en broker/broker.py.
+[OK] anónimo rechazado (Not authorized)
+[OK] contraseña errónea rechazado (Not authorized)
+[OK] gemelo conecta por TLS (8883) con la CA propia (Success)
+[OK] el gemelo recibe las medidas del activo (109)
+[OK] el activo NO puede publicar comandos ()
+[OK] el gemelo NO puede publicar medidas ()
+[OK] la cuenta del activo NO lee el espacio de tópicos (ni retenidos) (0)
+código de salida: 0

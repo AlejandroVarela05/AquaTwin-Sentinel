@@ -1,0 +1,32 @@
+# Generado por scripts/campana_calibracion.py. NO editar a mano.
+modelo: M-HID (EPANET 2.2) calibrado con la campaña de scripts/campana_calibracion.py
+fecha_utc: '2026-11-30T16:17:48+00:00'
+datos: activo simulado vía MQTT (sintético)
+parametros:
+  rugosidad_mm: 0.02
+  factor_altura_P1: 0.96
+  p_tobera_m: 1.75
+sigma_modelo:
+  FT-TOT: 0.081
+  FT-A: 0.079
+  FT-B: 0.05
+  FT-C: 0.05
+  PT-HDR: 0.05
+  PT-A: 0.05
+  PT-B: 0.05
+  PT-C: 0.05
+  JT-P1: 0.062
+  JT-P2: 0.05
+validacion_resumen:
+  acepta_global: true
+  RMSE_validacion:
+    FT-TOT: 0.081
+    FT-A: 0.079
+    FT-B: 0.046
+    FT-C: 0.046
+    PT-HDR: 0.029
+    PT-A: 0.033
+    PT-B: 0.035
+    PT-C: 0.05
+    JT-P1: 0.062
+    JT-P2: 0.032

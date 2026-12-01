@@ -1,0 +1,8 @@
+scenario_id: S02
+pregunta: 'Avería de P1 a las 14:00 sin respuesta: ¿qué caudal y presión quedan?'
+variable: P1 CLOSED a las 14:00
+modo: EPS 24 h + comparación DDA/emisores
+evento: '14:00'
+semilla: null
+funcion: aquatwin.scenarios.s02
+salidas: results/S02/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

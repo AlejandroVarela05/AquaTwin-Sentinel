@@ -1,0 +1,22 @@
+# Evidencia REQ-29/REQ-30 y prueba de despliegue limpio (scripts/prueba_despliegue_limpio.sh)
+# Directorio limpio en la MISMA máquina (macOS 27, Apple Silicon): sin .venv, sin lago, sin secretos. NO sustituye la prueba en otra máquina (REQ-32).
+== 2026-11-30T16:32:07Z · origen /Users/nbentosinos/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel -> destino <destino>
+== python: Python 3.11.5
+== pruebas
+== arranque en puertos alternativos (MQTT 1993, TLS 8993, activo 8776, gemelo 8775)
+Credenciales generadas en <destino>/config/secretos/credenciales.env
+Usuarios del bróker (Argon2) en <destino>/config/secretos/mqtt_passwd
+Certificados TLS de pruebas en <destino>/config/secretos
+Sistema en marcha:
+  Gemelo (dashboard): http://127.0.0.1:8775
+  Panel del activo simulado: http://127.0.0.1:8776
+  Bróker MQTT: 127.0.0.1:1993 (TLS 8993)
+== salud: {"estado":"ok","motor":"EPANET 2.2.0","modo_aquabot":"offline-determinista","entorno":"desarrollo","gemelo_vivo":{"conector":true,"activo":"online"}}
+== activo online · tags 27 · modelo calibrado · diagnóstico normal
+== copia de seguridad y restauración
+Copia: backups/aquatwin_20261130_163549.tar.gz ( 12K)
+parado broker (40010)
+Restaurado desde backups/aquatwin_20261130_163549.tar.gz
+== lecturas en el histórico: antes de restaurar >= 150 (sistema escribiendo) · restauradas 150 · copia backups/aquatwin_20261130_163549.tar.gz
+== fin 2026-11-30T16:35:51Z
+== resultado de pytest en el directorio limpio (relanzado con resumen): 101 passed in 10.16s (exit=0)

@@ -1,0 +1,7 @@
+candidata,estado,Q_P1_Ls,H_P1_m,eta,P_elec_kW,margen_TBG-B_m,Q_TBG-B_Ls,alcanza_diseno_3
+e-NSC 150-250/300,nueva,104.33,21.3,0.848,27.47,1.38,25.048,True
+e-NSC 150-250/300,"envejecida (ε=0,05 mm, −5 % altura)",104.16,20.25,0.847,26.09,0.12,25.042,True
+e-NSC 150-315/300,nueva,104.4,23.16,0.842,30.1,3.23,25.046,True
+e-NSC 150-315/300,"envejecida (ε=0,05 mm, −5 % altura)",104.23,22.03,0.842,28.59,1.89,25.044,True
+e-NSC 150-315/370,nueva,104.52,27.77,0.848,35.76,7.85,25.034,True
+e-NSC 150-315/370,"envejecida (ε=0,05 mm, −5 % altura)",104.35,26.41,0.848,33.95,6.27,25.044,True

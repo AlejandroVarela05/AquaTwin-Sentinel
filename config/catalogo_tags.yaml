@@ -1,0 +1,49 @@
+# Catálogo de tags (señales) del activo «zona de toboganes» — ÚNICA fuente para el simulador del activo,
+# el conector del gemelo, la maqueta digital, el dashboard y la documentación (docs/cap7/04_*).
+#
+# Nomenclatura: ISA-5.1 (letra de variable + función) + ID del elemento del modelo EPANET.
+#   FT caudal · PT presión · JT potencia eléctrica · AT analizador (calidad del agua)
+#   YS estado de marcha · XA alarma de disparo · ZS posición abierta/cerrada · ZT posición de la válvula de equilibrado
+# Rangos: rango de medida SUPUESTO del instrumento (hipótesis C) y rango físico plausible; fuera de él la
+# calidad del dato pasa a BAD (fuera_de_rango). Precisión (sigma): hipótesis C de la clase del instrumento,
+# la misma que usan los sensores virtuales (backend/app/aquatwin/sensors.py).
+# Tópicos MQTT: <raiz>/<clase>/<tag>; carga útil JSON V/Q/K + marca temporal (ver docs/cap7/04).
+
+raiz_topicos: aquapark/galicia/zona-toboganes
+version_catalogo: "1.0"
+periodo_publicacion_s: 2.0          # periodo de muestreo del simulador del activo
+factor_obsolescencia: 3             # sin dato en 3 periodos -> BAD (dato_obsoleto)
+desfase_reloj_max_s: 2.0            # |t_recepcion - t_origen| mayor -> UNCERTAIN (marca_temporal_desfasada)
+muestras_congelado: 15              # lecturas exactamente iguales seguidas -> UNCERTAIN (posible_congelado)
+
+tags:
+  # ---------------------------------------------------------------- medidas hidráulicas y eléctricas
+  - {id: FT-TOT, clase: medidas, tipo: analogica, descripcion: "Caudal total impulsado (colector)", unidad: "L/s", rango: [0, 160], sigma_rel: 0.005, sigma_abs: 0.10, elemento: T-COL, equipo: COL-01, variable_modelo: Q_TOT}
+  - {id: FT-A, clase: medidas, tipo: analogica, descripcion: "Caudal al tobogán A (ramal A)", unidad: "L/s", rango: [0, 60], sigma_rel: 0.005, sigma_abs: 0.10, elemento: T-A2, equipo: TBG-A, variable_modelo: Q_TBG-A}
+  - {id: FT-B, clase: medidas, tipo: analogica, descripcion: "Caudal al tobogán B (ramal B)", unidad: "L/s", rango: [0, 60], sigma_rel: 0.005, sigma_abs: 0.10, elemento: T-B2, equipo: TBG-B, variable_modelo: Q_TBG-B}
+  - {id: FT-C, clase: medidas, tipo: analogica, descripcion: "Caudal al tobogán C (ramal C)", unidad: "L/s", rango: [0, 100], sigma_rel: 0.005, sigma_abs: 0.10, elemento: T-C2, equipo: TBG-C, variable_modelo: Q_TBG-C}
+  - {id: PT-ASP, clase: medidas, tipo: analogica, descripcion: "Presión en la aspiración común", unidad: "m", rango: [-5, 10], sigma_rel: 0.0, sigma_abs: 0.05, elemento: J-ASP, equipo: COL-ASP, variable_modelo: P_ASP_m}
+  - {id: PT-HDR, clase: medidas, tipo: analogica, descripcion: "Presión en el colector de impulsión", unidad: "m", rango: [0, 60], sigma_rel: 0.0, sigma_abs: 0.08, elemento: J-HDR, equipo: COL-01, variable_modelo: P_HDR_m}
+  - {id: PT-A, clase: medidas, tipo: analogica, descripcion: "Presión a pie de torre A", unidad: "m", rango: [0, 60], sigma_rel: 0.0, sigma_abs: 0.08, elemento: J-A1, equipo: TBG-A, variable_modelo: P_A1_m}
+  - {id: PT-B, clase: medidas, tipo: analogica, descripcion: "Presión a pie de torre B", unidad: "m", rango: [0, 60], sigma_rel: 0.0, sigma_abs: 0.08, elemento: J-B1, equipo: TBG-B, variable_modelo: P_B1_m}
+  - {id: PT-C, clase: medidas, tipo: analogica, descripcion: "Presión a pie de torre C", unidad: "m", rango: [0, 60], sigma_rel: 0.0, sigma_abs: 0.08, elemento: J-C1, equipo: TBG-C, variable_modelo: P_C1_m}
+  - {id: JT-P1, clase: medidas, tipo: analogica, descripcion: "Potencia eléctrica absorbida por P1", unidad: "kW", rango: [0, 60], sigma_rel: 0.01, sigma_abs: 0.05, elemento: P1, equipo: P1, variable_modelo: Pel_P1_kW}
+  - {id: JT-P2, clase: medidas, tipo: analogica, descripcion: "Potencia eléctrica absorbida por P2", unidad: "kW", rango: [0, 40], sigma_rel: 0.01, sigma_abs: 0.05, elemento: P2, equipo: P2, variable_modelo: Pel_P2_kW}
+  # ---------------------------------------------------------------- calidad del agua del vaso (sintética)
+  - {id: AT-CL, clase: medidas, tipo: analogica, descripcion: "Cloro libre residual en el vaso de recepción", unidad: "mg/L", rango: [0, 10], sigma_rel: 0.0, sigma_abs: 0.02, elemento: R0, equipo: VASO-01, variable_modelo: null}
+  - {id: AT-PH, clase: medidas, tipo: analogica, descripcion: "pH en el vaso de recepción", unidad: "-", rango: [0, 14], sigma_rel: 0.0, sigma_abs: 0.01, elemento: R0, equipo: VASO-01, variable_modelo: null}
+  - {id: AT-TUR, clase: medidas, tipo: analogica, descripcion: "Turbidez en el vaso de recepción", unidad: "UNF", rango: [0, 50], sigma_rel: 0.0, sigma_abs: 0.02, elemento: R0, equipo: VASO-01, variable_modelo: null}
+  # ---------------------------------------------------------------- estados y alarmas (del autómata del activo)
+  - {id: YS-P1, clase: estados, tipo: digital, descripcion: "P1 en marcha (realimentación del contactor)", unidad: "bool", rango: [0, 1], elemento: P1, equipo: P1}
+  - {id: YS-P2, clase: estados, tipo: digital, descripcion: "P2 en marcha (realimentación del contactor)", unidad: "bool", rango: [0, 1], elemento: P2, equipo: P2}
+  - {id: XA-P1, clase: alarmas, tipo: digital, descripcion: "Disparo de la protección del motor de P1", unidad: "bool", rango: [0, 1], elemento: P1, equipo: P1}
+  - {id: XA-P2, clase: alarmas, tipo: digital, descripcion: "Disparo de la protección del motor de P2", unidad: "bool", rango: [0, 1], elemento: P2, equipo: P2}
+  - {id: ZS-VA-A, clase: estados, tipo: digital, descripcion: "Válvula de servicio del tobogán A abierta", unidad: "bool", rango: [0, 1], elemento: VA-A, equipo: TBG-A}
+  - {id: ZS-VA-B, clase: estados, tipo: digital, descripcion: "Válvula de servicio del tobogán B abierta", unidad: "bool", rango: [0, 1], elemento: VA-B, equipo: TBG-B}
+  - {id: ZS-VA-C, clase: estados, tipo: digital, descripcion: "Válvula de servicio del tobogán C abierta", unidad: "bool", rango: [0, 1], elemento: VA-C, equipo: TBG-C}
+  - {id: ZS-VS-A, clase: estados, tipo: digital, descripcion: "Válvula de seccionamiento del ramal A abierta", unidad: "bool", rango: [0, 1], elemento: VS-A, equipo: RAMAL-A}
+  - {id: ZS-VS-B, clase: estados, tipo: digital, descripcion: "Válvula de seccionamiento del ramal B abierta", unidad: "bool", rango: [0, 1], elemento: VS-B, equipo: RAMAL-B}
+  - {id: ZS-VS-C, clase: estados, tipo: digital, descripcion: "Válvula de seccionamiento del ramal C abierta", unidad: "bool", rango: [0, 1], elemento: VS-C, equipo: RAMAL-C}
+  - {id: ZT-VE-A, clase: estados, tipo: analogica, descripcion: "Ajuste de la válvula de equilibrado A (coeficiente K equivalente)", unidad: "K", rango: [0, 2000], elemento: VE-A, equipo: RAMAL-A}
+  - {id: ZT-VE-B, clase: estados, tipo: analogica, descripcion: "Ajuste de la válvula de equilibrado B (coeficiente K equivalente)", unidad: "K", rango: [0, 2000], elemento: VE-B, equipo: RAMAL-B}
+  - {id: ZT-VE-C, clase: estados, tipo: analogica, descripcion: "Ajuste de la válvula de equilibrado C (coeficiente K equivalente)", unidad: "K", rango: [0, 2000], elemento: VE-C, equipo: RAMAL-C}

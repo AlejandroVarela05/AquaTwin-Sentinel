@@ -1,0 +1,33 @@
+descripcion: Coeficientes K de las válvulas de equilibrado (TCV) tras la puesta en
+  marcha simulada con P1 y los tres toboganes abiertos. Clase B (derivado con EPANET).
+data_id: D-EQU-01
+clase: B
+fuente_id: CALCULO_EPANET
+tcv_K:
+  VE-A: 47.88
+  VE-B: 31.599
+  VE-C: 89.619
+estado_final:
+  TBG-A:
+    Q_Ls: 28.033
+    Qd: 28.0
+    H_disp: 120.418
+    H_nec: 114.282
+    K: 47.88
+    alcanzable: true
+  TBG-B:
+    Q_Ls: 25.046
+    Qd: 25.0
+    H_disp: 120.392
+    H_nec: 117.159
+    K: 31.599
+    alcanzable: true
+  TBG-C:
+    Q_Ls: 50.041
+    Qd: 50.0
+    H_disp: 120.753
+    H_nec: 109.175
+    K: 89.619
+    alcanzable: true
+iteraciones: 26
+error_max_Ls: 0.0462

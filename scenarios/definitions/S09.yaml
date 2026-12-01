@@ -1,0 +1,9 @@
+scenario_id: S09
+pregunta: ¿Qué mejora técnica aporta más y a qué coste?
+variable: 'B: reserva igual a P1; C: ramal B DN200; D: variador en P1; E: sensores
+  de ramal'
+modo: EPS + motor de decisión + resultados IA
+evento: 14:00 (B)
+semilla: null
+funcion: aquatwin.scenarios_extra.s09
+salidas: results/S09/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

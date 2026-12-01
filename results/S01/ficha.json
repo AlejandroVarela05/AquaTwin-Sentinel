@@ -1,0 +1,14 @@
+{
+  "scenario_id": "S01",
+  "semilla": 7000,
+  "version_aquatwin": "1.0.0",
+  "hash_parametros": "a2069e118f390066",
+  "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+  "commit_git": "sin-commit-modificado",
+  "fecha_ejecucion": "2026-11-26T16:41:29+01:00",
+  "pregunta": "Degradación progresiva de P1: ¿la detectamos antes del fallo funcional y del fallo total?",
+  "hipotesis": {
+    "desgaste": "lineal 0,4 %/día de altura; rendimiento cae 0,6 veces lo que cae la altura",
+    "fallo_total": "día 45"
+  }
+}

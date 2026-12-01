@@ -1,0 +1,102 @@
+{
+  "aviso": "CAPEX = hipótesis de orden de magnitud (clase C), sin presupuestos reales. Energía y servicio salen de EPANET.",
+  "energia_temporada_base_kWh": 26311.0,
+  "coste_energia_temporada_EUR": 4291.0,
+  "agua_neta_temporada_m3": 1090.0,
+  "coste_agua_temporada_EUR": 1406.0,
+  "anualidad_factor": 7.36,
+  "alternativas": {
+    "A_actual_plan_de_parada": {
+      "capex_EUR": [
+        0,
+        0
+      ],
+      "disponibilidad_dia_fallo": 0.7778,
+      "nota": "Con P1 averiada se mantienen 2 de 3 toboganes (S03)."
+    },
+    "B_reserva_igual_P1": {
+      "capex_EUR": [
+        9000,
+        16000
+      ],
+      "disponibilidad_dia_fallo": 0.9722,
+      "coste_por_hora_tobogan_recuperada_EUR": {
+        "1d/temporada": [
+          100.0,
+          177.8
+        ],
+        "3d/temporada": [
+          33.3,
+          59.3
+        ],
+        "6d/temporada": [
+          16.7,
+          29.6
+        ]
+      }
+    },
+    "C_ramal_B_DN200": {
+      "capex_EUR": [
+        14000,
+        26000
+      ],
+      "resultado": "No permite a P2 alimentar los tres toboganes (S09): DESCARTADA para el objetivo de respaldo."
+    },
+    "D_variador_P1": {
+      "capex_EUR": [
+        3500,
+        7000
+      ],
+      "ahorro_kWh": 2771.0,
+      "ahorro_EUR": 452.0,
+      "VAN_EUR": [
+        -173.0,
+        -3673.0
+      ],
+      "retorno_simple_anios": [
+        7.7,
+        15.5
+      ]
+    },
+    "E_sensores_ramal": {
+      "capex_EUR": [
+        9000,
+        18000
+      ],
+      "beneficio": {
+        "minima": {
+          "F1_M1": 0.8228,
+          "diagnostico_M1": 0.7239
+        },
+        "completa": {
+          "F1_M1": 0.9746,
+          "diagnostico_M1": 0.9449
+        }
+      },
+      "nota": "Beneficio medido en detección (F1) y diagnóstico, no en euros: no tenemos un modelo de coste de fallos."
+    }
+  },
+  "hipotesis_capex": {
+    "B_reserva_igual_P1": "Bomba e-NSC 150-315/300 + motor 30 kW + valvulería e instalación",
+    "C_ramal_B_DN200": "~107 m de zanja y tubería DN200 PVC-U, piezas y reposición de pavimento",
+    "D_variador_P1": "Variador 30 kW, armario, filtro y puesta en marcha",
+    "E_sensores_ramal": "3 caudalímetros electromagnéticos + 3 transmisores de presión + integración"
+  },
+  "perdidas_servicio_por_fallo": [
+    {
+      "dias_fallo_P1": 1,
+      "horas_tobogan_perdidas_A": 9.0,
+      "horas_tobogan_perdidas_B": 0.0
+    },
+    {
+      "dias_fallo_P1": 3,
+      "horas_tobogan_perdidas_A": 27.0,
+      "horas_tobogan_perdidas_B": 0.0
+    },
+    {
+      "dias_fallo_P1": 6,
+      "horas_tobogan_perdidas_A": 54.0,
+      "horas_tobogan_perdidas_B": 0.0
+    }
+  ]
+}

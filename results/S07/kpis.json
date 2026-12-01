@@ -1,0 +1,146 @@
+{
+  "n_instantes": 108,
+  "paso_h": 0.08333333333333215,
+  "toboganes": {
+    "TBG-A": {
+      "Q_min_obs_Ls": 31.61,
+      "Q_max_obs_Ls": 31.61,
+      "Q_medio_Ls": 31.61,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 25.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-B": {
+      "Q_min_obs_Ls": 0.0,
+      "Q_max_obs_Ls": 0.0,
+      "Q_medio_Ls": 0.0,
+      "fraccion_cumple": 0.0,
+      "Q_min_caso": 19.0,
+      "Q_max_caso": 33.3
+    },
+    "TBG-C": {
+      "Q_min_obs_Ls": 54.34,
+      "Q_max_obs_Ls": 54.34,
+      "Q_medio_Ls": 54.34,
+      "fraccion_cumple": 1.0,
+      "Q_min_caso": 42.5,
+      "Q_max_caso": 57.5
+    }
+  },
+  "horas_tobogan_fuera_ventana": 0.0,
+  "disponibilidad_servicio": 0.6667,
+  "horas_tobogan_servidas": 18.0,
+  "horas_tobogan_programadas": 27.0,
+  "P_elec_media_marcha_kW": 28.286,
+  "energia_kWh": 268.718,
+  "coste_energia_EUR": 43.83,
+  "Q_total_medio_Ls": 85.95,
+  "P_hdr_media_m": 27.16,
+  "fuga_Q_max_Ls": 0.0,
+  "fuga_volumen_m3": 0.0,
+  "P_hidraulica_disipada_valvulas_kW": 9.7,
+  "avisos_epanet": [],
+  "energia_epanet_rpt": {
+    "P1": {
+      "pct_uso": 39.58,
+      "eficiencia_media_pct": 76.85,
+      "kWh_por_m3": 0.09,
+      "kW_medio": 28.35,
+      "kW_pico": 28.35,
+      "coste_dia": 43.93
+    },
+    "P2": {
+      "pct_uso": 0.0,
+      "eficiencia_media_pct": 0.0,
+      "kWh_por_m3": 0.0,
+      "kW_medio": 0.0,
+      "kW_pico": 0.0,
+      "coste_dia": 0.0
+    }
+  },
+  "combinaciones": [
+    {
+      "combinacion": "A+B+C",
+      "P1_fijo_admisible": true,
+      "P1_fijo_kW": 30.1,
+      "P1_fijo_motivos": [],
+      "P1_fijo_caudales": {
+        "TBG-A": 28.03,
+        "TBG-B": 25.04,
+        "TBG-C": 50.03
+      },
+      "VSD_velocidad": 0.95,
+      "VSD_kW": 26.93,
+      "VSD_caudales": {
+        "TBG-A": 28.02,
+        "TBG-B": 25.04,
+        "TBG-C": 50.03
+      }
+    },
+    {
+      "combinacion": "A+B",
+      "P1_fijo_admisible": false,
+      "P1_fijo_kW": 25.75,
+      "P1_fijo_motivos": [
+        "TBG-A: 33.9 L/s por encima de su ventana [25.0, 33.3] L/s",
+        "TBG-B: 32.4 L/s dentro de la ventana pero sin el margen del 5% [19.9, 31.6] L/s"
+      ],
+      "P1_fijo_caudales": {
+        "TBG-A": 33.94,
+        "TBG-B": 32.4,
+        "TBG-C": 0.0
+      },
+      "VSD_velocidad": 0.84,
+      "VSD_kW": 15.44,
+      "VSD_caudales": {
+        "TBG-A": 28.03,
+        "TBG-B": 25.04,
+        "TBG-C": 0.0
+      }
+    },
+    {
+      "combinacion": "A+C",
+      "P1_fijo_admisible": true,
+      "P1_fijo_kW": 28.29,
+      "P1_fijo_motivos": [],
+      "P1_fijo_caudales": {
+        "TBG-A": 31.61,
+        "TBG-B": 0.0,
+        "TBG-C": 54.34
+      },
+      "VSD_velocidad": 0.82,
+      "VSD_kW": 16.59,
+      "VSD_caudales": {
+        "TBG-A": 27.56,
+        "TBG-B": 0.0,
+        "TBG-C": 50.03
+      }
+    },
+    {
+      "combinacion": "B+C",
+      "P1_fijo_admisible": false,
+      "P1_fijo_kW": 28.15,
+      "P1_fijo_motivos": [
+        "TBG-C: 54.7 L/s dentro de la ventana pero sin el margen del 5% [44.6, 54.6] L/s"
+      ],
+      "P1_fijo_caudales": {
+        "TBG-A": 0.0,
+        "TBG-B": 29.87,
+        "TBG-C": 54.66
+      },
+      "VSD_velocidad": 0.87,
+      "VSD_kW": 19.2,
+      "VSD_caudales": {
+        "TBG-A": 0.0,
+        "TBG-B": 24.75,
+        "TBG-C": 50.03
+      }
+    }
+  ],
+  "nota": "En EPANET no podemos «abrir» con un control simple un tramo inicialmente cerrado y a la vez reequilibrar; el horario mixto se evalúa como suma de dos estados estacionarios.",
+  "horario_mixto": {
+    "descripcion": "A+C de 10:00 a 13:00, A+B+C de 13:00 a 19:30 (P1 sin variador)",
+    "energia_kWh": 280.5,
+    "energia_todo_el_dia_kWh": 285.9
+  }
+}

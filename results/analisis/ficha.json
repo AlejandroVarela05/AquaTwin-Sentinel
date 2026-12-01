@@ -1,0 +1,9 @@
+{
+  "scenario_id": "ANALISIS",
+  "semilla": null,
+  "version_aquatwin": "1.0.0",
+  "hash_parametros": "a2069e118f390066",
+  "motor": "EPANET 2.2.0 (libepanet de WNTR 1.5.0)",
+  "commit_git": "sin-commit-modificado",
+  "fecha_ejecucion": "2026-11-26T16:44:02+01:00"
+}

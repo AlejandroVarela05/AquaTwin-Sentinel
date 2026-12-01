@@ -1,0 +1,9 @@
+scenario_id: S06
+pregunta: ¿Cómo se comporta el balance volumétrico del vaso?
+variable: Evaporación 4 mm/d, arrastre 1 L/usuario, lavado 6 m³/d, reposición 3 L/s
+  (hipótesis C); fuga sin reposición
+modo: Balance explícito 1 min fuera de EPANET + EPANET con R0 −20 cm
+evento: null
+semilla: null
+funcion: aquatwin.scenarios_extra.s06
+salidas: results/S06/ (ficha.json, kpis.json, timeseries.csv, .inp, .rpt, .png, explicacion.md)

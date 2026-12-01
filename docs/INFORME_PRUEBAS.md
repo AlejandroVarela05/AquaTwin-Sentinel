@@ -1,0 +1,65 @@
+# Informe de pruebas
+
+**Fecha:** 30/11/2026 · **Entorno:** macOS 27 arm64, Python 3.11.5, WNTR 1.5.0 (libepanet 2.2.0), amqtt 0.12.2, paho-mqtt 2.2.0, pytest, Playwright Chromium.
+
+## 1. Pruebas automáticas (pytest)
+
+**Resultado: 101 pruebas, 101 pasadas, 0 fallidas (11 s).** Comando: `.venv/bin/python -m pytest --junitxml=docs/evidencias/pytest.xml`. Log: `docs/evidencias/pytest_log.txt`.
+
+| Fichero | Qué prueba | Nº |
+|---|---|---|
+| `tests/test_hydraulics.py` | Conversiones, fricción, emisor y orificio, rendimiento; el .inp se abre; caso base; sin «agua mágica»; EPS; continuidad y energía; punto sobre la curva; fuga; variador; regresión | 16 |
+| `tests/test_scenarios.py` | Ficha, KPI y explicación de S00-S09; reproducibilidad; un fallo no queda puesto; S03 frente a S02; recirculación | 24 |
+| `tests/test_provenance.py` | Procedencia de cada parámetro; curva Lowara frente a la gráfica; normativa | 9 |
+| `tests/test_recommendations.py` | Motor de decisión (nunca inviable; parar si no hay solución o falla un sensor); calidad del agua; IA sin fuga de información; AquaBot | 14 |
+| `tests/test_api.py` | API: salud, IDs, simulación, entradas inválidas, frontend sin cifras fijas | 13 |
+| `tests/test_report.py` | Informes y presentación | 4 |
+| `tests/test_vivo.py` (**nuevo**) | V/Q/K; lago en bruto antes de procesar; calidad (rango, obsolescencia, congelado, desconexión); dato reenviado sin pisar el actual; operación normal sin alarmas; **fuga diagnosticada y estimada**; **disparo de P1 → recomendación → el activo la ejecuta**; enclavamientos; calidad del agua → responsable; el gemelo no lee la verdad oculta; roles de la API; catálogo coherente; maqueta glTF ↔ tags; **M-BOMBA validada con el catálogo**; **M-HID validada en configuraciones independientes** | 17 |
+| `tests/test_trazabilidad.py` (**nuevo**) | 20-40 requisitos con ID, prioridad y método; cada uno con capacidad y componente; sin huérfanos; toda prueba referenciada existe | 4 |
+
+## 2. Prueba de extremo a extremo con el sistema desplegado
+
+`scripts/prueba_extremo_a_extremo.py` (bróker + activo + gemelo en marcha). **7/7 casos superados** (`docs/evidencias/e2e_resultados.json`):
+
+| Caso | Resultado medido |
+|---|---|
+| E2E-01 operación normal | 59 muestras, 0 con alarma |
+| E2E-02 disparo de P1 | Alerta en 4 s; recomendación (P2 + A + B reequilibrado) en < 1 s; aplicada por el OPERADOR y ejecutada por el activo; caudales A 28,2 y B 24,6 L/s; rearme sin confirmación en campo → RECHAZADO |
+| E2E-03 fuga de 20 cm² en el ramal A | Diagnóstico en ~9-10 s; fuga estimada 22,8 L/s (real 22,8); ruta en la maqueta → RAMAL-A; aislamiento aplicado |
+| E2E-04 FT-B congelado | Detectado (motivo y alerta) en ~30 s (15 lecturas iguales × 2 s) |
+| E2E-05 corte de comunicaciones | Detección en 0,5-2,1 s según la ejecución (testamento MQTT); recomendaciones suspendidas; recuperación en ~3 s; lecturas reenviadas en el histórico |
+| E2E-06 seguridad de la API | Sin token → 401; LECTOR → 403 |
+| E2E-07 cloro bajo | Alerta al responsable de calidad en ~80 s (decaimiento acelerado del simulador) |
+
+## 3. Seguridad del bróker
+
+`scripts/prueba_broker_acl.py`: **7/7** (anónimo y contraseña errónea rechazados; TLS; mínimo privilegio en publicación; la cuenta del activo no lee el espacio de tópicos). **Hallazgo:** con la ACL estándar de amqtt 0.12.2, un cliente con la suscripción denegada recibía los mensajes **retenidos**. Lo corregimos con un filtro de entrega y otro de retenidos y repetimos la prueba (`docs/evidencias/prueba_broker_acl.txt`).
+
+## 4. Despliegue limpio, copia y restauración
+
+`scripts/prueba_despliegue_limpio.sh`:
+- copia sin entorno, sin datos y sin secretos;
+- entorno virtual nuevo e instalación desde `requirements.lock`;
+- **101 pruebas pasadas**;
+- arranque en puertos alternativos: activo online, 27 tags, modelo calibrado, diagnóstico normal;
+- copia de seguridad con SHA-256 y restauración: 150 lecturas restauradas.
+
+Evidencias: `despliegue_limpio.txt` y `copia_restauracion.txt`. **Misma máquina**: la prueba en otra máquina sigue pendiente (REQ-32).
+
+## 5. Interfaz
+
+- `scripts/capture_screens.py`: 11 capturas de las 8 pestañas de análisis y 0 errores de JavaScript.
+- `scripts/capturar_vivo.py`: 5 capturas del gemelo en vivo, de la maqueta y del panel del activo; 0 errores de JavaScript (`assets/capturas/registro_capturas_vivo.json`).
+- Presentación: validador de la skill PPTX superado; sin render visual (no hay LibreOffice).
+
+## 6. Matriz de verificación
+
+Generada desde estos resultados: **31 de 32 requisitos cumplen y 1 queda sin verificar** (REQ-32, otra máquina). Ver `docs/cap7/08b_MATRIZ_VERIFICACION.md`.
+
+## 7. Limitaciones de las pruebas
+
+- No hay datos reales de la instalación: el activo es un simulador y los únicos datos reales son los del catálogo del fabricante.
+- Docker no está probado.
+- No se ha probado en Windows ni en Linux.
+- No hay pruebas de carga.
+- Los tiempos de la E2E dependen del periodo de 2 s y de las constantes aceleradas del simulador.
