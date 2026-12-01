@@ -1,19 +1,19 @@
 # Fichas de requisitos y trazabilidad (generado)
 
-Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 30/11/2026 16:50 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
+Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 01/12/2026 11:40 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
 
 ## Matriz de trazabilidad: capacidad → requisito → componente → prueba
 
 | Capacidad | Requisito | Prioridad | Componentes | Pruebas |
 |---|---|---|---|---|
-| CAP-01 | REQ-01 | Imprescindible | ACT, BRK, CON | E2E-01<br>test_vqk_rechaza_mensajes_mal_formados |
+| CAP-01 | REQ-01 | Imprescindible | ACT, BRK, CON | E2E-01<br>test_vqk_rechaza_mensajes_mal_formados<br>docs/evidencias/estabilidad.json |
 | CAP-01 | REQ-02 | Imprescindible | CON, CAL | test_vqk_rechaza_mensajes_mal_formados<br>test_lago_guarda_en_bruto_antes_de_procesar_incluso_rechazados |
 | CAP-01 | REQ-03 | Imprescindible | CAL | test_calidad_fuera_de_rango_y_dato_obsoleto<br>test_sensor_congelado_se_detecta_por_calidad<br>test_activo_desconectado_marca_todo_bad_y_suspende_diagnostico |
 | CAP-01 | REQ-04 | Imprescindible | UI, API | E2E-01<br>test_frontend_y_figuras_servidos |
 | CAP-01 | REQ-05 | Imprescindible | HID | test_caso_base_entrega_caudal_de_diseno<br>test_continuidad_y_ecuacion_de_energia<br>test_inp_base_se_abre_y_ejecuta_sin_errores |
 | CAP-01 | REQ-06 | Imprescindible | HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
 | CAP-05 | REQ-07 | Imprescindible | BOM | test_m_bomba_validada_con_datos_reales_de_catalogo<br>test_curva_lowara_extraida_coincide_con_lecturas_de_la_grafica |
-| CAP-02 | REQ-08 | Imprescindible | DIA | test_operacion_normal_sin_falsas_alarmas<br>E2E-01 |
+| CAP-02 | REQ-08 | Imprescindible | DIA | test_operacion_normal_sin_falsas_alarmas<br>E2E-01<br>docs/evidencias/estabilidad.json |
 | CAP-02 | REQ-09 | Imprescindible | DIA, HID | test_fuga_ramal_A_se_diagnostica_y_se_estima<br>E2E-03 |
 | CAP-02 | REQ-10 | Imprescindible | DIA, CAL | test_sensor_congelado_se_detecta_por_calidad<br>test_sensor_congelado_se_detecta<br>E2E-04 |
 | CAP-02 | REQ-11 | Imprescindible | DIA | test_ia_metricas_calculadas_y_m1_supera_a_m0<br>test_ia_division_por_episodio_sin_fuga_de_informacion |
@@ -34,10 +34,10 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | CAP-06 | REQ-26 | Imprescindible | HID, ESC | test_todos_los_parametros_tienen_procedencia_y_fuente_registrada<br>test_parametro_sin_fuente_bloquea<br>test_hipotesis_no_puede_ser_clase_A |
 | CAP-06 | REQ-27 | Imprescindible | ACT, HID | test_gemelo_no_lee_la_verdad_oculta_del_activo |
 | CAP-01 | REQ-28 | Deseable | MAQ, UI | test_maqueta_glb_ids_y_tags_coinciden<br>test_ids_de_red_coinciden_con_el_inp |
-| CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt |
+| CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 | CAP-07 | REQ-30 | Imprescindible | DEP | docs/evidencias/copia_restauracion.txt |
 | CAP-07 | REQ-31 | Deseable | DEP, HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
-| CAP-07 | REQ-32 | Deseable | DEP | PENDIENTE-OTRA-MAQUINA |
+| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/docker_linux.txt<br>PENDIENTE-OTRA-MAQUINA |
 
 ## Trazabilidad inversa: componente → requisitos
 
@@ -84,7 +84,7 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Componente(s) | ACT (Activo simulado (simulador/): planta EPANET con verdad oculta, instrumentos, enclavamientos y panel local), BRK (Bróker MQTT (broker/): autenticación, ACL por tópico, TLS), CON (Conector MQTT único del gemelo (live/connector.py)) |
 | Criterio de aceptación (medible) | Mensajes perdidos por secuencia = 0 en operación normal; 27 tags presentes en /api/vivo/estado |
 | Método de verificación | Prueba de extremo a extremo |
-| Prueba(s) | E2E-01, test_vqk_rechaza_mensajes_mal_formados |
+| Prueba(s) | E2E-01, test_vqk_rechaza_mensajes_mal_formados, docs/evidencias/estabilidad.json |
 
 ### REQ-02
 
@@ -173,9 +173,9 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Usuario beneficiario | Jefe de mantenimiento |
 | Prioridad | Imprescindible |
 | Componente(s) | DIA (Detección y diagnóstico en vivo (live/engine.py) y modelos M0/M1/M2 (detection.py)) |
-| Criterio de aceptación (medible) | 0 ciclos con diagnóstico anómalo en 40 ciclos (prueba) y en 60 s con el sistema desplegado |
+| Criterio de aceptación (medible) | 0 ciclos con diagnóstico anómalo en 40 ciclos (prueba), en 60 s (E2E) y en 10 min de operación continua (estabilidad) |
 | Método de verificación | Prueba automática |
-| Prueba(s) | test_operacion_normal_sin_falsas_alarmas, E2E-01 |
+| Prueba(s) | test_operacion_normal_sin_falsas_alarmas, E2E-01, docs/evidencias/estabilidad.json |
 
 ### REQ-09
 
@@ -448,7 +448,7 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
 | Criterio de aceptación (medible) | Tres servicios en marcha y /api/health con gemelo_vivo.activo = online |
 | Método de verificación | Inspección |
-| Prueba(s) | E2E-01, docs/evidencias/despliegue_limpio.txt |
+| Prueba(s) | E2E-01, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt |
 
 ### REQ-30
 
@@ -485,6 +485,6 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Usuario beneficiario | Administrador del gemelo |
 | Prioridad | Deseable |
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
-| Criterio de aceptación (medible) | Clonado limpio + arranque + pruebas en otra máquina |
+| Criterio de aceptación (medible) | Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio) |
 | Método de verificación | Inspección |
-| Prueba(s) | PENDIENTE-OTRA-MAQUINA |
+| Prueba(s) | docs/evidencias/docker_linux.txt, PENDIENTE-OTRA-MAQUINA |

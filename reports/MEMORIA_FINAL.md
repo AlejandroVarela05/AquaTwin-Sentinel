@@ -201,7 +201,7 @@ Si FT-A se congela a las 12:30, a las 13:30 sigue leyendo 28,42 L/s cuando TBG-A
 
 # 12. Calibración sintética, verificación, incertidumbre y sensibilidad
 
-**Verificación del código.** §8 y `tests/` (101 pruebas): conversiones, continuidad, energía, bomba sobre su curva, ley del orificio, «agua mágica», reinicio de escenarios, regresión con versión de solver fijada.
+**Verificación del código.** §8 y `tests/` (105 pruebas): conversiones, continuidad, energía, bomba sobre su curva, ley del orificio, «agua mágica», reinicio de escenarios, regresión con versión de solver fijada.
 
 **Calibración (demostración metodológica, no de campo).** No tenemos medidas reales. Creamos una «verdad virtual» con rugosidad 0,035 mm, factor de altura 0,962, presión de tobera 1,7 m y un prefiltro 1,5 veces más sucio que el modelo no conoce, y ajustamos por rejilla con medidas sintéticas en tres configuraciones. Resultado: factor de altura 0,960 (bien identificado), presión de tobera 1,8 m (cerca), rugosidad 0,010 mm (intervalo compatible 0,0015-0,02 mm: **no identificable** con estos sensores). El RMSE de FT-TOT baja de 3,15 a 0,10 L/s. Lo más importante: **sin calibrar, M1 estaría en alarma el 99,7 % de una jornada sin fallos**; calibrado, el 52,6 %; con una corrección de sesgo de una jornada de puesta en marcha, el 0,0 %. La decisión con P2 no cambia (9 → 8 opciones admisibles).
 
@@ -310,7 +310,7 @@ La seguridad es una **restricción**, no una moneda: ninguna alternativa se valo
 - Xunta de Galicia. Consellería de Sanidade. (2019). *Decreto 119/2019, de 19 de septiembre, por el que se regulan los criterios higiénico-sanitarios de las piscinas de Galicia* [legislación autonómica (publicación original)]. https://www.xunta.gal/dog/Publicados/2019/20191008/AnuncioC3K1-300919-0001_es.html Consultado el 2026-11-26. `L03b_D119_2019_DOG_es`
 - Xylem / Lowara. (2015). *e-NSC Baureihe 50 Hz - Technischer Katalog (cod. 191002953 Rev. C, 03/2015)* [catálogo técnico de fabricante]. https://www.xylem.com/siteassets/location-specific-content-for-country-sites/germany/aaa-technical-documents/191002953_c_03-2015_e-nsc-32-300_50hz--de-2015-03-25.pdf Consultado el 2026-11-26. `B02_LOWARA_ENSC_2015_DE`
 
-**Reproducibilidad.** `python -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .`; `python scripts/run_validation.py` regenera modelo, escenarios, IA y análisis; `python -m pytest` ejecuta 101 pruebas; `python reports/build_reports.py` regenera estos PDF; `./scripts/run_local.sh` abre el dashboard en http://127.0.0.1:8765.
+**Reproducibilidad.** `python -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .`; `python scripts/run_validation.py` regenera modelo, escenarios, IA y análisis; `python -m pytest` ejecuta 105 pruebas; `python reports/build_reports.py` regenera estos PDF; `./scripts/run_local.sh` abre el dashboard en http://127.0.0.1:8765.
 
 # 18. Declaración de uso de IA y reparto de tareas
 

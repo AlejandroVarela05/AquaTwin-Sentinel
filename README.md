@@ -15,7 +15,7 @@ Ver `QUICKSTART.md`. En resumen:
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .
 .venv/bin/python scripts/run_validation.py      # regenera modelo, escenarios, IA y análisis (~3 min)
-.venv/bin/python -m pytest                      # 101 pruebas
+.venv/bin/python -m pytest                      # 105 pruebas
 ./scripts/arrancar_todo.sh                      # bróker + activo simulado (8766) + gemelo en vivo (8765)
 ./scripts/parar_todo.sh
 ```
@@ -35,7 +35,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin
 | `reports/` | Memoria, resumen ejecutivo e informe de decisiones (PDF + MD), generados desde los resultados |
 | `presentation/` | PPTX editable, guion para dos personas y demo |
 | `docs/` | Decisiones, limitaciones, registro de ejecución, pruebas, pendientes, IA, guías y checklist |
-| `tests/` | 101 pruebas automáticas (+ E2E en `scripts/prueba_extremo_a_extremo.py`) |
+| `tests/` | 105 pruebas automáticas (+ E2E en `scripts/prueba_extremo_a_extremo.py`) |
 
 ## Clases de datos
 A = real documentado (con fuente y página) · B = derivado reproducible · C = hipótesis o sintético. Todo parámetro sin procedencia bloquea la generación del modelo.

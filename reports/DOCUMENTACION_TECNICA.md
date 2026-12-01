@@ -195,7 +195,7 @@ Total: 32 requisitos (27 imprescindibles, 5 deseables). Las fichas completas, co
 
 # Fichas de requisitos y trazabilidad (generado)
 
-Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 30/11/2026 16:50 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
+Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 01/12/2026 11:40 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
 
 ## Matriz de trazabilidad: capacidad → requisito → componente → prueba
 
@@ -203,14 +203,14 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 
 | Capacidad | Requisito | Prioridad | Componentes | Pruebas |
 |---|---|---|---|---|
-| CAP-01 | REQ-01 | Imprescindible | ACT, BRK, CON | E2E-01<br>test_vqk_rechaza_mensajes_mal_formados |
+| CAP-01 | REQ-01 | Imprescindible | ACT, BRK, CON | E2E-01<br>test_vqk_rechaza_mensajes_mal_formados<br>docs/evidencias/estabilidad.json |
 | CAP-01 | REQ-02 | Imprescindible | CON, CAL | test_vqk_rechaza_mensajes_mal_formados<br>test_lago_guarda_en_bruto_antes_de_procesar_incluso_rechazados |
 | CAP-01 | REQ-03 | Imprescindible | CAL | test_calidad_fuera_de_rango_y_dato_obsoleto<br>test_sensor_congelado_se_detecta_por_calidad<br>test_activo_desconectado_marca_todo_bad_y_suspende_diagnostico |
 | CAP-01 | REQ-04 | Imprescindible | UI, API | E2E-01<br>test_frontend_y_figuras_servidos |
 | CAP-01 | REQ-05 | Imprescindible | HID | test_caso_base_entrega_caudal_de_diseno<br>test_continuidad_y_ecuacion_de_energia<br>test_inp_base_se_abre_y_ejecuta_sin_errores |
 | CAP-01 | REQ-06 | Imprescindible | HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
 | CAP-05 | REQ-07 | Imprescindible | BOM | test_m_bomba_validada_con_datos_reales_de_catalogo<br>test_curva_lowara_extraida_coincide_con_lecturas_de_la_grafica |
-| CAP-02 | REQ-08 | Imprescindible | DIA | test_operacion_normal_sin_falsas_alarmas<br>E2E-01 |
+| CAP-02 | REQ-08 | Imprescindible | DIA | test_operacion_normal_sin_falsas_alarmas<br>E2E-01<br>docs/evidencias/estabilidad.json |
 | CAP-02 | REQ-09 | Imprescindible | DIA, HID | test_fuga_ramal_A_se_diagnostica_y_se_estima<br>E2E-03 |
 | CAP-02 | REQ-10 | Imprescindible | DIA, CAL | test_sensor_congelado_se_detecta_por_calidad<br>test_sensor_congelado_se_detecta<br>E2E-04 |
 | CAP-02 | REQ-11 | Imprescindible | DIA | test_ia_metricas_calculadas_y_m1_supera_a_m0<br>test_ia_division_por_episodio_sin_fuga_de_informacion |
@@ -231,10 +231,10 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | CAP-06 | REQ-26 | Imprescindible | HID, ESC | test_todos_los_parametros_tienen_procedencia_y_fuente_registrada<br>test_parametro_sin_fuente_bloquea<br>test_hipotesis_no_puede_ser_clase_A |
 | CAP-06 | REQ-27 | Imprescindible | ACT, HID | test_gemelo_no_lee_la_verdad_oculta_del_activo |
 | CAP-01 | REQ-28 | Deseable | MAQ, UI | test_maqueta_glb_ids_y_tags_coinciden<br>test_ids_de_red_coinciden_con_el_inp |
-| CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt |
+| CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 | CAP-07 | REQ-30 | Imprescindible | DEP | docs/evidencias/copia_restauracion.txt |
 | CAP-07 | REQ-31 | Deseable | DEP, HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
-| CAP-07 | REQ-32 | Deseable | DEP | PENDIENTE-OTRA-MAQUINA |
+| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/docker_linux.txt<br>PENDIENTE-OTRA-MAQUINA |
 
 ## Trazabilidad inversa: componente → requisitos
 
@@ -287,7 +287,7 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Componente(s) | ACT (Activo simulado (simulador/): planta EPANET con verdad oculta, instrumentos, enclavamientos y panel local), BRK (Bróker MQTT (broker/): autenticación, ACL por tópico, TLS), CON (Conector MQTT único del gemelo (live/connector.py)) |
 | Criterio de aceptación (medible) | Mensajes perdidos por secuencia = 0 en operación normal; 27 tags presentes en /api/vivo/estado |
 | Método de verificación | Prueba de extremo a extremo |
-| Prueba(s) | E2E-01, test_vqk_rechaza_mensajes_mal_formados |
+| Prueba(s) | E2E-01, test_vqk_rechaza_mensajes_mal_formados, docs/evidencias/estabilidad.json |
 
 ### REQ-02
 
@@ -390,9 +390,9 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Usuario beneficiario | Jefe de mantenimiento |
 | Prioridad | Imprescindible |
 | Componente(s) | DIA (Detección y diagnóstico en vivo (live/engine.py) y modelos M0/M1/M2 (detection.py)) |
-| Criterio de aceptación (medible) | 0 ciclos con diagnóstico anómalo en 40 ciclos (prueba) y en 60 s con el sistema desplegado |
+| Criterio de aceptación (medible) | 0 ciclos con diagnóstico anómalo en 40 ciclos (prueba), en 60 s (E2E) y en 10 min de operación continua (estabilidad) |
 | Método de verificación | Prueba automática |
-| Prueba(s) | test_operacion_normal_sin_falsas_alarmas, E2E-01 |
+| Prueba(s) | test_operacion_normal_sin_falsas_alarmas, E2E-01, docs/evidencias/estabilidad.json |
 
 ### REQ-09
 
@@ -707,7 +707,7 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
 | Criterio de aceptación (medible) | Tres servicios en marcha y /api/health con gemelo_vivo.activo = online |
 | Método de verificación | Inspección |
-| Prueba(s) | E2E-01, docs/evidencias/despliegue_limpio.txt |
+| Prueba(s) | E2E-01, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt |
 
 ### REQ-30
 
@@ -750,9 +750,9 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Usuario beneficiario | Administrador del gemelo |
 | Prioridad | Deseable |
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
-| Criterio de aceptación (medible) | Clonado limpio + arranque + pruebas en otra máquina |
+| Criterio de aceptación (medible) | Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio) |
 | Método de verificación | Inspección |
-| Prueba(s) | PENDIENTE-OTRA-MAQUINA |
+| Prueba(s) | docs/evidencias/docker_linux.txt, PENDIENTE-OTRA-MAQUINA |
 
 
 # 3. Arquitectura y documento de diseño
@@ -936,9 +936,150 @@ Probado en macOS 27 (Apple Silicon) con Python 3.11.5. Requisitos mínimos obser
 | MAQ | `maqueta/`, `live/maqueta.py`, `frontend/maqueta.html` | `test_maqueta_glb_ids_y_tags_coinciden` |
 | DEP | `Dockerfile`, `docker-compose*.yml`, `scripts/*.sh` | `docs/evidencias/*` |
 
-## 3.12 Riesgos técnicos y mitigación
+## 3.12 Modelo de datos
 
-*Tabla 52. 3.12 Riesgos técnicos y mitigación. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 52. 3.12 Modelo de datos. Fuente: elaboración propia a partir del repositorio.*
+
+| Almacén | Formato | Esquema | Retención propuesta | Quién escribe / lee |
+|---|---|---|---|---|
+| Lago en bruto | JSON Lines, un fichero por día UTC (`data/lake/raw/AAAA-MM-DD.jsonl`) | `{t_recv, topic, payload (texto tal cual), estado: aceptado/rechazado, motivo?}` | 2 años (medido: 279 B por mensaje → ≈ 0,33 GB/día sin comprimir; ≈ 20 veces menos con gzip) | Conector / reprocesado, auditoría |
+| Histórico procesado | SQLite en modo WAL (`historico.sqlite`), índice (tag, t) | `lecturas(tag, t, v, q_origen, q, motivo, t_recv, seq, retrasado)` | 1 año en línea; después se agrega a medias de 1 min | Gemelo / API `/api/vivo/historico` |
+| Auditoría | JSON Lines (`auditoria.jsonl`) | `{t, tipo: recomendacion/comando/respuesta_activo, usuario, id, …}` | Toda la vida del sistema | Gemelo / API `/api/vivo/auditoria` |
+| Calibración vigente | YAML versionado (`model/calibracion_activo.yaml`) | `parametros{rugosidad_mm, factor_altura_P1, p_tobera_m}, sigma_modelo{tag}, validacion_resumen` | Una versión por campaña (Git) | Campaña / gemelo |
+| Catálogo de tags | YAML versionado | `{id, clase, tipo, descripcion, unidad, rango, sigma_rel, sigma_abs, elemento, equipo, variable_modelo}` | — | Todos |
+| Parámetros del modelo | YAML con procedencia | `{valor, unidad, clase A/B/C, data_id, fuente_id, nota}` | — | Generador del .inp |
+| Estado en memoria | Diccionarios Python (foto) | `actual[tag] = {v, t, q_origen, q, motivo, t_recv, unidad}` + residuos, diagnóstico, alertas, recomendación | Volátil (se reconstruye en ≤ 2 s con los retenidos) | Ciclo / API |
+
+**Claves y unicidad.** Una lectura se identifica por (tag, t de origen). Los duplicados QoS 1 se toleran en el histórico (mismo valor), y el estado actual solo avanza si `t` es posterior.
+
+## 3.13 Máquinas de estados
+
+**Recomendación (SRV-3):**
+
+```
+           evento (disparo/fuga)                       operador (token OPERADOR)          respuesta del activo
+[ninguna] ─────────────────────► [propuesta] ─────────────────────────────► [enviada] ──► EJECUTADO ──► [aplicada]
+                                     │ activo offline / datos BAD                     └──► RECHAZADO ──► [rechazada_por_el_activo]
+                                     └──────────────► [suspendida]
+                 la configuración actual ya es la recomendada ──► [vigente] (no se vuelve a proponer)
+                 el evento desaparece ──► se retira (salvo «aplicada», que queda como registro)
+```
+
+**Calidad de una señal:** `GOOD → UNCERTAIN` (marca temporal en el futuro, posible congelado) `→ BAD` (sin señal, fuera de rango, obsoleta, activo desconectado). Vuelve a GOOD en cuanto llega un dato válido y reciente. La calidad de origen nunca se mejora.
+
+**Activo (visto desde el gemelo):** `desconocido → online` (mensaje retenido de nacimiento) `→ offline` (testamento MQTT o parada ordenada) `→ online`.
+
+**Alerta:** `activa → resuelta` (cuando su condición desaparece), con una entrada en el historial en cada transición.
+
+## 3.14 Algoritmo del ciclo del gemelo (cada 2 s)
+
+1. **Foto de calidad vigente:** a cada señal se le aplica la obsolescencia (sin dato en 6 s → BAD) y, si el activo está offline, BAD.
+2. **Configuración operativa** a partir de los estados (YS, ZS-VA, ZS-VS, ZT-VE). Si falta alguno o es BAD → «configuración desconocida»: no hay diagnóstico.
+3. **Valor esperado:** `Hidraulica.estado(configuración, física calibrada)` (EPANET; caché por configuración).
+4. **Residuo** por señal GOOD: r = (y − ŷ) / √(σ²_instrumento + σ²_modelo). **EWMA** z ← λ·r + (1 − λ)·z, con λ = 0,2.
+5. **Detección:** max|z| > h = 2 durante 4 ciclos seguidos (8 s).
+   - Con ruido blanco, la desviación típica de z es √(λ/(2 − λ)) = 0,33. El umbral equivale a ≈ 6 desviaciones: falsa alarma despreciable.
+   - Un sesgo de 1 σ se detecta en ~3-4 ciclos.
+6. **Diagnóstico** (prioridad):
+   1. alarmas del propio activo (disparo);
+   2. calidad del dato (señal no fiable);
+   3. si hay detección: firma con similitud coseno ≥ 0,7 frente a las firmas simuladas para la configuración actual, regla de «un solo sensor» (residuo > 3 veces el del siguiente) o «indeterminado».
+7. **Estimaciones** solo si el diagnóstico lo pide: área y caudal de fuga (búsqueda 1D con EPANET); altura relativa de P1.
+8. **Servicios:**
+   - alertas por destinatario;
+   - recomendación en un hilo aparte (no bloquea el ciclo) cuando cambia la clave (evento + configuración).
+
+Presupuesto de tiempo medido en el equipo de desarrollo (Apple M1):
+
+*Tabla 53. 3.14 Algoritmo del ciclo del gemelo (cada 2 s). Fuente: elaboración propia a partir del repositorio.*
+
+| Paso | Tiempo |
+|---|---|
+| Ingesta de 27 mensajes | 0,5 ms (mediana) |
+| Ciclo con la configuración en caché | 1,2 ms (mediana); 10,4 ms (máximo) |
+| Cálculo EPANET sin caché | 9,1 ms |
+| Recomendación (14 opciones) | 0,81 s |
+
+Holgura frente al periodo de 2 s: más de 2 órdenes de magnitud.
+
+**Parámetros elegidos y por qué:**
+
+- λ = 0,2 con 4 ciclos: equilibrio entre retardo (~8-10 s) y robustez frente a picos aislados.
+- σ_modelo = RMSE de validación de M-HID: el modelo calibrado se «cree» tanto como se ha validado.
+- 15 muestras para «congelado» (30 s): con ruido de instrumento real, 15 lecturas idénticas son prácticamente imposibles, salvo en el mínimo de escala, que se excluye.
+
+Se revisan cada semestre (documento 8).
+
+## 3.15 Tolerancia a fallos y gestión de errores
+
+*Tabla 54. 3.15 Tolerancia a fallos y gestión de errores. Fuente: elaboración propia a partir del repositorio.*
+
+| Fallo | Detección | Respuesta del sistema | Prueba |
+|---|---|---|---|
+| Mensaje mal formado o tag desconocido | Validación V/Q/K | Se guarda como «rechazado» en el lago y no se procesa; el conector sigue | `test_vqk_*`, `test_lago_*` |
+| Excepción al procesar un mensaje | `try` en el conector | Se registra y se descarta ese mensaje | Diseño |
+| Excepción en el ciclo o en la recomendación | `try` en el bucle o en el hilo | Se registra; el ciclo siguiente continúa | Diseño |
+| Caída del activo | LWT / obsolescencia | Todo BAD, recomendaciones suspendidas, alerta CRÍTICA | E2E-05 |
+| Caída del bróker | Desconexión de paho | Reconexión con espera creciente (1-30 s); sesión persistente | Diseño (paho) |
+| Caída del gemelo | Ausencia del proceso | Al reiniciar: estados retenidos en ≤ 2 s; el histórico persiste en disco | E2E (reinicios) |
+| Comando sin respuesta | Estado «enviado» sin ACK | Se muestra; nada se reintenta automáticamente (decisión de seguridad) | Diseño |
+| Comando inseguro | Enclavamientos del activo | RECHAZADO con motivo | `test_enclavamientos_del_activo` |
+| Calibración que no cumple criterios | Campaña | No se despliega; se mantiene la anterior | Procedimiento (doc. 8) |
+| Reloj desincronizado | Desfase > 2 s | UNCERTAIN | `test_calidad_*` |
+
+## 3.16 Diseño de seguridad (modelo de amenazas simplificado)
+
+*Tabla 55. 3.16 Diseño de seguridad (modelo de amenazas simplificado). Fuente: elaboración propia a partir del repositorio.*
+
+| Activo a proteger | Amenaza | Mitigación implementada | Pendiente (producción) |
+|---|---|---|---|
+| Canal de comandos | Un tercero publica un comando | Solo la cuenta `gemelo` puede publicar en `comandos/solicitud` (ACL); la API exige el rol OPERADOR; enclavamientos en el activo | Segmentación de red OT/IT; firma de comandos |
+| Datos de proceso | Escucha o alteración en tránsito | TLS en 8883 (obligatorio en producción) | Certificados de la PKI corporativa; mTLS |
+| Credenciales | Robo o filtración | Hash Argon2 en el bróker; secretos fuera de Git; permisos 600; tokens por rol | Gestor de secretos; rotación semestral |
+| Confidencialidad entre cuentas | Una cuenta lee lo que no debe | ACL de suscripción, entrega y retenidos (fuga de amqtt corregida) | Repetir `prueba_broker_acl.py` en cada cambio |
+| Disponibilidad | Saturación del bróker | Mínimo privilegio; volumen bajo (13,5 msg/s) | Límites de tasa; Mosquitto/EMQX |
+| Trazabilidad | Negación de una acción | Auditoría con usuario, hora y respuesta del activo | Registro inmutable centralizado |
+
+Referencia de buenas prácticas: familia IEC 62443 (vista en la asignatura). **No** afirmamos conformidad con ella.
+
+## 3.17 Configuración y entornos
+
+*Tabla 56. 3.17 Configuración y entornos. Fuente: elaboración propia a partir del repositorio.*
+
+| Variable | Valor por defecto | Efecto |
+|---|---|---|
+| `AQUATWIN_ENTORNO` | `desarrollo` | `produccion`: TLS obligatorio y lectura de la API con token |
+| `AQUATWIN_VIVO` | `0` | `1`: arranca el conector y el ciclo del gemelo con la API |
+| `MQTT_HOST`, `MQTT_PORT`, `MQTT_TLS`, `MQTT_CA` | `127.0.0.1`, 1883/8883, 0/1 | Conexión al bróker |
+| `MQTT_BIND`, `MQTT_PORT_TLS` | `127.0.0.1`, 8883 | Escucha del bróker |
+| `PORT`, `PORT_ACTIVO` | 8765, 8766 | Puertos HTTP |
+| `AQUATWIN_SECRETOS`, `AQUATWIN_LAGO` | `config/secretos`, `data/lake` | Rutas de secretos y datos |
+| `AQUABOT_LLM` | `0` | `1`: reformulación opcional con un LLM (cifras verificadas) |
+
+## 3.18 Despliegue físico propuesto para una planta real y relación con los estándares
+
+*Tabla 57. 3.18 Despliegue físico propuesto para una planta real y relación con los estándares. Fuente: elaboración propia a partir del repositorio.*
+
+| Nivel Purdue / ISA-95 | Elemento en una planta real | En el prototipo |
+|---|---|---|
+| 0 Proceso | Bombas, válvulas, toboganes, vaso | Física en EPANET con la verdad oculta |
+| 1 Instrumentación y control | Transmisores 4-20 mA, contactores, relés de protección | Instrumentos simulados (ruido, fallos) |
+| 2 Supervisión | PLC de la sala de bombas + pasarela OPC UA → MQTT | `simulador/servicio.py` (publica y ejecuta con enclavamientos) |
+| 3 Operaciones | Bróker en la DMZ industrial + gemelo | `broker/` + gemelo (`api`, `live`) |
+| 4 Empresa | Dirección, mantenimiento (GMAO), informes | Dashboard, informes, economía |
+
+**Relación con ISO 23247-1** (marco de gemelo digital para fabricación, citado en la guía docente), por analogía de entidades:
+
+- elementos observables → la zona de toboganes;
+- entidad de comunicación con dispositivos (recogida de datos y control de dispositivos) → activo, bróker y conector;
+- entidad núcleo del gemelo (sincronización, modelado, analítica) → lago, M-HID, M-DIAG, M-DEC;
+- entidad de usuario → dashboard, AquaBot y API con roles.
+
+**RAMI 4.0 / AAS:** la maqueta (`estructura.yaml`) contiene la información típica de los submodelos de una *Asset Administration Shell*: placa de características (fabricante, modelo, nº de serie), datos técnicos (curva, rango) y datos operativos (tags). Exportarla al formato AAS sería el paso natural para interoperar en un espacio de datos industrial (evolución propuesta, **no implementada**).
+
+## 3.19 Riesgos técnicos y mitigación
+
+*Tabla 58. 3.19 Riesgos técnicos y mitigación. Fuente: elaboración propia a partir del repositorio.*
 
 | Riesgo | Mitigación |
 |---|---|
@@ -954,7 +1095,7 @@ Una ficha por sistema externo. La estructura de cada ficha es nuestra: el anexo 
 
 ## 4.1 Ficha IF-E1 · Activo (zona de toboganes) ↔ gemelo
 
-*Tabla 53. 4.1 Ficha IF-E1 · Activo (zona de toboganes) ↔ gemelo. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 59. 4.1 Ficha IF-E1 · Activo (zona de toboganes) ↔ gemelo. Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Valor |
 |---|---|
@@ -974,7 +1115,7 @@ Una ficha por sistema externo. La estructura de cada ficha es nuestra: el anexo 
 {"k": "FT-A", "v": 28.04, "q": "GOOD", "t": "2026-11-30T16:23:22.762Z", "u": "L/s", "seq": 704, "src": "planta-sim-01"}
 ```
 
-*Tabla 54. 4.1.1 Mensaje de medida/estado: estructura V/Q/K con marca temporal. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 60. 4.1.1 Mensaje de medida/estado: estructura V/Q/K con marca temporal. Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Significado | Reglas |
 |---|---|---|
@@ -1008,7 +1149,7 @@ Acciones admitidas: `aplicar_configuracion` y `rearmar` (este exige `confirmado_
 
 ### 4.1.4 Seguridad de la interfaz
 
-*Tabla 55. 4.1.4 Seguridad de la interfaz. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 61. 4.1.4 Seguridad de la interfaz. Fuente: elaboración propia a partir del repositorio.*
 
 | Medida | Implementación | Evidencia |
 |---|---|---|
@@ -1022,7 +1163,7 @@ Acciones admitidas: `aplicar_configuracion` y `rearmar` (este exige `confirmado_
 
 ### 4.1.5 Comportamiento ante desconexión del activo
 
-*Tabla 56. 4.1.5 Comportamiento ante desconexión del activo. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 62. 4.1.5 Comportamiento ante desconexión del activo. Fuente: elaboración propia a partir del repositorio.*
 
 | Situación | Detección | Comportamiento del gemelo | Comportamiento del activo |
 |---|---|---|---|
@@ -1034,7 +1175,7 @@ Evidencia: E2E-05. Detección en 2,1 s; 7 lecturas reenviadas incorporadas al hi
 
 ## 4.2 Calidad del dato evaluada por el gemelo
 
-*Tabla 57. 4.2 Calidad del dato evaluada por el gemelo. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 63. 4.2 Calidad del dato evaluada por el gemelo. Fuente: elaboración propia a partir del repositorio.*
 
 | Regla | Condición | Calidad | Motivo |
 |---|---|---|---|
@@ -1052,7 +1193,7 @@ Solo las señales GOOD entran en el residuo del modelo y en el motor de decisió
 
 ## 4.3 Ficha IF-E2 · Usuarios ↔ gemelo (API HTTP)
 
-*Tabla 58. 4.3 Ficha IF-E2 · Usuarios ↔ gemelo (API HTTP). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 64. 4.3 Ficha IF-E2 · Usuarios ↔ gemelo (API HTTP). Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Valor |
 |---|---|
@@ -1077,7 +1218,7 @@ En el prototipo los tres procesos comparten el reloj de la máquina. En producci
 
 Generado desde `config/catalogo_tags.yaml` (versión 1.0). Raíz de tópicos: `aquapark/galicia/zona-toboganes`. Periodo de publicación: 2.0 s para todas las señales. Obsolescencia: 3 periodos. Nomenclatura ISA-5.1 + identificador del elemento del modelo EPANET. Rangos y precisiones: hipótesis C (clase de instrumento habitual, no ficha de fabricante).
 
-*Tabla 59. Catálogo de tags (generado). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 65. Catálogo de tags (generado). Fuente: elaboración propia a partir del repositorio.*
 
 | Tag | Descripción | Tipo | Unidad | Rango | σ (rel · abs) | Elemento del modelo | Equipo (maqueta) | Tópico |
 |---|---|---|---|---|---|---|---|---|
@@ -1114,7 +1255,7 @@ Generado desde `config/catalogo_tags.yaml` (versión 1.0). Raíz de tópicos: `a
 
 ## 5.1 Ficheros
 
-*Tabla 60. 5.1 Ficheros. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 66. 5.1 Ficheros. Fuente: elaboración propia a partir del repositorio.*
 
 | Fichero | Formato | Contenido |
 |---|---|---|
@@ -1142,7 +1283,7 @@ PARQUE-GAL-01 (parque ficticio; resto = entorno contextual no simulado)
 
 ## 5.3 Vínculo con los tags (ejemplos del `.glb`)
 
-*Tabla 61. 5.3 Vínculo con los tags (ejemplos del .glb). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 67. 5.3 Vínculo con los tags (ejemplos del .glb). Fuente: elaboración propia a partir del repositorio.*
 
 | Nodo | Tipo | Padre | Tags |
 |---|---|---|---|
@@ -1187,7 +1328,7 @@ Cada modelo responde a un servicio del CONOPS. Están **encapsulados** como serv
 
 **Qué datos usamos para validar, sin ambigüedad:**
 
-*Tabla 62. 6.0 Jerarquía de modelos. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 68. 6.0 Jerarquía de modelos. Fuente: elaboración propia a partir del repositorio.*
 
 | Modelo | Datos de calibración | Datos de validación | ¿Reales? |
 |---|---|---|---|
@@ -1199,7 +1340,7 @@ Cada modelo responde a un servicio del CONOPS. Están **encapsulados** como serv
 
 ## 6.1 Ficha M-BOMBA · curva H-Q por semejanza
 
-*Tabla 63. 6.1 Ficha M-BOMBA · curva H-Q por semejanza. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 69. 6.1 Ficha M-BOMBA · curva H-Q por semejanza. Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Contenido |
 |---|---|
@@ -1229,7 +1370,7 @@ Cada modelo responde a un servicio del CONOPS. Están **encapsulados** como serv
 
 ## 6.2 Ficha M-HID · modelo hidráulico de la zona (EPANET 2.2)
 
-*Tabla 64. 6.2 Ficha M-HID · modelo hidráulico de la zona (EPANET 2.2). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 70. 6.2 Ficha M-HID · modelo hidráulico de la zona (EPANET 2.2). Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Contenido |
 |---|---|
@@ -1259,7 +1400,7 @@ Cada modelo responde a un servicio del CONOPS. Están **encapsulados** como serv
 
 ## 6.3 Ficha M-DIAG · detección y diagnóstico en vivo (ligado al AMFE)
 
-*Tabla 65. 6.3 Ficha M-DIAG · detección y diagnóstico en vivo (ligado al AMFE). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 71. 6.3 Ficha M-DIAG · detección y diagnóstico en vivo (ligado al AMFE). Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Contenido |
 |---|---|
@@ -1274,7 +1415,7 @@ Cada modelo responde a un servicio del CONOPS. Están **encapsulados** como serv
 
 ## 6.4 Ficha M1 / M0 / M2 · comparación de detectores (fuera de línea)
 
-*Tabla 66. 6.4 Ficha M1 / M0 / M2 · comparación de detectores (fuera de línea). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 72. 6.4 Ficha M1 / M0 / M2 · comparación de detectores (fuera de línea). Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Contenido |
 |---|---|
@@ -1287,7 +1428,7 @@ Cada modelo responde a un servicio del CONOPS. Están **encapsulados** como serv
 
 ## 6.5 Ficha M-DEC · motor de decisión
 
-*Tabla 67. 6.5 Ficha M-DEC · motor de decisión. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 73. 6.5 Ficha M-DEC · motor de decisión. Fuente: elaboración propia a partir del repositorio.*
 
 | Campo | Contenido |
 |---|---|
@@ -1307,7 +1448,7 @@ Ver el plan de sostenimiento (documento 8, § 8.4): recalibrar M-HID cada tempor
 
 ## 7.1 Repositorio
 
-*Tabla 68. 7.1 Repositorio. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 74. 7.1 Repositorio. Fuente: elaboración propia a partir del repositorio.*
 
 | Carpeta | Contenido |
 |---|---|
@@ -1320,11 +1461,15 @@ Ver el plan de sostenimiento (documento 8, § 8.4): recalibrar M-HID cada tempor
 | `tests/` | Pruebas automáticas (pytest) |
 | `docs/cap7/` | Esta documentación técnica |
 
-**Control de versiones: PENDIENTE.** La rúbrica pide historial significativo desde el inicio. El repositorio **no** tiene commits: el asistente no hace commits sin permiso expreso del equipo. Que el historial no refleje el desarrollo es una limitación real que declaramos en lugar de simularla. Recomendación: inicializar Git ya, con un primer commit del estado actual y commits pequeños a partir de ahí (ver PENDIENTES).
+**Control de versiones:** repositorio Git con historial **desde el 01/12/2026**.
+
+- El primer commit recoge el estado del prototipo tras su desarrollo (26-30/11), que no se había versionado. **No reconstruimos un historial ficticio.**
+- Desde ese commit, cada corrección va en un commit propio con su motivo.
+- Integración continua en `.github/workflows/ci.yml`: pruebas, sistema completo + E2E + seguridad del bróker, e imagen Docker, en un *runner* Linux en cada push.
 
 ## 7.2 Entornos
 
-*Tabla 69. 7.2 Entornos. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 75. 7.2 Entornos. Fuente: elaboración propia a partir del repositorio.*
 
 | | Desarrollo | Producción |
 |---|---|---|
@@ -1340,17 +1485,32 @@ Una imagen (`Dockerfile`, Python 3.11-slim, usuario sin privilegios) y tres serv
 
 ```bash
 docker compose build
-docker compose run --rm gemelo python scripts/configurar_credenciales.py --tls   # solo la primera vez
 docker compose up -d
 docker compose ps
 docker compose down          # parada (los volúmenes se conservan)
 ```
 
-**Estado de verificación:** en la máquina de desarrollo no hay Docker instalado, así que **la imagen y el compose no se han construido ni probado**. Lo declaramos en la matriz de verificación. El despliegue que sí está probado es el de los scripts sin contenedores (§ 7.4), que ejecutan exactamente los mismos procesos.
+**Estado de verificación (01/12/2026, `docs/evidencias/docker_linux.txt`):** probado con Docker Desktop en contenedores **Linux ARM64**:
+
+- la imagen se construye;
+- **105 pruebas pasan dentro del contenedor** con un usuario sin privilegios (3 ejecuciones seguidas);
+- `docker compose up -d` deja el bróker sano, el activo en línea y el gemelo conectado;
+- **la prueba de seguridad (7/7) y la E2E (7/7) pasan contra los contenedores**;
+- con la superposición de producción, el MQTT va cifrado entre contenedores, la API exige token para leer (401 sin él) y no se exponen ni 1883 ni el panel del activo.
+
+Llevarlo a Linux destapó cinco problemas reales, todos corregidos:
+
+1. WNTR no tiene rueda para ARM64.
+2. Tampoco trae la biblioteca EPANET para ARM64: la compilamos desde el código oficial con SHA-256 fijado.
+3. EPANET escribe temporales en el directorio de trabajo.
+4. Había una **carrera entre hilos** en EPANET que podía abortar el gemelo (1 de 3 ejecuciones sin cerrojo).
+5. El procedimiento de credenciales tenía un círculo vicioso con el bróker.
+
+Es la misma máquina física: la prueba en otro ordenador sigue pendiente (§ 7.5).
 
 ## 7.4 Procedimientos (probados en la máquina de desarrollo)
 
-*Tabla 70. 7.4 Procedimientos (probados en la máquina de desarrollo). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 76. 7.4 Procedimientos (probados en la máquina de desarrollo). Fuente: elaboración propia a partir del repositorio.*
 
 | Procedimiento | Orden | Qué hace | Verificado |
 |---|---|---|---|
@@ -1376,7 +1536,7 @@ Los secretos (`config/secretos/`) no van en la copia general: se guardan aparte 
 
 ## 8.1 Estrategia
 
-*Tabla 71. 8.1 Estrategia. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 77. 8.1 Estrategia. Fuente: elaboración propia a partir del repositorio.*
 
 | Nivel | Qué se comprueba | Cómo | Dónde |
 |---|---|---|---|
@@ -1393,13 +1553,13 @@ La matriz completa (método, lugar, criterio, evidencias y resultado de los 32 r
 
 ## 8.3 Requisitos no cumplidos o no verificados: análisis y acciones
 
-*Tabla 72. 8.3 Requisitos no cumplidos o no verificados: análisis y acciones. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 78. 8.3 Requisitos no cumplidos o no verificados: análisis y acciones. Fuente: elaboración propia a partir del repositorio.*
 
 | Requisito | Situación | Causa | Acción propuesta | Responsable | Plazo |
 |---|---|---|---|---|---|
 | REQ-32 Despliegue en otra máquina | NO VERIFICADO | Solo hemos tenido una máquina. El despliegue limpio en otra carpeta funciona, pero no descarta diferencias de sistema operativo | Clonar en el portátil del otro integrante (o en Linux/Windows), seguir `QUICKSTART.md` y registrar el resultado | [Integrante 2] | Antes de la defensa |
-| (A7) Contenedores | Escritos, **no construidos** | Sin Docker en la máquina de desarrollo | `docker compose build && docker compose up -d` en una máquina con Docker; registrar el resultado | [Integrante 1] | Antes de la defensa |
-| (A7) Historial de versiones | Sin historial | El asistente no hace commits sin autorización | Inicializar Git y subir al repositorio del curso; no reescribir un historial ficticio | Equipo | Inmediato |
+| (A7) Contenedores | **Probados** en Linux ARM64 (01/12/2026) | — | Repetir en la CI de GitHub (x86-64) al subir el repositorio | [Integrante 1] | Al subir |
+| (A7) Historial de versiones | Desde el 01/12/2026 (antes, sin versionar) | El desarrollo inicial no se versionó | Mantener commits pequeños; no reescribir un historial ficticio | Equipo | Continuo |
 | REQ-06 Validación de M-HID | CUMPLE, pero frente al **simulador** | No hay instalación real | Si se consiguen datos de una instalación real: repetir la campaña (`campana_calibracion.py` admite cualquier fuente que publique el mismo catálogo) | — | Fuera del alcance académico |
 | Contraste del CONOPS | Pendiente | Requiere a una persona ajena | Entrevista breve (plantilla en CONOPS § 1.10) | Equipo | Antes de la entrega |
 
@@ -1407,7 +1567,7 @@ La matriz completa (método, lugar, criterio, evidencias y resultado de los 32 r
 
 ### Usuarios y roles
 
-*Tabla 73. Usuarios y roles. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 79. Usuarios y roles. Fuente: elaboración propia a partir del repositorio.*
 
 | Rol (sistema) | Persona tipo | Puede | Responsable de |
 |---|---|---|---|
@@ -1418,7 +1578,7 @@ La matriz completa (método, lugar, criterio, evidencias y resultado de los 32 r
 
 ### Periodicidades concretas
 
-*Tabla 74. Periodicidades concretas. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 80. Periodicidades concretas. Fuente: elaboración propia a partir del repositorio.*
 
 | Tarea | Periodicidad | Responsable | Procedimiento / criterio |
 |---|---|---|---|
@@ -1459,20 +1619,20 @@ Resumen de la última ejecución en `docs/INFORME_PRUEBAS.md` y evidencias en `d
 
 # Matriz de verificación (generada)
 
-Última generación: 30/11/2026 16:50 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **31 cumplen · 0 no cumplen · 1 sin verificar** de 32.
+Última generación: 01/12/2026 11:40 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **31 cumplen · 0 no cumplen · 1 sin verificar** de 32.
 
-*Tabla 75. Matriz de verificación (generada). Fuente: elaboración propia a partir del repositorio.*
+*Tabla 81. Matriz de verificación (generada). Fuente: elaboración propia a partir del repositorio.*
 
 | Requisito | Prio. | Método | Lugar | Criterio | Evidencias [resultado] | Resultado |
 |---|---|---|---|---|---|---|
-| REQ-01 | I | Prueba de extremo a extremo | pytest local (macOS, Python 3.11); sistema desplegado en local (bróker + activo + gemelo) | Mensajes perdidos por secuencia = 0 en operación normal; 27 tags presentes en /api/vivo/estado | E2E-01 [PASA]<br>test_vqk_rechaza_mensajes_mal_formados [PASA] | **CUMPLE** |
+| REQ-01 | I | Prueba de extremo a extremo | inspección de la evidencia registrada; pytest local (macOS, Python 3.11); sistema desplegado en local (bróker + activo + gemelo) | Mensajes perdidos por secuencia = 0 en operación normal; 27 tags presentes en /api/vivo/estado | E2E-01 [PASA]<br>test_vqk_rechaza_mensajes_mal_formados [PASA]<br>docs/evidencias/estabilidad.json [EVIDENCIA] | **CUMPLE** |
 | REQ-02 | I | Prueba automática | pytest local (macOS, Python 3.11) | Mensaje mal formado -> rechazado y registrado en el lago; el resto se procesa | test_vqk_rechaza_mensajes_mal_formados [PASA]<br>test_lago_guarda_en_bruto_antes_de_procesar_incluso_rechazados [PASA] | **CUMPLE** |
 | REQ-03 | I | Prueba automática | pytest local (macOS, Python 3.11) | Cada regla produce la calidad y el motivo indicados | test_calidad_fuera_de_rango_y_dato_obsoleto [PASA]<br>test_sensor_congelado_se_detecta_por_calidad [PASA]<br>test_activo_desconectado_marca_todo_bad_y_suspende_diagnostico [PASA] | **CUMPLE** |
 | REQ-04 | I | Prueba de extremo a extremo | pytest local (macOS, Python 3.11); sistema desplegado en local (bróker + activo + gemelo) | Suscripción SSE con foto cada 1 s; edad mostrada < 5 s con el activo en línea | E2E-01 [PASA]<br>test_frontend_y_figuras_servidos [PASA] | **CUMPLE** |
 | REQ-05 | I | Prueba automática | pytest local (macOS, Python 3.11) | 28/25/50 L/s ±5 %; continuidad < 0,01 L/s | test_caso_base_entrega_caudal_de_diseno [PASA]<br>test_continuidad_y_ecuacion_de_energia [PASA]<br>test_inp_base_se_abre_y_ejecuta_sin_errores [PASA] | **CUMPLE** |
 | REQ-06 | I | Análisis | pytest local (macOS, Python 3.11) | RMSE validación: caudal tobogán ≤ 1,0 L/s; total ≤ 2,0 L/s; presión ≤ 0,5 m; potencia ≤ 1,0 kW | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente [PASA] | **CUMPLE** |
 | REQ-07 | I | Análisis | pytest local (macOS, Python 3.11) | Error máximo ≤ 5 % de H en los 9 puntos del rodete de validación | test_m_bomba_validada_con_datos_reales_de_catalogo [PASA]<br>test_curva_lowara_extraida_coincide_con_lecturas_de_la_grafica [PASA] | **CUMPLE** |
-| REQ-08 | I | Prueba automática | pytest local (macOS, Python 3.11); sistema desplegado en local (bróker + activo + gemelo) | 0 ciclos con diagnóstico anómalo en 40 ciclos (prueba) y en 60 s con el sistema desplegado | test_operacion_normal_sin_falsas_alarmas [PASA]<br>E2E-01 [PASA] | **CUMPLE** |
+| REQ-08 | I | Prueba automática | inspección de la evidencia registrada; pytest local (macOS, Python 3.11); sistema desplegado en local (bróker + activo + gemelo) | 0 ciclos con diagnóstico anómalo en 40 ciclos (prueba), en 60 s (E2E) y en 10 min de operación continua (estabilidad) | test_operacion_normal_sin_falsas_alarmas [PASA]<br>E2E-01 [PASA]<br>docs/evidencias/estabilidad.json [EVIDENCIA] | **CUMPLE** |
 | REQ-09 | I | Prueba automática | pytest local (macOS, Python 3.11); sistema desplegado en local (bróker + activo + gemelo) | Diagnóstico «fuga_ramal_A» en < 60 s; error de la estimación del caudal de fuga < 25 % | test_fuga_ramal_A_se_diagnostica_y_se_estima [PASA]<br>E2E-03 [PASA] | **CUMPLE** |
 | REQ-10 | I | Prueba automática | pytest local (macOS, Python 3.11); sistema desplegado en local (bróker + activo + gemelo) | Motivo «posible_congelado» y alerta sensor_<tag> activas | test_sensor_congelado_se_detecta_por_calidad [PASA]<br>test_sensor_congelado_se_detecta [PASA]<br>E2E-04 [PASA] | **CUMPLE** |
 | REQ-11 | I | Análisis | pytest local (macOS, Python 3.11) | F1(M1) > F1(M0); sin fuga de información entre entrenamiento y prueba | test_ia_metricas_calculadas_y_m1_supera_a_m0 [PASA]<br>test_ia_division_por_episodio_sin_fuga_de_informacion [PASA] | **CUMPLE** |
@@ -1493,15 +1653,15 @@ Resumen de la última ejecución en `docs/INFORME_PRUEBAS.md` y evidencias en `d
 | REQ-26 | I | Prueba automática | pytest local (macOS, Python 3.11) | Parámetro sin fuente -> error | test_todos_los_parametros_tienen_procedencia_y_fuente_registrada [PASA]<br>test_parametro_sin_fuente_bloquea [PASA]<br>test_hipotesis_no_puede_ser_clase_A [PASA] | **CUMPLE** |
 | REQ-27 | I | Inspección | pytest local (macOS, Python 3.11) | Ningún módulo del gemelo referencia el fichero de verdad oculta | test_gemelo_no_lee_la_verdad_oculta_del_activo [PASA] | **CUMPLE** |
 | REQ-28 | D | Prueba automática | pytest local (macOS, Python 3.11) | Todos los tramos del modelo y todos los instrumentos están en el .glb con sus tags | test_maqueta_glb_ids_y_tags_coinciden [PASA]<br>test_ids_de_red_coinciden_con_el_inp [PASA] | **CUMPLE** |
-| REQ-29 | I | Inspección | inspección de la evidencia registrada; sistema desplegado en local (bróker + activo + gemelo) | Tres servicios en marcha y /api/health con gemelo_vivo.activo = online | E2E-01 [PASA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA] | **CUMPLE** |
+| REQ-29 | I | Inspección | inspección de la evidencia registrada; sistema desplegado en local (bróker + activo + gemelo) | Tres servicios en marcha y /api/health con gemelo_vivo.activo = online | E2E-01 [PASA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-30 | I | Inspección | inspección de la evidencia registrada | Copia con SHA-256 verificada y restauración con el mismo número de lecturas | docs/evidencias/copia_restauracion.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-31 | D | Inspección | pytest local (macOS, Python 3.11) | scripts/campana_calibracion.py genera model/calibracion_activo.yaml y /api/vivo/calibracion/recargar lo aplica | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente [PASA] | **CUMPLE** |
-| REQ-32 | D | Inspección | requiere otra máquina (acción de las personas) | Clonado limpio + arranque + pruebas en otra máquina | PENDIENTE-OTRA-MAQUINA [NO VERIFICADO] | **NO VERIFICADO** |
+| REQ-32 | D | Inspección | inspección de la evidencia registrada; requiere otra máquina (acción de las personas) | Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio) | docs/evidencias/docker_linux.txt [EVIDENCIA]<br>PENDIENTE-OTRA-MAQUINA [NO VERIFICADO] | **NO VERIFICADO** |
 
 
 # 9. Glosario
 
-*Tabla 76. 9. Glosario. Fuente: elaboración propia a partir del repositorio.*
+*Tabla 82. 9. Glosario. Fuente: elaboración propia a partir del repositorio.*
 
 | Término | Definición en este proyecto |
 |---|---|

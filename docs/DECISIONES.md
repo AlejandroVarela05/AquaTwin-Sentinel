@@ -78,3 +78,12 @@ Decisiones tomadas el 30/11/2026 al contrastar la entrega con la **rúbrica ofic
 
 ## D-23 · Requisitos y matrices generados desde una sola fuente
 - `docs/cap7/requisitos.yaml` → fichas, trazabilidad y matriz de verificación con los resultados reales de pytest y de la E2E. Una prueba impide referencias a pruebas inexistentes. Así la documentación no puede contradecir a las pruebas.
+
+## D-24 · EPANET se ejecuta de uno en uno (cerrojo global)
+- El toolkit EPANET 2.2 vía WNTR usa la API heredada (un proyecto global). En el gemelo coinciden el ciclo, la recomendación y la API. Serializamos `runner.run` (≈ 10 ms por cálculo: sin impacto práctico). **Rechazada:** un proceso por cálculo (más robusto pero 10-50 veces más lento).
+
+## D-25 · Repositorio sin documentos de terceros
+- Catálogos, normas y material docente no se redistribuyen en Git. Se conservan sus fichas (`*.meta.json`: URL, fecha, SHA-256) y el script para descargarlos de nuevo. Las cifras extraídas (CSV con página) sí se versionan.
+
+## D-26 · Integración continua como prueba en «otra máquina»
+- `.github/workflows/ci.yml` ejecuta en un *runner* Linux x86-64: pruebas, sistema completo + E2E + ACL, e imagen Docker. Al subir el repositorio, cada push deja evidencia de despliegue en una máquina distinta (REQ-32).

@@ -35,7 +35,7 @@ requisitos:
   - {id: REQ-01, cap: CAP-01, comp: [ACT, BRK, CON], prio: I, metodo: E,
      texto: "El activo publica todas las señales del catálogo con un periodo de 2 s y el gemelo las recibe de forma automática por MQTT.",
      criterio: "Mensajes perdidos por secuencia = 0 en operación normal; 27 tags presentes en /api/vivo/estado",
-     pruebas: ["E2E-01", "test_vqk_rechaza_mensajes_mal_formados"]}
+     pruebas: ["E2E-01", "test_vqk_rechaza_mensajes_mal_formados", "docs/evidencias/estabilidad.json"]}
   - {id: REQ-02, cap: CAP-01, comp: [CON, CAL], prio: I, metodo: P,
      texto: "Cada lectura llega con estructura V/Q/K y marca temporal UTC ISO 8601 de origen; los mensajes que no la cumplen se rechazan sin detener el conector.",
      criterio: "Mensaje mal formado -> rechazado y registrado en el lago; el resto se procesa",
@@ -62,8 +62,8 @@ requisitos:
      pruebas: ["test_m_bomba_validada_con_datos_reales_de_catalogo", "test_curva_lowara_extraida_coincide_con_lecturas_de_la_grafica"]}
   - {id: REQ-08, cap: CAP-02, comp: [DIA], prio: I, metodo: P,
      texto: "En operación normal el gemelo no genera alarmas de diagnóstico.",
-     criterio: "0 ciclos con diagnóstico anómalo en 40 ciclos (prueba) y en 60 s con el sistema desplegado",
-     pruebas: ["test_operacion_normal_sin_falsas_alarmas", "E2E-01"]}
+     criterio: "0 ciclos con diagnóstico anómalo en 40 ciclos (prueba), en 60 s (E2E) y en 10 min de operación continua (estabilidad)",
+     pruebas: ["test_operacion_normal_sin_falsas_alarmas", "E2E-01", "docs/evidencias/estabilidad.json"]}
   - {id: REQ-09, cap: CAP-02, comp: [DIA, HID], prio: I, metodo: P,
      texto: "Una fuga en el ramal A se diagnostica como tal y el gemelo estima su caudal, que ningún sensor mide.",
      criterio: "Diagnóstico «fuga_ramal_A» en < 60 s; error de la estimación del caudal de fuga < 25 %",

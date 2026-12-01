@@ -55,10 +55,15 @@ def esperar(cond, timeout=60.0, paso=1.0):
 
 
 def base():
+    """Estado de partida limpio: sin corte, sin fallos, configuración normal y gemelo estabilizado (o la prueba se detiene)."""
+    req(ACTIVO, "POST", "/api/fallos", {"tipo": "corte_comunicaciones", "activo": False})
     req(ACTIVO, "POST", "/api/fallos", {"tipo": "reparar_todo"})
     from aquatwin.network import default_tcv_settings
     req(GEMELO, "POST", "/api/vivo/comandos", {**NORMAL, "tcv_K": default_tcv_settings()}, secreto("API_TOKEN_OPERADOR"))
-    t, _ = esperar(lambda d: d["diagnostico"].get("estado") == "normal" and not d["alertas_activas"], 60)
+    t, d = esperar(lambda d: d["activo"]["estado"] == "online" and d["diagnostico"].get("estado") == "normal"
+                   and not d["alertas_activas"], 120)
+    if t is None:
+        raise RuntimeError(f"El gemelo no llega al estado normal de partida: {d['diagnostico']} {d['alertas_activas']}")
     time.sleep(4)
     return t
 

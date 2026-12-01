@@ -40,3 +40,14 @@ Los resultados anteriores a cada corrección se sobrescribieron durante el desar
 | 27 | Prueba E2E | 1.ª ejecución: E2E-04 «falló» porque la prueba leía el estado antes de que el ciclo creara la alerta. 2.ª: E2E-03 «falló» porque `bool(0.0)` es falso (tiempo 0 s). Ambos eran errores de la prueba, no del gemelo | Prueba corregida; 7/7 |
 | 28 | Capturas en vivo | La recomendación usaba punto decimal; el punto de trabajo de P1 durante la fuga era el esperado sin fuga | Coma decimal; punto con la fuga estimada |
 | 29 | Despliegue limpio (otra carpeta, entorno nuevo) | 101 pruebas, arranque, copia y restauración correctos | Falta otra máquina física y Docker |
+
+## Revisión completa del 01/12/2026
+
+| Paso | Qué hicimos | Resultado / incidencia | Acción |
+|---|---|---|---|
+| 30 | Inicializar Git (repositorio vacío creado el 26/11) | No había historial | Primer commit con el estado actual; commits por cambio desde entonces. Documentos de terceros fuera de Git (fichas con URL y SHA-256) |
+| 31 | Regenerar todo desde cero (`run_validation.py`) | Fallaba: un `import subprocess` local añadido el 30/11 ocultaba el global | Corregido; exit 0; cifras idénticas a las anteriores |
+| 32 | Revisión de la lógica del gemelo en vivo | Falso «congelado» en el mínimo de escala; recomendación aplicada que se re-proponía | Corregidos con pruebas que fallan sin la corrección |
+| 33 | Docker en Linux ARM64 | Sin rueda de WNTR (falta g++); sin biblioteca EPANET para ARM64; EPANET escribe temporales en el directorio de trabajo; el bróker no arrancaba sin credenciales y el procedimiento para crearlas dependía del bróker | Compilación de EPANET 2.2 (SHA-256 fijado), permisos y generación automática de credenciales |
+| 34 | Pruebas en el contenedor | Abortos intermitentes (exit 134) en EPANET desde el hilo de recomendación | Cerrojo global de EPANET; sin él, 1 de 3 ejecuciones abortaba; con él, 3 de 3 bien |
+| 35 | Revisión visual de la presentación con PowerPoint | La automatización quedó esperando un permiso de macOS (no lo concedemos por el usuario) | Comprobación programática de límites y desbordamientos; 3 etiquetas acortadas |

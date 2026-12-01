@@ -1,0 +1,12 @@
+{
+ "minutos": 10.0,
+ "muestras": 296,
+ "muestras_con_alarma": 0,
+ "estados_diagnostico": {
+  "normal": 296
+ },
+ "alertas_vistas": [],
+ "edad_max_dato_s": 2.0,
+ "mensajes_perdidos": 0,
+ "ok": true
+}

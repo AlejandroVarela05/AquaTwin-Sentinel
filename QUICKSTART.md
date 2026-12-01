@@ -11,7 +11,7 @@ Probado en macOS 27 (Apple Silicon) con Python 3.11.5 y en contenedores **Linux 
    ```
    (En Windows: `.venv\Scripts\python` en lugar de `.venv/bin/python`.)
 2. **Regenerar todo desde las simulaciones** (~3 min): `.venv/bin/python scripts/run_validation.py`
-3. **Pruebas:** `.venv/bin/python -m pytest` → 101 pasadas.
+3. **Pruebas:** `.venv/bin/python -m pytest` → 105 pasadas.
 4. **Gemelo en vivo (sistema completo):** `./scripts/arrancar_todo.sh` (genera las credenciales la primera vez). Gemelo: http://127.0.0.1:8765, pestaña «0 · En vivo». Panel del activo simulado: http://127.0.0.1:8766. Maqueta: http://127.0.0.1:8765/maqueta.html. Token del operador: `config/secretos/credenciales.env` (`API_TOKEN_OPERADOR`). Parada: `./scripts/parar_todo.sh`. Solo análisis (sin MQTT): `./scripts/run_local.sh`.
    - Prueba de extremo a extremo: `.venv/bin/python scripts/prueba_extremo_a_extremo.py` (~8 min).
    - Recalibración: `.venv/bin/python scripts/campana_calibracion.py` (~5 min).

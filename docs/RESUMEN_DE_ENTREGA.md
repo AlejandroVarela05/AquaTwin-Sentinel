@@ -1,4 +1,4 @@
-# Resumen de entrega (actualizado el 30/11/2026, tras la rúbrica oficial)
+# Resumen de entrega (actualizado el 01/12/2026)
 
 ## Qué se ha construido realmente
 - **Gemelo en vivo:**
@@ -22,7 +22,7 @@
 - **Presentación de 15 minutos** con demo en vivo de extremo a extremo y anexo oculto; guion y demo.
 
 ## Pruebas pasadas
-- **101/101 pytest**.
+- **105/105 pytest** (macOS y dentro del contenedor Linux).
 - **E2E 7/7** con el sistema desplegado.
 - **Prueba del bróker 7/7**.
 - Despliegue limpio: 101 pruebas, arranque, copia y restauración.
@@ -31,7 +31,7 @@
 ## Comandos
 ```bash
 ./scripts/arrancar_todo.sh                         # bróker + activo (8766) + gemelo (8765)
-.venv/bin/python -m pytest                         # 101 pruebas
+.venv/bin/python -m pytest                         # 105 pruebas
 .venv/bin/python scripts/prueba_extremo_a_extremo.py
 .venv/bin/python scripts/campana_calibracion.py    # recalibración
 ./scripts/parar_todo.sh
