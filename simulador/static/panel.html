@@ -3,12 +3,16 @@
 <style>
 body{font:14px/1.4 system-ui,sans-serif;margin:0;background:#f4f1ea;color:#222}
 header{background:#5b3a1e;color:#fff;padding:10px 16px}header b{font-size:16px}
-main{display:grid;grid-template-columns:340px 1fr;gap:16px;padding:16px}
+main{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:16px;padding:16px}
 section{background:#fff;border:1px solid #d8d0c0;border-radius:6px;padding:12px}
 h2{font-size:14px;margin:0 0 8px}button{margin:3px 0;padding:6px 10px;width:100%;text-align:left;border:1px solid #b9a27f;background:#fbf7ef;border-radius:4px;cursor:pointer}
 button:hover{background:#f1e6cf}button.reset{background:#e7f3e7;border-color:#7aa57a}
 pre{font:12px/1.35 ui-monospace,monospace;white-space:pre-wrap;margin:0}
 .aviso{font-size:12px;color:#7a5a2a;margin-top:6px}
+.fila{display:flex;justify-content:space-between;align-items:center;padding:7px 4px;border-bottom:1px solid #eee3cf;font-size:15px}
+.ok{background:#2e7d32}.bad{background:#c62828}.off{background:#78909c}.warn{background:#b26a00}
+.chip{color:#fff;border-radius:4px;padding:2px 8px;font-weight:700;font-size:13px}
+.grupo{font-weight:700;margin:12px 0 4px;color:#5b3a1e}
 label{font-size:12px}select,input{font-size:12px}
 </style></head><body>
 <header><b>ACTIVO SIMULADO</b> · zona de toboganes · panel local del activo (no es el gemelo) · datos sintéticos</header>
@@ -27,12 +31,27 @@ label{font-size:12px}select,input{font-size:12px}
 <button class="reset" onclick="f({tipo:'reparar_todo'})">Reparar todo (estado inicial)</button>
 <p class="aviso">Este panel representa el cuadro local de la instalación. El gemelo solo recibe lo que el activo publica por MQTT.</p>
 </section>
-<section><h2>Estado del activo (verdad del simulador)</h2><pre id="st">cargando…</pre></section>
+<section><h2>Estado de la planta (verdad del simulador)</h2><div id="resumen">cargando…</div>
+<details><summary class="aviso">Ver todos los datos (JSON)</summary><pre id="st"></pre></details></section>
 </main>
 <script>
 const TAGS=["FT-TOT","FT-A","FT-B","FT-C","PT-HDR","PT-A","PT-B","PT-C","PT-ASP","JT-P1","JT-P2","AT-CL"];
 TAGS.forEach(t=>{const o=document.createElement('option');o.textContent=t;tag.appendChild(o)});
-async function f(body){const r=await fetch('/api/fallos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});st.textContent=JSON.stringify(await r.json(),null,1);setTimeout(load,300)}
-async function load(){try{const r=await fetch('/api/estado');st.textContent=JSON.stringify(await r.json(),null,1)}catch(e){st.textContent='sin conexión con el activo'}}
+async function f(body){await fetch('/api/fallos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});setTimeout(load,300)}
+const chip=(t,c)=>`<span class="chip ${c}">${t}</span>`;
+const fila=(a,b)=>`<div class="fila"><span>${a}</span><span>${b}</span></div>`;
+function resumen(d){const v=d.verdad_fisica||{};let h='<div class="grupo">Bombas</div>';
+ for(const p of ['P1','P2']){h+=fila(p,d.disparo[p]?chip('PROTECCIÓN DISPARADA','bad'):(d.bombas_mando[p]?chip('EN MARCHA','ok'):chip('PARADA','off')))}
+ h+='<div class="grupo">Toboganes (caudal real)</div>';
+ for(const s of ['TBG-A','TBG-B','TBG-C']){const q=v['Q_'+s]??0;h+=fila(s,`${q.toFixed(1)} L/s &nbsp; ${d.toboganes_abiertos[s]?chip('ABIERTO','ok'):chip('CERRADO','off')}`)}
+ h+='<div class="grupo">Comunicaciones con el gemelo</div>';
+ h+=fila('Red',d.corte_comunicaciones?chip('CORTADA','bad'):(d.conectado_broker?chip('CONECTADA','ok'):chip('SIN BRÓKER','warn')));
+ if(d.mensajes_en_buffer)h+=fila('Lecturas guardadas para reenviar',d.mensajes_en_buffer);
+ const fallos=[];if(d.fuga_cm2>0)fallos.push(`fuga ${d.fuga_cm2} cm² en ramal A`);if(d.desgaste_P1<1)fallos.push('desgaste P1');
+ if(d.dosificadora_parada)fallos.push('dosificadora parada');for(const t in d.fallos_sensor)fallos.push(`sensor ${t} ${d.fallos_sensor[t].modo}`);
+ h+='<div class="grupo">Fallos provocados</div>'+fila('Activos',fallos.length?chip(fallos.join(' · '),'warn'):chip('NINGUNO','ok'));
+ return h}
+async function load(){try{const r=await fetch('/api/estado');const d=await r.json();resumen_el.innerHTML=resumen(d);st.textContent=JSON.stringify(d,null,1)}catch(e){resumen_el.textContent='sin conexión con el activo'}}
+const resumen_el=document.getElementById('resumen');
 load();setInterval(load,2000);
 </script></body></html>

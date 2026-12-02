@@ -19,3 +19,5 @@ data/raw/web/*.txt
 research/_textos_fuentes_docentes/
 reports/*.html
 results/analisis/_work/
+presentation/demo/*.webm
+presentation/demo/_raw/

@@ -330,6 +330,17 @@ for k, (n, t) in enumerate(dem):
 fuente(s, "Guion: presentation/DEMO_EN_DIRECTO.md · si falla algo: capturas reales en assets/capturas.", oscuro=True)
 notas(s, "Ambos", "Hacemos la demo siguiendo los cuatro pasos de la diapositiva (DEMO_EN_DIRECTO.md). Duración: 1 minuto y 45 segundos.")
 
+# 13 bis · demo grabada (plan B, OCULTA: solo se muestra si la demo en directo falla) -------------------------
+VIDEO = ROOT / "presentation" / "demo" / "demo_aquatwin.mp4"
+indice_demo_grabada = None
+if VIDEO.exists():
+    s = nueva(DEEP)
+    titulo(s, "Demo grabada (plan B)", "Grabación real del sistema: solo si la demo en directo falla", oscuro=True)
+    poster = ROOT / "presentation" / "demo" / "control_paso_3.png"
+    s.shapes.add_movie(str(VIDEO), Inches(1.67), Inches(1.7), Inches(10.0), Inches(5.625), poster_frame_image=str(poster) if poster.exists() else None, mime_type="video/mp4")
+    notas(s, "Ambos", "Plan B: reproducir el vídeo (61 s) y leer presentation/LOCUCION_DEMO.md siguiendo los subtítulos.")
+    indice_demo_grabada = len(prs.slides) - 1
+
 # 14 · robusto -------------------------------------------------------------------------------------------
 s = nueva()
 c5 = E2E["E2E-05_corte"]
@@ -479,7 +490,10 @@ notas(s, "Ambos", "Mapa del repositorio por si piden ver algo concreto.")
 
 for sl in list(prs.slides)[anexo_inicio:]:
     sl._element.set("show", "0")
+if indice_demo_grabada is not None:
+    list(prs.slides)[indice_demo_grabada]._element.set("show", "0")
 
 out = ROOT / "presentation" / "AquaTwin_Presentacion.pptx"
 prs.save(out)
-print("guardado", out, len(prs.slides), "diapositivas;", anexo_inicio, "en la exposición y", len(prs.slides) - anexo_inicio, "ocultas de anexo")
+ocultas = sum(1 for sl in prs.slides if sl._element.get("show") == "0")
+print("guardado", out, len(prs.slides), "diapositivas;", len(prs.slides) - ocultas, "en la exposición y", ocultas, "ocultas (demo grabada + anexo)")

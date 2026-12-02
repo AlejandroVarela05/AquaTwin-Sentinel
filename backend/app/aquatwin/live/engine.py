@@ -149,8 +149,8 @@ class GemeloVivo:
             last = self.ultimo_seq.get(src)
             if last is not None and m["seq"] > last + 1 and not retrasado and not retenido:
                 self.perdidos += m["seq"] - last - 1
-            if not retrasado and not retenido:  # los retenidos llegan fuera de orden al suscribirse
-                self.ultimo_seq[src] = max(m["seq"], last or 0)
+            if not retenido:  # los retenidos llegan fuera de orden al suscribirse; los reenviados tras un corte SÍ cuentan
+                self.ultimo_seq[src] = max(m["seq"], last or 0)  # (llegaron tarde, pero no se perdieron)
             prev = self.actual.get(m["k"])
             # un transmisor en su mínimo de escala (tobogán cerrado, bomba parada) repite 0 legítimamente: no es «congelado»
             en_minimo = m["v"] is not None and float(m["v"]) <= tag["rango"][0]

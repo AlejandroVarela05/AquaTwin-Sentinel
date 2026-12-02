@@ -1,6 +1,6 @@
 # Matriz de verificación (generada)
 
-Última generación: 02/12/2026 17:10 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **32 cumplen · 0 no cumplen · 0 sin verificar** de 32.
+Última generación: 02/12/2026 17:43 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **32 cumplen · 0 no cumplen · 0 sin verificar** de 32.
 
 | Requisito | Prio. | Método | Lugar | Criterio | Evidencias [resultado] | Resultado |
 |---|---|---|---|---|---|---|

@@ -278,3 +278,18 @@ def test_epanet_admite_llamadas_concurrentes_desde_varios_hilos():
         h.join()
     assert not errores and len(res) == 18
     assert all(abs(q - ref) < 1e-9 for a, q in res if a == 7.0)
+
+
+def test_mensajes_reenviados_tras_un_corte_no_cuentan_como_perdidos(par):
+    from aquatwin.live import vqk
+    _, g = par
+    now = datetime.now(timezone.utc)
+    viejo = (now - timedelta(seconds=40)).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    for i in range(1, 6):
+        g.ingerir("x/medidas/FT-A", vqk.construir("FT-A", 28.0 + i / 100, "GOOD", "L/s", i, "planta"), now)
+    for i in range(6, 11):  # guardados durante el corte y reenviados con su hora original
+        g.ingerir("x/medidas/FT-A", vqk.construir("FT-A", 28.0, "GOOD", "L/s", i, "planta", viejo), now)
+    g.ingerir("x/medidas/FT-A", vqk.construir("FT-A", 28.1, "GOOD", "L/s", 11, "planta"), now)
+    assert g.perdidos == 0
+    g.ingerir("x/medidas/FT-A", vqk.construir("FT-A", 28.1, "GOOD", "L/s", 15, "planta"), now)
+    assert g.perdidos == 3  # un hueco real sí se cuenta

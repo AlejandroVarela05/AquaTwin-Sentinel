@@ -31,7 +31,7 @@
 ## Si algo falla
 
 - Si el gemelo no responde: `./scripts/parar_todo.sh && ./scripts/arrancar_todo.sh` (20 s).
-- Si no hay forma de hacer la demo, enseñad la diapositiva 13 y las capturas reales de `assets/capturas/12_en_vivo_*.png` y `13_en_vivo_fuga.png`, y decidlo con naturalidad: «estas son capturas reales del sistema funcionando».
+- Si no hay forma de hacer la demo en directo, saltad a la **diapositiva 14, «Demo grabada (plan B)»**: está oculta y tiene insertado el vídeo real de 1 minuto. En la vista de presentación, escribid `14` y pulsad Intro. Reproducidlo y leed `LOCUCION_DEMO.md` siguiendo los subtítulos. Decidlo con naturalidad: «esta es una grabación real del sistema».
 
 ## Ensayo
 

@@ -1,0 +1,37 @@
+[
+ {
+  "segundo": 0.0,
+  "paso": "0",
+  "texto": "Izquierda: la planta (simulada) · Derecha: el gemelo"
+ },
+ {
+  "segundo": 7.0,
+  "paso": "1",
+  "texto": "Todo normal: cada medida coincide con el modelo"
+ },
+ {
+  "segundo": 16.4,
+  "paso": "2",
+  "texto": "Provocamos un fallo: salta la protección de la bomba P1"
+ },
+ {
+  "segundo": 28.9,
+  "paso": "3",
+  "texto": "El operador aplica la recomendación"
+ },
+ {
+  "segundo": 38.8,
+  "paso": "4",
+  "texto": "Cortamos la red de la planta"
+ },
+ {
+  "segundo": 49.2,
+  "paso": "5",
+  "texto": "Vuelve la conexión"
+ },
+ {
+  "segundo": 58.0,
+  "paso": "✓",
+  "texto": "Fin de la demo"
+ }
+]

@@ -24,6 +24,12 @@ async function postAuth(path, body, rol = 'OPERADOR') {
   return j;
 }
 
+const _ultimo = {};
+function pinta(sel, html) {  // actualiza un bloque solo si su HTML ha cambiado; devuelve true si lo redibuja
+  if (_ultimo[sel] === html) return false;
+  _ultimo[sel] = html; $(sel).innerHTML = html; return true;
+}
+
 function frame3D(d) {
   const v = k => d.tags[k] && d.tags[k].q !== 'BAD' ? d.tags[k].v : null;
   const fl = { 'T-COL': v('FT-TOT') };
@@ -65,8 +71,8 @@ function pintar(d) {
   if (est.P1) h += `<p><b>Altura relativa estimada de P1:</b> ${f(est.P1.altura_relativa_P1)} <span class="note">${esc(est.P1.nota)}</span></p>`;
   if (est.punto_P1) h += `<p class="note">Punto de trabajo de P1 según el modelo${est.punto_P1.con_fuga_estimada ? ' con la fuga estimada' : ''}: ${f(est.punto_P1.Q_Ls, 1)} L/s · ${f(est.punto_P1.H_m)} m (dato que ningún sensor mide directamente).</p>`;
   if (est.margen_ventana_Ls) h += `<table class="tbl"><tr><th>Tobogán</th><th>Q medido</th><th>Ventana</th><th>Margen</th></tr>${Object.entries(est.margen_ventana_Ls).map(([s, m]) => `<tr><td>${s}</td><td>${f(m.Q_Ls)} L/s</td><td>${m.min}–${m.max}</td><td><span class="st ${!m.fiable ? 'sindatos' : m.margen >= 0 ? 'ok' : 'bad'}">${f(m.margen)} L/s</span></td></tr>`).join('')}</table>`;
-  $('#vivo-diag').innerHTML = h;
-  $('#vivo-alertas').innerHTML = d.alertas.length ? d.alertas.map(a => `<div class="alerta ${a.activa ? '' : 'resuelta'}"><span class="st ${a.severidad === 'CRÍTICA' ? 'bad' : a.severidad === 'ALTA' ? 'warn' : 'fuera'}">${esc(a.severidad)}</span> <b>${esc(a.destinatario)}</b> · ${esc(a.texto)} <span class="note">${esc(a.t)}</span></div>`).join('') : '<p class="note">Sin alertas.</p>';
+  pinta('#vivo-diag', h);
+  pinta('#vivo-alertas', d.alertas.length ? d.alertas.map(a => `<div class="alerta ${a.activa ? '' : 'resuelta'}"><span class="st ${a.severidad === 'CRÍTICA' ? 'bad' : a.severidad === 'ALTA' ? 'warn' : 'fuera'}">${esc(a.severidad)}</span> <b>${esc(a.destinatario)}</b> · ${esc(a.texto)} <span class="note">${esc(a.t)}</span></div>`).join('') : '<p class="note">Sin alertas.</p>');
   const r = d.recomendacion;
   let rh = '<p class="note">Sin recomendación vigente: el gemelo solo propone cuando hay un disparo de bomba o una fuga diagnosticada.</p>';
   if (r) {
@@ -82,9 +88,12 @@ function pintar(d) {
   const trip = ['P1', 'P2'].filter(p => d.tags[`XA-${p}`]?.v === 1);
   if (trip.length) rh += `<div class="row"><label><input type="checkbox" id="vivo-campo"> Un técnico ha revisado ${trip[0]} en campo</label><button id="vivo-rearmar">Rearmar ${trip[0]}</button></div>`;
   rh += d.comandos.length ? `<h4>Últimos comandos</h4>${d.comandos.slice().reverse().map(c => `<div class="note">${esc(c.comando.t)} · ${esc(c.comando.accion)} · ${esc(c.comando.usuario)} → <b>${esc(c.estado)}</b> ${esc(c.respuesta?.motivo || '')}</div>`).join('')}` : '';
-  $('#vivo-reco').innerHTML = rh;
-  const ap = $('#vivo-aplicar'); if (ap) ap.onclick = async () => { ap.disabled = true; try { await postAuth(`/api/vivo/recomendacion/${r.id}/aplicar`); } catch (e) { alert(e.message); ap.disabled = false; } };
-  const rb = $('#vivo-rearmar'); if (rb) rb.onclick = async () => { try { await postAuth('/api/vivo/comandos', { accion: 'rearmar', bomba: trip[0], confirmado_en_campo: $('#vivo-campo').checked }); } catch (e) { alert(e.message); } };
+  // Solo se redibuja si el contenido cambia: si no, un botón o la casilla de confirmación se sustituirían cada segundo
+  // mientras el operador intenta pulsarlos (fallo detectado al grabar la demo).
+  if (pinta('#vivo-reco', rh)) {
+    const ap = $('#vivo-aplicar'); if (ap) ap.onclick = async () => { ap.disabled = true; try { await postAuth(`/api/vivo/recomendacion/${r.id}/aplicar`); } catch (e) { alert(e.message); ap.disabled = false; } };
+    const rb = $('#vivo-rearmar'); if (rb) rb.onclick = async () => { try { await postAuth('/api/vivo/comandos', { accion: 'rearmar', bomba: trip[0], confirmado_en_campo: $('#vivo-campo').checked }); } catch (e) { alert(e.message); } };
+  }
   // serie
   const s = d.serie || [];
   const lab = s.map(x => x.t.slice(11, 19));
