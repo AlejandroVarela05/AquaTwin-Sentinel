@@ -1,20 +1,35 @@
-# Guion oral (dos expositores, 15 minutos con demo en vivo)
+# Guion de la exposición (máximo 7 minutos, demo incluida)
 
-> Estructura pensada para la rúbrica (B1 relato, B2 demo de extremo a extremo, B3 dominio, B4 madurez y reflexión, B5 soporte). Cada bloque responde a «¿para qué sirve esto?». Las cifras están en las diapositivas y salen de `results/` y `docs/evidencias/`. Al final, cada persona dice **sus aportaciones reales** (`docs/REPARTO_TAREAS.md`). Ensayad con cronómetro: el total está en 14:30 para dejar margen.
+**Expositores:** Alejandro Varela García (AVG) y Nicolás Bentosinos Bouchot (NBB).
+**Duración prevista:** 6 min 35 s, con 25 s de margen sobre los 7 minutos indicados por el profesor.
 
-| # | Diapositiva | Quién | Qué decimos (primera persona del plural, sin leer) | Tiempo | Acumulado |
+No hay que memorizar nada: cada diapositiva tiene escrito lo esencial, y la frase de esta tabla está también en las notas del orador del PowerPoint (vista del moderador). Las cifras salen de los resultados del repositorio.
+
+| # | Diapositiva | Quién | Qué decimos | Tiempo | Acumulado |
 |---|---|---|---|---|---|
-| 1 | Portada | [Integrante 1] | «Si la bomba de los toboganes falla en pleno agosto, ¿qué hacemos en los próximos cinco minutos? Hemos construido el gemelo digital de esa zona para responderlo. Es un parque ficticio y la planta es un simulador; lo diremos varias veces.» | 0:30 | 0:30 |
-| 2 | El problema | [Integrante 1] | «P1 alimenta tres toboganes; la reserva P2 es más pequeña. Si cae P1 y "arrancamos la reserva y lo dejamos todo abierto", ningún tobogán queda en su caudal. Eso no lo dice ningún sensor: lo dice el modelo.» | 1:00 | 1:30 |
-| 3 | Para quién (CONOPS) | [Integrante 1] | «Cuatro usuarios con nombre y servicio: el operador recibe la configuración segura; mantenimiento sabe qué falla y dónde; calidad del agua recibe la alerta con su artículo; dirección compara inversiones. Decidimos que el lazo de vuelta exista, pero siempre con la confirmación de un operador.» | 1:15 | 2:45 |
-| 4 | Arquitectura | [Integrante 2] | «El activo publica 27 señales por MQTT con valor, calidad y marca temporal. Un solo conector las recibe, las guarda en bruto en el lago y luego las procesa. EPANET calcula lo que debería medirse. Al probar la seguridad del bróker encontramos que filtraba mensajes retenidos a quien no debía, y lo corregimos.» | 1:30 | 4:15 |
-| 5 | Modelos validados | [Integrante 1] | «El único dato real que tenemos es el catálogo del fabricante: validamos la curva de un rodete que el ajuste no vio, con un 0,93 % de error. El modelo hidráulico lo calibramos con datos del activo y lo validamos en cuatro configuraciones nuevas. Sin calibrar, fallaba 2,4 L/s y se equivocaba en una conclusión. Primero probamos un polinomio de grado 2 y falló, y lo contamos en la ficha.» | 1:30 | 5:45 |
-| 6 | Respaldo con P2 | [Integrante 2] | «El motor de decisión prueba 14 configuraciones con EPANET y descarta las que sacan un tobogán de su ventana. Con P2 solo caben A y B, con válvulas reequilibradas: 77,8 % de servicio frente a 38,9 %.» | 1:00 | 6:45 |
-| 7 | Detección (IA) | [Integrante 2] | «Comparamos detectores: el residuo frente a EPANET gana (F1 0,975) y además dice la causa. Pero solo funciona con el modelo calibrado: sin calibrar daría alarma el 99,7 % del tiempo.» | 0:45 | 7:30 |
-| 8 | **Demo en vivo** | Ambos | Ver `DEMO_EN_DIRECTO.md`: normal → disparo de P1 → recomendación aplicada → fuga diagnosticada y estimada → corte de red. | 4:30 | 12:00 |
-| 9 | Madurez y reflexión | [Integrante 2] | «Nivel 4 de 5 sobre un activo simulado: el gemelo vuelve al activo, pero solo con confirmación humana. Frente a un parque real hoy sería un modelo digital. Errores que cometimos y lo que aprendimos: están en la diapositiva.» | 1:00 | 13:00 |
-| 10 | Inversiones | [Integrante 1] | «Primero, caudalímetros por ramal; después, una reserva igual a P1 (97,2 % de servicio el día del fallo). El variador no se amortiza solo por energía.» | 0:30 | 13:30 |
-| 11 | Decisión | [Integrante 1] | «Respuesta: sí, con condiciones comprobables. Siguiente paso: una campaña de medida real de tres configuraciones.» | 0:30 | 14:00 |
-| 12 | Límites y cierre | Ambos | «Lo que demostramos, lo que no sabemos y lo que nunca decidiríamos con esto. [Cada uno: "Mi aportación ha sido…"].» | 0:30 | 14:30 |
+| 1 | Portada | AVG | «Somos Alejandro y Nicolás. Presentamos AquaTwin Sentinel, el gemelo digital de la zona de toboganes de un parque acuático. Es un prototipo académico: el parque es ficticio y los datos de la planta son simulados.» | 0:15 | 0:15 |
+| 2 | ¿Qué hacemos si falla la bomba? | AVG | «Una sola bomba alimenta los tres toboganes. Hay una reserva, pero es más pequeña. La pregunta es qué hacer si falla la principal en plena temporada.» | 0:15 | 0:30 |
+| 3 | Abrirlo todo no funciona | AVG | «Lo intuitivo, arrancar la reserva y dejarlo todo abierto, deja los tres toboganes sin su caudal seguro. Sin hacer nada, el servicio cae al 38,9 %.» | 0:15 | 0:45 |
+| 4 | Cuatro usuarios | AVG | «Empezamos por las personas: el operador recibe qué hacer, mantenimiento sabe qué falla y dónde, calidad del agua recibe sus alertas y dirección compara inversiones.» | 0:20 | 1:05 |
+| 5 | Cómo funciona | NBB | «La planta envía 27 señales cada dos segundos por MQTT. El gemelo las compara con el modelo físico y avisa. Si recomienda algo, solo vuelve a la planta cuando el operador lo confirma.» | 0:20 | 1:25 |
+| 6 | Por dentro | NBB | «Por dentro hay un único conector, un lago donde se guarda todo lo que llega y un único motor físico, EPANET, con usuarios, permisos y cifrado.» | 0:15 | 1:40 |
+| 7 | El modelo físico | AVG | «Este es el modelo de la zona. En un día normal la bomba principal da 104 litros por segundo y se consumen unos 286 kWh.» | 0:15 | 1:55 |
+| 8 | Validado con datos reales | AVG | «Lo validamos con el catálogo real del fabricante: en un rodete que el ajuste no vio, el error máximo es menor del 1 %.» | 0:20 | 2:15 |
+| 9 | Calibrar | AVG | «Lo calibramos con los datos de la planta y lo probamos en configuraciones nuevas: el error baja unas 30 veces.» | 0:15 | 2:30 |
+| 10 | Detectar | NBB | «Comparar cada medida con el modelo detecta mucho mejor que los umbrales fijos, y avisa del desgaste el día 2 en lugar del 30.» | 0:15 | 2:45 |
+| 11 | Decidir | NBB | «Si cae la bomba, prueba catorce combinaciones en menos de un segundo y elige abrir A y B con la reserva: del 38,9 % al 77,8 % de servicio.» | 0:20 | 3:05 |
+| 12 | La fuga | NBB | «Si se rompe una tubería, lo detecta en segundos, estima la fuga aunque ningún sensor la mida y la marca en la maqueta 3D.» | 0:15 | 3:20 |
+| 13 | **Demo en vivo** | Ambos | Ver `DEMO_EN_DIRECTO.md` (los cuatro pasos están en la diapositiva). | 1:45 | 5:05 |
+| 14 | Si algo falla | NBB | «Si se corta la red, deja de recomendar: sin datos fiables no decide. Si un sensor se congela, avisa. Y nadie sin permiso puede mandar órdenes.» | 0:15 | 5:20 |
+| 15 | Todo probado | NBB | «Todo tiene una prueba que se puede repetir: 105 pruebas, siete casos de principio a fin, diez minutos sin falsas alarmas y los 32 requisitos cumplidos.» | 0:15 | 5:35 |
+| 16 | Madurez 4 de 5 | NBB | «Estamos en el nivel 4 de 5: ve, explica, predice y recomienda. No actúa solo a propósito: son atracciones con personas. Y es sobre una planta simulada.» | 0:15 | 5:50 |
+| 17 | Lo que aprendimos | AVG | «Aprendimos a probar buscando el fallo, que sin calibrar el modelo no sirve y que hay que decir los límites.» | 0:15 | 6:05 |
+| 18 | Respuesta y siguientes pasos | AVG | «Nuestra respuesta es sí, con condiciones. Siguiente: medir el caudal de cada tobogán, una reserva igual a la principal y calibrar con una planta real.» | 0:15 | 6:20 |
+| 19 | Gracias | Ambos | Cada uno dice su parte en una frase (está en la diapositiva). «Gracias. ¿Preguntas?» | 0:15 | 6:35 |
 
-Anexo oculto para las preguntas: datos y normas, recirculación, selección de bomba, fuga en detalle. Preguntas difíciles preparadas en `docs/GUIA_DEFENSA.md`.
+## Consejos para el día
+
+- Abrid la presentación en **modo moderador**: veréis la frase de cada diapositiva en las notas.
+- Antes de entrar: `./scripts/arrancar_todo.sh` y las dos ventanas de la demo abiertas (ver `DEMO_EN_DIRECTO.md`).
+- Si vais justos de tiempo, el paso 4 de la demo (corte de red) se puede contar sin hacerlo: está en la diapositiva 14.
+- Para las preguntas: el anexo oculto (normativa, inversiones, límites, mapa del repositorio) y `docs/GUIA_DEFENSA.md`.

@@ -24,5 +24,5 @@ Total: 32 requisitos (27 imprescindibles, 5 deseables). Las fichas completas, co
 
 ## 2.3 Requisitos con riesgo de no cumplirse
 
-- **REQ-32** (despliegue en otra máquina): solo lo podemos verificar las personas del equipo, en un ordenador distinto. Hasta entonces queda como NO VERIFICADO.
+- **REQ-32** (despliegue en otra máquina): el profesor nos indicó (02/12/2026) que basta con que funcione en nuestro equipo. Además lo hemos probado en una instalación limpia y en contenedores Linux.
 - **REQ-06** se cumple frente al **activo simulado**, no frente a una instalación real (documento 6, ficha M-HID).

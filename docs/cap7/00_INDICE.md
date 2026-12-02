@@ -1,6 +1,6 @@
 # Documentación técnica de AquaTwin Sentinel (capítulo 7)
 
-**Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia.** Prototipo académico de la asignatura de Gemelos Digitales (UIE). Equipo: [Integrante 1], [Integrante 2]. Versión 1.1.
+**Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia.** Prototipo académico de la asignatura de Gemelos Digitales (UIE). Equipo: Alejandro Varela García, Nicolás Bentosinos Bouchot. Versión 1.1.
 
 > No es un proyecto visado ni una autorización. El activo es un **simulador** y todos sus datos son sintéticos. Los únicos datos reales usados para validar son los del catálogo del fabricante de las bombas.
 
@@ -32,4 +32,4 @@ Versión en PDF (todo en un documento, con figuras y tablas numeradas): `reports
 | Condición 4: despliegue reproducible en otra máquina | Scripts + Compose (doc. 7). **Otra máquina física: pendiente** |
 | Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` + trazabilidad generada (doc. 2) |
 | A1-A9 | Documentos 1-9 |
-| B1-B5 | `presentation/` (diapositivas, guion de 15 min, guion de la demo en vivo) |
+| B1-B5 | `presentation/` (diapositivas, guion de 6 min 35 s, guion de la demo en vivo) |

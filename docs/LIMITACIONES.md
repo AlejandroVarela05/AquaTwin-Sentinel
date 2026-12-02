@@ -16,6 +16,6 @@
 14. **3D**: geometría propia y esquemática; las tuberías se dibujan rectas o en «L»; la animación es cualitativa.
 15. **Seguridad informática:** hay autenticación (Argon2), ACL por tópico, TLS y roles en la API, pero no hemos hecho un análisis según IEC 62443 ni pruebas de intrusión; los certificados son de pruebas.
 16. **Activo simulado:** el flujo en vivo procede de un simulador construido con EPANET; la validación de M-HID mide la calibración frente a él, no la fidelidad del modelo a una instalación real.
-17. **Despliegue:** probado sin contenedores y con Docker (Linux ARM64) en la máquina de desarrollo. Falta la prueba en **otro ordenador físico**; la integración continua de GitHub la haría en cada push, pero el repositorio todavía no se ha subido.
+17. **Despliegue:** probado sin contenedores y con Docker (Linux ARM64) en la máquina de desarrollo. No se ha probado en otro ordenador físico: el profesor indicó (02/12/2026) que basta con que funcione en nuestro equipo.
 18. **Sin historial de versiones:** el repositorio no tiene commits (el asistente no los hace sin autorización).
 19. **Plantillas de la guía:** no hemos tenido la *Guía para la construcción de un gemelo digital*; las fichas REQ, las de interfaz y la escala de madurez 0-5 son nuestras.

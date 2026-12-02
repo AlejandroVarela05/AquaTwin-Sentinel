@@ -74,4 +74,5 @@ Los secretos (`config/secretos/`) no van en la copia general: se guardan aparte 
 ## 7.5 Despliegue en otra máquina
 
 - **Probado:** clonado limpio en otra carpeta de la misma máquina, con entorno virtual nuevo, instalación desde `requirements.lock`, pruebas y arranque (`docs/evidencias/despliegue_limpio.txt`). Esto demuestra que no dependemos de ficheros fuera del repositorio.
-- **Sin probar en otra máquina física:** es la acción **REQ-32** de las personas del equipo. Pasos y casilla de registro en `docs/PENDIENTES.md`.
+- **Contenedores Linux ARM64:** sistema completo, pruebas y E2E (`docs/evidencias/docker_linux.txt`).
+- **Criterio del profesor (02/12/2026):** basta con que funcione en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). No lo hemos probado en otro ordenador físico; la integración continua lo haría al subir el repositorio a GitHub.

@@ -1,6 +1,6 @@
 # Matriz de verificación (generada)
 
-Última generación: 01/12/2026 11:40 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **31 cumplen · 0 no cumplen · 1 sin verificar** de 32.
+Última generación: 02/12/2026 17:10 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **32 cumplen · 0 no cumplen · 0 sin verificar** de 32.
 
 | Requisito | Prio. | Método | Lugar | Criterio | Evidencias [resultado] | Resultado |
 |---|---|---|---|---|---|---|
@@ -35,4 +35,4 @@
 | REQ-29 | I | Inspección | inspección de la evidencia registrada; sistema desplegado en local (bróker + activo + gemelo) | Tres servicios en marcha y /api/health con gemelo_vivo.activo = online | E2E-01 [PASA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-30 | I | Inspección | inspección de la evidencia registrada | Copia con SHA-256 verificada y restauración con el mismo número de lecturas | docs/evidencias/copia_restauracion.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-31 | D | Inspección | pytest local (macOS, Python 3.11) | scripts/campana_calibracion.py genera model/calibracion_activo.yaml y /api/vivo/calibracion/recargar lo aplica | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente [PASA] | **CUMPLE** |
-| REQ-32 | D | Inspección | inspección de la evidencia registrada; requiere otra máquina (acción de las personas) | Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio) | docs/evidencias/docker_linux.txt [EVIDENCIA]<br>PENDIENTE-OTRA-MAQUINA [NO VERIFICADO] | **NO VERIFICADO** |
+| REQ-32 | D | Inspección | inspección de la evidencia registrada | Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux | docs/evidencias/criterio_profesor_despliegue.txt [EVIDENCIA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA] | **CUMPLE** |

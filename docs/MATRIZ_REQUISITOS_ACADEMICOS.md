@@ -9,7 +9,7 @@ Fuentes leídas íntegramente (texto extraído en `research/_textos_fuentes_doce
 | Condición 1 · flujo de datos real y automático con calidad y marca temporal | mínima | `simulador/`, `broker/`, `live/`; doc. 4 | CUMPLE |
 | Condición 2 · un modelo validado con datos reales y métrica declarada | mínima | M-BOMBA (catálogo); doc. 6 | CUMPLE (datos del fabricante) |
 | Condición 3 · servicio con valor para un usuario identificado | mínima | SRV-3, SRV-4; doc. 1 | CUMPLE |
-| Condición 4 · despliegue reproducible en otra máquina | mínima | Compose + scripts; doc. 7 | PARCIAL (falta otra máquina física) |
+| Condición 4 · despliegue reproducible en otra máquina | mínima | Compose + scripts; doc. 7 | CUMPLE (criterio del profesor del 02/12/2026; además, contenedores Linux) |
 | Condición 5 · decisiones documentadas y trazadas | mínima | DECISIONES + doc. 2 | CUMPLE |
 | A1 CONOPS | 7 % | `docs/cap7/01_CONOPS.md` | CUMPLE (falta contraste externo) |
 | A2 Requisitos y trazabilidad | 7 % | `docs/cap7/02*`, `requisitos.yaml` | CUMPLE |
@@ -20,7 +20,7 @@ Fuentes leídas íntegramente (texto extraído en `research/_textos_fuentes_doce
 | A7 Código y despliegue | 5 % | `Dockerfile`, `docker-compose*.yml`, `scripts/` | CUMPLE en la misma máquina (Docker Linux probado, Git con historial desde el 01/12, CI escrita); falta otro ordenador |
 | A8 V&V y sostenimiento | 3 % | `docs/cap7/08*` | CUMPLE |
 | A9 Calidad formal | 3 % | `reports/DOCUMENTACION_TECNICA.pdf` | CUMPLE (plantilla 10.4 desconocida) |
-| B1-B5 Exposición y demo (15 min) | 40 % | `presentation/` | PREPARADO (requiere ensayo) |
+| B1-B5 Exposición y demo (5-7 min según el profesor; la rúbrica dice 15) | 40 % | `presentation/` | PREPARADO (requiere ensayo) |
 
 ## Requisitos del contrato y criterios históricos
 

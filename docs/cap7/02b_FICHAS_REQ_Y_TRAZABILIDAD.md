@@ -1,6 +1,6 @@
 # Fichas de requisitos y trazabilidad (generado)
 
-Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 01/12/2026 11:40 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
+Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 02/12/2026 17:10 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
 
 ## Matriz de trazabilidad: capacidad → requisito → componente → prueba
 
@@ -37,7 +37,7 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 | CAP-07 | REQ-30 | Imprescindible | DEP | docs/evidencias/copia_restauracion.txt |
 | CAP-07 | REQ-31 | Deseable | DEP, HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
-| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/docker_linux.txt<br>PENDIENTE-OTRA-MAQUINA |
+| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/criterio_profesor_despliegue.txt<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 
 ## Trazabilidad inversa: componente → requisitos
 
@@ -485,6 +485,6 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Usuario beneficiario | Administrador del gemelo |
 | Prioridad | Deseable |
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
-| Criterio de aceptación (medible) | Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio) |
+| Criterio de aceptación (medible) | Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux |
 | Método de verificación | Inspección |
-| Prueba(s) | docs/evidencias/docker_linux.txt, PENDIENTE-OTRA-MAQUINA |
+| Prueba(s) | docs/evidencias/criterio_profesor_despliegue.txt, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt |

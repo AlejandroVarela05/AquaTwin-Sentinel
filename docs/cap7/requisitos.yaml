@@ -158,5 +158,5 @@ requisitos:
      pruebas: ["test_m_hid_calibrado_cumple_criterios_en_validacion_independiente"]}
   - {id: REQ-32, cap: CAP-07, comp: [DEP], prio: D, metodo: N,
      texto: "El despliegue funciona en una máquina distinta de la de desarrollo.",
-     criterio: "Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio)",
-     pruebas: ["docs/evidencias/docker_linux.txt", "PENDIENTE-OTRA-MAQUINA"]}
+     criterio: "Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux",
+     pruebas: ["docs/evidencias/criterio_profesor_despliegue.txt", "docs/evidencias/despliegue_limpio.txt", "docs/evidencias/docker_linux.txt"]}

@@ -1,6 +1,6 @@
 # AquaTwin Sentinel · Resumen ejecutivo {: .nobreak }
 
-**Pregunta.** ¿Puede un gemelo digital anticipar fallos del agua de la zona de tres toboganes, mantener el máximo servicio admisible y elegir mejoras con cifras? **Respuesta: sí, con condiciones.** Prototipo académico de un parque ficticio en Galicia; [Integrante 1] y [Integrante 2]; {{motor}}; generado el {{fecha}}.
+**Pregunta.** ¿Puede un gemelo digital anticipar fallos del agua de la zona de tres toboganes, mantener el máximo servicio admisible y elegir mejoras con cifras? **Respuesta: sí, con condiciones.** Prototipo académico de un parque ficticio en Galicia; Alejandro Varela García y Nicolás Bentosinos Bouchot; {{motor}}; generado el {{fecha}}.
 
 | Escenario (results/) | Cifra principal | Criterios del caso |
 |---|---|---|

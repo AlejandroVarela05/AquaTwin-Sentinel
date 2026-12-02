@@ -1,0 +1,10 @@
+# Evidencia REQ-32 · criterio de aceptación del profesor sobre el despliegue (02/12/2026)
+Indicación ORAL del profesor de la asignatura, comunicada por el equipo (Alejandro Varela García y Nicolás
+Bentosinos Bouchot) el 02/12/2026: para la condición mínima «el sistema se despliega de forma reproducible en otra
+máquina» basta con que el sistema funcione en el equipo de los estudiantes.
+
+Evidencias de que funciona (y de algo más que el criterio pedido):
+- docs/evidencias/despliegue_limpio.txt   instalación desde cero en otro directorio, 101 pruebas, arranque, copia/restauración
+- docs/evidencias/docker_linux.txt        contenedores Linux ARM64: 105 pruebas, E2E 7/7, producción con TLS
+- docs/evidencias/e2e_resultados.json     prueba de extremo a extremo 7/7 en el equipo de los estudiantes
+- docs/evidencias/estabilidad.json        10 min de operación normal sin alarmas

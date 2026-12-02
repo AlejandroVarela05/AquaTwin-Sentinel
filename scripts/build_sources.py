@@ -77,7 +77,7 @@ def main():
         rows.append({"fuente_id": sid, "titulo": t, "autor_institucion": a, "fecha_documento": fdoc, "url": "", "seccion_pagina": sec,
                      "fecha_consulta": "2026-11-26", "tipo_documento": tipo, "licencia": "Uso académico interno", "acceso": "campus / equipo",
                      "sha256": "", "fichero_local": "_paquete_original/ (fuera del repositorio)", "estado_verificacion": "DOCUMENTO_LOCAL_LEIDO"})
-    rows.append({"fuente_id": "HIP_EQUIPO", "titulo": "Hipótesis del equipo (clase C), justificada en la nota de cada parámetro", "autor_institucion": "[Integrante 1], [Integrante 2]",
+    rows.append({"fuente_id": "HIP_EQUIPO", "titulo": "Hipótesis del equipo (clase C), justificada en la nota de cada parámetro", "autor_institucion": "Alejandro Varela García, Nicolás Bentosinos Bouchot",
                  "fecha_documento": "2026-11-26", "url": "", "seccion_pagina": "model/parametros.yaml", "fecha_consulta": "", "tipo_documento": "hipótesis",
                  "licencia": "", "acceso": "repositorio", "sha256": "", "fichero_local": "model/parametros.yaml", "estado_verificacion": "HIPOTESIS_NO_ES_FUENTE"})
     rows.append({"fuente_id": "CALCULO_EPANET", "titulo": "Cálculo reproducible con EPANET 2.2 en este repositorio", "autor_institucion": "Equipo", "fecha_documento": "2026-11-26",

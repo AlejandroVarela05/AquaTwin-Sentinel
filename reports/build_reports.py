@@ -239,7 +239,7 @@ def main():
         if out == "MEMORIA_FINAL":
             cover = (f"<div class='cover'><div><p class='sub'>Empresa Inteligente y Gemelos Digitales · AE03 Proyecto</p><h1>AquaTwin Sentinel</h1>"
                      f"<p class='sub'>Gemelo digital inteligente para prevención de fallos, resiliencia hidráulica, optimización energética y decisiones operativas en la zona de toboganes de un parque acuático ficticio en Galicia</p></div>"
-                     f"<div class='band'><b>Autores:</b> [Integrante 1] · [Integrante 2]<br><b>Profesores:</b> Rubén Ferreiroa García y Roi Ferreiroa García<br>"
+                     f"<div class='band'><b>Autores:</b> Alejandro Varela García · Nicolás Bentosinos Bouchot<br><b>Profesores:</b> Rubén Ferreiroa García y Roi Ferreiroa García<br>"
                      f"<b>Fecha de generación:</b> {N['fecha']} · <b>Motor:</b> {N['motor']} · <b>Parámetros:</b> {N['hash']}</div>"
                      f"<p style='font-size:9pt;color:#555'>Prototipo académico. No es un proyecto visado, ni una autorización sanitaria, ni una certificación de seguridad. "
                      f"Todas las cifras se regeneran con <code>python scripts/run_validation.py</code> y <code>python reports/build_reports.py</code>.</p></div>")

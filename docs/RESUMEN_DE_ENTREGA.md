@@ -19,7 +19,7 @@
   - CONOPS con OV-1, 32 requisitos con trazabilidad generada, diseño, interfaces y catálogo de tags;
   - maqueta, fichas de modelo, despliegue, V&V y sostenimiento, glosario.
 - Lo anterior: 10 escenarios S00-S09, IA M0/M1/M2, motor de decisión, AquaBot, dashboard 3D, memoria del caso, normativa, economía.
-- **Presentación de 15 minutos** con demo en vivo de extremo a extremo y anexo oculto; guion y demo.
+- **Presentación de 5-7 minutos** (19 diapositivas de poco texto en tonos agua + 5 ocultas de anexo) con demo en vivo de 1 min 45 s; guion con la frase exacta de cada diapositiva.
 
 ## Pruebas pasadas
 - **105/105 pytest** (macOS y dentro del contenedor Linux).

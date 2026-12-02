@@ -34,5 +34,5 @@ D03_CASO_NAVAL_RUBRICA,Caso naval: rúbrica,UIE,2026-10,,—,2026-11-26,document
 D04_PRACTICA_CIUDAD,Práctica ciudad: la ampliación de Outeiro (enunciado),UIE,2026-10,,—,2026-11-26,documento docente,Uso académico interno,campus / equipo,,_paquete_original/ (fuera del repositorio),DOCUMENTO_LOCAL_LEIDO
 D05_PRACTICA_CIUDAD_RUBRICA,Práctica ciudad: rúbrica,UIE,2026-10,,—,2026-11-26,documento docente,Uso académico interno,campus / equipo,,_paquete_original/ (fuera del repositorio),DOCUMENTO_LOCAL_LEIDO
 D06_PROPUESTA_PREVIA,AquaTwin: propuesta al profesor (presentación previa),Equipo,2026,,7 diapositivas,2026-11-26,documento del equipo,Uso académico interno,campus / equipo,,_paquete_original/ (fuera del repositorio),DOCUMENTO_LOCAL_LEIDO
-HIP_EQUIPO,"Hipótesis del equipo (clase C), justificada en la nota de cada parámetro","[Integrante 1], [Integrante 2]",2026-11-26,,model/parametros.yaml,,hipótesis,,repositorio,,model/parametros.yaml,HIPOTESIS_NO_ES_FUENTE
+HIP_EQUIPO,"Hipótesis del equipo (clase C), justificada en la nota de cada parámetro","Alejandro Varela García, Nicolás Bentosinos Bouchot",2026-11-26,,model/parametros.yaml,,hipótesis,,repositorio,,model/parametros.yaml,HIPOTESIS_NO_ES_FUENTE
 CALCULO_EPANET,Cálculo reproducible con EPANET 2.2 en este repositorio,Equipo,2026-11-26,,results/,,cálculo,,repositorio,,results/manifest.json,DERIVADO_REPRODUCIBLE

@@ -1,6 +1,6 @@
 # 1. Identificación y alcance de este documento {: .nobreak }
 
-**Autores:** [Integrante 1] y [Integrante 2] (nombres pendientes de completar por el equipo). **Asignatura:** Empresa Inteligente y Gemelos Digitales (G26GXX4.08A), actividad AE03. **Repositorio:** `AquaTwin-Sentinel/`. **Motor de cálculo:** EPANET 2.2.0 (libepanet de WNTR 1.5.0). **Huella de parámetros:** `a2069e118f390066`.
+**Autores:** Alejandro Varela García y Nicolás Bentosinos Bouchot. **Asignatura:** Empresa Inteligente y Gemelos Digitales (G26GXX4.08A), actividad AE03. **Repositorio:** `AquaTwin-Sentinel/`. **Motor de cálculo:** EPANET 2.2.0 (libepanet de WNTR 1.5.0). **Huella de parámetros:** `a2069e118f390066`.
 
 Esta memoria analiza el **caso** (escenarios, economía, normativa). La **documentación técnica del gemelo** que pide la rúbrica del proyecto (CONOPS, requisitos, diseño, interfaces, maqueta, fichas de modelo, despliegue, verificación y sostenimiento) está en `reports/DOCUMENTACION_TECNICA.pdf` (fuente: `docs/cap7/`). La correspondencia criterio a criterio está en `docs/MATRIZ_REQUISITOS_ACADEMICOS.md`. En las tablas usamos tres clases de dato: **A** (real documentado, con fuente y página), **B** (derivado con un cálculo reproducible) y **C** (hipótesis o dato sintético creado por nosotros). Ningún dato C se presenta como medida.
 
@@ -314,6 +314,20 @@ La seguridad es una **restricción**, no una moneda: ninguna alternativa se valo
 
 # 18. Declaración de uso de IA y reparto de tareas
 
-Hemos utilizado **Claude Code (Anthropic)** como asistente de programación, búsqueda documental y redacción (detalle verificable en `docs/PROCEDENCIA_IA.md`). Todas las cifras proceden de simulaciones reproducibles del repositorio. La IA no ha sustituido la medición en campo, la lectura de normas de pago ni la revisión profesional. **Esta declaración es un borrador**: debe trasladarse a la plantilla oficial del campus y firmarse por ambos integrantes, que deben haber revisado, ejecutado y entendido el trabajo.
+Hemos utilizado **Claude Code (Anthropic, Claude Opus 5.5)** como asistente durante todo el proyecto. Siguiendo nuestras instrucciones, generó la mayor parte del código, la documentación y la presentación, y ejecutó las simulaciones y las pruebas.
 
-El reparto de tareas está **pendiente de completar por las personas** en `docs/REPARTO_TAREAS.md`: no lo rellenamos por ellas.
+Nosotros:
+
+- definimos el problema, los usuarios y el encargo;
+- tomamos las decisiones del proyecto;
+- revisamos los resultados;
+- usamos la herramienta para entender el código, la interfaz y los conceptos;
+- comprobamos el funcionamiento en nuestro equipo.
+
+Todas las cifras proceden de simulaciones reproducibles del repositorio. La IA no ha sustituido la medición en campo, la lectura de normas de pago ni la revisión profesional. Detalle en `docs/PROCEDENCIA_IA.md`; la declaración oficial se presenta firmada con la plantilla del campus.
+
+**Reparto de tareas** (detalle en `docs/REPARTO_TAREAS.md`): trabajamos casi todo de forma conjunta, con un responsable principal por bloque.
+
+- **Alejandro Varela García:** concepto de operación, modelo EPANET, calibración y validación de los modelos, motor de decisión, AquaBot y documentación técnica.
+- **Nicolás Bentosinos Bouchot:** requisitos, normativa, escenarios, gemelo en vivo (activo simulado, MQTT, calidad del dato), detección e IA, interfaz, despliegue y pruebas, y economía.
+- Cada bloque lo revisó y validó el otro integrante.

@@ -78,7 +78,7 @@ def main():
     cover = ("<div class='cover'><div><p class='sub'>Gemelos Digitales · Proyecto · Documentación técnica (capítulo 7)</p><h1>AquaTwin Sentinel</h1>"
              "<p class='sub'>Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia: flujo de datos en vivo por MQTT, "
              "modelo EPANET calibrado y validado, diagnóstico, recomendación con lazo de retorno supervisado</p></div>"
-             f"<div class='band'><b>Equipo:</b> [Integrante 1] · [Integrante 2]<br><b>Versión:</b> 1.1 · <b>Fecha de generación:</b> {datetime.now():%d/%m/%Y}</div>"
+             f"<div class='band'><b>Equipo:</b> Alejandro Varela García · Nicolás Bentosinos Bouchot<br><b>Versión:</b> 1.1 · <b>Fecha de generación:</b> {datetime.now():%d/%m/%Y}</div>"
              "<p style='font-size:9pt;color:#555'>Prototipo académico. El activo es un simulador (datos sintéticos). Los únicos datos reales usados para validar son los del catálogo "
              "del fabricante de las bombas. No es un proyecto visado ni una autorización de operación.</p></div>")
     render(md, "Documentación técnica", ROOT / "reports" / "DOCUMENTACION_TECNICA.pdf", cover, toc=True)

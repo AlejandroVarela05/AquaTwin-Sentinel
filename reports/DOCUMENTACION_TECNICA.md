@@ -1,6 +1,6 @@
 # Documentación técnica de AquaTwin Sentinel (capítulo 7)
 
-**Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia.** Prototipo académico de la asignatura de Gemelos Digitales (UIE). Equipo: [Integrante 1], [Integrante 2]. Versión 1.1.
+**Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia.** Prototipo académico de la asignatura de Gemelos Digitales (UIE). Equipo: Alejandro Varela García, Nicolás Bentosinos Bouchot. Versión 1.1.
 
 > No es un proyecto visado ni una autorización. El activo es un **simulador** y todos sus datos son sintéticos. Los únicos datos reales usados para validar son los del catálogo del fabricante de las bombas.
 
@@ -36,7 +36,7 @@ Versión en PDF (todo en un documento, con figuras y tablas numeradas): `reports
 | Condición 4: despliegue reproducible en otra máquina | Scripts + Compose (doc. 7). **Otra máquina física: pendiente** |
 | Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` + trazabilidad generada (doc. 2) |
 | A1-A9 | Documentos 1-9 |
-| B1-B5 | `presentation/` (diapositivas, guion de 15 min, guion de la demo en vivo) |
+| B1-B5 | `presentation/` (diapositivas, guion de 6 min 35 s, guion de la demo en vivo) |
 
 
 # 1. Propósito y concepto de operación (CONOPS)
@@ -189,13 +189,13 @@ Total: 32 requisitos (27 imprescindibles, 5 deseables). Las fichas completas, co
 
 ## 2.3 Requisitos con riesgo de no cumplirse
 
-- **REQ-32** (despliegue en otra máquina): solo lo podemos verificar las personas del equipo, en un ordenador distinto. Hasta entonces queda como NO VERIFICADO.
+- **REQ-32** (despliegue en otra máquina): el profesor nos indicó (02/12/2026) que basta con que funcione en nuestro equipo. Además lo hemos probado en una instalación limpia y en contenedores Linux.
 - **REQ-06** se cumple frente al **activo simulado**, no frente a una instalación real (documento 6, ficha M-HID).
 
 
 # Fichas de requisitos y trazabilidad (generado)
 
-Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 01/12/2026 11:40 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
+Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 02/12/2026 17:10 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
 
 ## Matriz de trazabilidad: capacidad → requisito → componente → prueba
 
@@ -234,7 +234,7 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 | CAP-07 | REQ-30 | Imprescindible | DEP | docs/evidencias/copia_restauracion.txt |
 | CAP-07 | REQ-31 | Deseable | DEP, HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
-| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/docker_linux.txt<br>PENDIENTE-OTRA-MAQUINA |
+| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/criterio_profesor_despliegue.txt<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 
 ## Trazabilidad inversa: componente → requisitos
 
@@ -750,9 +750,9 @@ Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 
 | Usuario beneficiario | Administrador del gemelo |
 | Prioridad | Deseable |
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
-| Criterio de aceptación (medible) | Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio) |
+| Criterio de aceptación (medible) | Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux |
 | Método de verificación | Inspección |
-| Prueba(s) | docs/evidencias/docker_linux.txt, PENDIENTE-OTRA-MAQUINA |
+| Prueba(s) | docs/evidencias/criterio_profesor_despliegue.txt, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt |
 
 
 # 3. Arquitectura y documento de diseño
@@ -1529,7 +1529,8 @@ Los secretos (`config/secretos/`) no van en la copia general: se guardan aparte 
 ## 7.5 Despliegue en otra máquina
 
 - **Probado:** clonado limpio en otra carpeta de la misma máquina, con entorno virtual nuevo, instalación desde `requirements.lock`, pruebas y arranque (`docs/evidencias/despliegue_limpio.txt`). Esto demuestra que no dependemos de ficheros fuera del repositorio.
-- **Sin probar en otra máquina física:** es la acción **REQ-32** de las personas del equipo. Pasos y casilla de registro en `docs/PENDIENTES.md`.
+- **Contenedores Linux ARM64:** sistema completo, pruebas y E2E (`docs/evidencias/docker_linux.txt`).
+- **Criterio del profesor (02/12/2026):** basta con que funcione en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). No lo hemos probado en otro ordenador físico; la integración continua lo haría al subir el repositorio a GitHub.
 
 
 # 8. Verificación, validación y plan de sostenimiento
@@ -1557,8 +1558,8 @@ La matriz completa (método, lugar, criterio, evidencias y resultado de los 32 r
 
 | Requisito | Situación | Causa | Acción propuesta | Responsable | Plazo |
 |---|---|---|---|---|---|
-| REQ-32 Despliegue en otra máquina | NO VERIFICADO | Solo hemos tenido una máquina. El despliegue limpio en otra carpeta funciona, pero no descarta diferencias de sistema operativo | Clonar en el portátil del otro integrante (o en Linux/Windows), seguir `QUICKSTART.md` y registrar el resultado | [Integrante 2] | Antes de la defensa |
-| (A7) Contenedores | **Probados** en Linux ARM64 (01/12/2026) | — | Repetir en la CI de GitHub (x86-64) al subir el repositorio | [Integrante 1] | Al subir |
+| REQ-32 Despliegue en otra máquina | CUMPLE con el criterio del profesor | El profesor indicó (02/12/2026) que basta con que funcione en el equipo de los estudiantes | Funciona en local, en una instalación limpia y en contenedores Linux. Si se sube a GitHub, la CI lo prueba además en otra máquina | Nicolás Bentosinos Bouchot | Opcional |
+| (A7) Contenedores | **Probados** en Linux ARM64 (01/12/2026) | — | Repetir en la CI de GitHub (x86-64) al subir el repositorio | Alejandro Varela García | Al subir |
 | (A7) Historial de versiones | Desde el 01/12/2026 (antes, sin versionar) | El desarrollo inicial no se versionó | Mantener commits pequeños; no reescribir un historial ficticio | Equipo | Continuo |
 | REQ-06 Validación de M-HID | CUMPLE, pero frente al **simulador** | No hay instalación real | Si se consiguen datos de una instalación real: repetir la campaña (`campana_calibracion.py` admite cualquier fuente que publique el mismo catálogo) | — | Fuera del alcance académico |
 | Contraste del CONOPS | Pendiente | Requiere a una persona ajena | Entrevista breve (plantilla en CONOPS § 1.10) | Equipo | Antes de la entrega |
@@ -1619,7 +1620,7 @@ Resumen de la última ejecución en `docs/INFORME_PRUEBAS.md` y evidencias en `d
 
 # Matriz de verificación (generada)
 
-Última generación: 01/12/2026 11:40 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **31 cumplen · 0 no cumplen · 1 sin verificar** de 32.
+Última generación: 02/12/2026 17:10 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **32 cumplen · 0 no cumplen · 0 sin verificar** de 32.
 
 *Tabla 81. Matriz de verificación (generada). Fuente: elaboración propia a partir del repositorio.*
 
@@ -1656,7 +1657,7 @@ Resumen de la última ejecución en `docs/INFORME_PRUEBAS.md` y evidencias en `d
 | REQ-29 | I | Inspección | inspección de la evidencia registrada; sistema desplegado en local (bróker + activo + gemelo) | Tres servicios en marcha y /api/health con gemelo_vivo.activo = online | E2E-01 [PASA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-30 | I | Inspección | inspección de la evidencia registrada | Copia con SHA-256 verificada y restauración con el mismo número de lecturas | docs/evidencias/copia_restauracion.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-31 | D | Inspección | pytest local (macOS, Python 3.11) | scripts/campana_calibracion.py genera model/calibracion_activo.yaml y /api/vivo/calibracion/recargar lo aplica | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente [PASA] | **CUMPLE** |
-| REQ-32 | D | Inspección | inspección de la evidencia registrada; requiere otra máquina (acción de las personas) | Clonado limpio + arranque + pruebas en otra máquina física (o en la CI de GitHub al subir el repositorio) | docs/evidencias/docker_linux.txt [EVIDENCIA]<br>PENDIENTE-OTRA-MAQUINA [NO VERIFICADO] | **NO VERIFICADO** |
+| REQ-32 | D | Inspección | inspección de la evidencia registrada | Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux | docs/evidencias/criterio_profesor_despliegue.txt [EVIDENCIA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA] | **CUMPLE** |
 
 
 # 9. Glosario
