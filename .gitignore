@@ -21,3 +21,5 @@ reports/*.html
 results/analisis/_work/
 presentation/demo/*.webm
 presentation/demo/_raw/
+entrega/
+entrega_tmp/
