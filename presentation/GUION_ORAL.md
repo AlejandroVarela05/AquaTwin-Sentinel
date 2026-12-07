@@ -30,6 +30,6 @@ No hay que memorizar nada: cada diapositiva tiene escrito lo esencial, y la fras
 ## Consejos para el día
 
 - Abrid la presentación en **modo moderador**: veréis la frase de cada diapositiva en las notas.
-- Antes de entrar: `./scripts/arrancar_todo.sh` y las dos ventanas de la demo abiertas (ver `DEMO_EN_DIRECTO.md`).
+- Antes de entrar: doble clic en `Preparar_demo.command` (carpeta `AquaTwin-Sentinel`). Arranca todo, abre las dos ventanas y copia la clave del operador (ver `DEMO_EN_DIRECTO.md`).
 - Si vais justos de tiempo, el paso 4 de la demo (corte de red) se puede contar sin hacerlo: está en la diapositiva 14.
 - Para las preguntas: el anexo oculto (normativa, inversiones, límites, mapa del repositorio) y `docs/GUIA_DEFENSA.md`.

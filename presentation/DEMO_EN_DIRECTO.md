@@ -9,13 +9,23 @@
 
 ## Preparación (5 minutos antes)
 
+**Lo más fácil:** en Finder, abrid la carpeta `AquaTwin-Sentinel` y haced **doble clic en `Preparar_demo.command`**. El lanzador:
+- reinicia el sistema limpio y espera a que esté listo;
+- abre la planta y el gemelo en el navegador;
+- deja la clave del operador copiada en el portapapeles.
+
+La primera vez, macOS puede pedir confirmación para abrirlo: clic derecho → *Abrir*.
+
+**Desde la Terminal** (hay que estar en la carpeta del proyecto; si no, sale «no such file or directory»):
+
 ```bash
+cd ~/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel
 ./scripts/arrancar_todo.sh
 ```
 
 1. Ventana **izquierda**: panel de la planta, http://127.0.0.1:8766.
 2. Ventana **derecha**: el gemelo, http://127.0.0.1:8765, pestaña «0 · En vivo».
-3. Tened a mano la clave del operador (`config/secretos/credenciales.env`, línea `API_TOKEN_OPERADOR`). La pide el botón «Aplicar» la primera vez.
+3. La clave del operador la pide el botón «Aplicar» la primera vez. Con el lanzador ya está en el portapapeles (Cmd+V); si no, está en `config/secretos/credenciales.env`, línea `API_TOKEN_OPERADOR`.
 4. Comprobad que el gemelo dice «Modelo CALIBRADO» y que no hay alertas. Si queda algo de un ensayo, pulsad «Reparar todo» en la planta y esperad 20 s.
 
 ## Los cuatro pasos (los mismos que en la diapositiva 13)
