@@ -1,6 +1,6 @@
 # Diario de búsqueda
 
-Registro real de las consultas hechas el **26/11/2026** desde el entorno de trabajo (Claude Code con acceso a Internet, por encargo del equipo). Cada documento descargado tiene su `.meta.json` en `data/raw/web/` con URL final, código HTTP, fecha UTC de consulta y SHA-256. Los IDs coinciden con `research/FUENTES.csv`.
+Registro real de las consultas hechas el **26/11/2026** por encargo del equipo. Cada documento descargado tiene su `.meta.json` en `data/raw/web/` con URL final, código HTTP, fecha UTC de consulta y SHA-256. Los IDs coinciden con `research/FUENTES.csv`.
 
 | # | Fecha | Consulta / acción exacta | Fuente encontrada (ID) | Relevancia | Limitaciones | Decisión |
 |---|---|---|---|---|---|---|

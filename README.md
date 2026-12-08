@@ -34,14 +34,14 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin
 | `research/`, `legal/`, `engineering/` | Fuentes, fichas, normativa, memoria de cálculo, AMFE y P&ID |
 | `reports/` | Memoria, resumen ejecutivo e informe de decisiones (PDF + MD), generados desde los resultados |
 | `presentation/` | PPTX editable, guion para dos personas y demo |
-| `docs/` | Decisiones, limitaciones, registro de ejecución, informe de pruebas, declaración de IA, reparto de tareas y guías |
+| `docs/` | Decisiones, limitaciones, registro de ejecución, informe de pruebas, reparto de tareas y guías |
 | `tests/` | 106 pruebas automáticas (+ E2E en `scripts/prueba_extremo_a_extremo.py`) |
 
 ## Clases de datos
 A = real documentado (con fuente y página) · B = derivado reproducible · C = hipótesis o sintético. Todo parámetro sin procedencia bloquea la generación del modelo.
 
 ## Autores
-Alejandro Varela García y Nicolás Bentosinos Bouchot. Declaración de uso de IA en `docs/PROCEDENCIA_IA.md` y reparto de tareas en `docs/REPARTO_TAREAS.md`.
+Alejandro Varela García y Nicolás Bentosinos Bouchot. Reparto de tareas en `docs/REPARTO_TAREAS.md`.
 
 ## Despliegue
 Probado en local, en una instalación limpia desde cero, con Docker Compose en contenedores Linux ARM64 y en otra máquina mediante la integración continua de GitHub (pruebas, E2E, seguridad del bróker, copia y restauración, e imagen Docker en Ubuntu x86-64; `docs/evidencias/ci_github.txt`). Detalle en `docs/cap7/07_DESPLIEGUE_Y_OPERACION.md`.

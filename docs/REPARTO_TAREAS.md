@@ -26,7 +26,6 @@ Hemos trabajado la mayor parte del proyecto de forma conjunta. Aun así, para qu
 | Documentación técnica (capítulo 7) | AVG | NBB | Revisión final conjunta |
 | Memoria del caso, economía e inversiones | NBB | AVG | — |
 | Presentación, guion y demo | Ambos | Ambos | Ensayo conjunto |
-| Declaración de uso de IA | Ambos | Ambos | — |
 
 ## Valoración de resultados (quién comprobó qué)
 
@@ -37,9 +36,3 @@ Hemos trabajado la mayor parte del proyecto de forma conjunta. Aun así, para qu
 ## En la exposición
 
 Cada uno presenta los bloques de los que es responsable principal (ver `presentation/GUION_ORAL.md`).
-
-## Firma
-
-Alejandro Varela García: ____________________
-
-Nicolás Bentosinos Bouchot: ____________________

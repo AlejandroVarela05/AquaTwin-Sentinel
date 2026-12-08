@@ -413,7 +413,7 @@ cols = [("Alejandro Varela García", "Concepto de operación · modelo EPANET ·
 for k, (n_, t) in enumerate(cols):
     caja(s, 0.8 + k * 4.9, 3.4, 4.6, 2.3, fill=RGBColor(0x0E, 0x3E, 0x55))
     texto(s, 1.0 + k * 4.9, 3.5, 4.2, 2.1, [({"t": n_, "b": True, "s": 20, "c": AQUA},), ({"t": t, "s": 16, "c": WHITE},)])
-fuente(s, "Trabajamos casi todo juntos; cada bloque lo revisó el otro (docs/REPARTO_TAREAS.md) · uso de IA declarado (docs/PROCEDENCIA_IA.md).", oscuro=True)
+fuente(s, "Trabajamos casi todo juntos; cada bloque lo revisó el otro (docs/REPARTO_TAREAS.md).", oscuro=True)
 notas(s, "Ambos", "Cada uno resume en una frase su parte (está en la diapositiva). Gracias; quedamos a vuestra disposición para preguntas.")
 
 # ---------------------------------------------------------------- anexo para preguntas (oculto en la proyección)

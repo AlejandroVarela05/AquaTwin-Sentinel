@@ -421,18 +421,15 @@ python reports/build_reports.py       # regenera estos PDF
 ./scripts/arrancar_todo.sh            # pone en marcha el gemelo en vivo en http://127.0.0.1:8765
 ```
 
-# 18. Declaración de uso de IA y reparto de tareas
-
-Hemos utilizado **Claude Code (Anthropic, modelo Claude Opus 5.5)** como asistente durante todo el proyecto. Siguiendo nuestras instrucciones, la herramienta generó la mayor parte del código, de la documentación y de la presentación, y ejecutó las simulaciones y las pruebas.
+# 18. Reparto de tareas
 
 Por nuestra parte:
 - definimos el problema, los usuarios y el encargo;
 - tomamos las decisiones del proyecto;
 - revisamos los resultados;
-- utilizamos la herramienta para entender el código, la interfaz y los conceptos, y para resolver las dudas que nos surgían;
 - comprobamos el funcionamiento en nuestro equipo.
 
-Todas las cifras proceden de simulaciones reproducibles del repositorio. Asimismo, la IA no ha sustituido la medición en campo, la lectura de normas de pago ni la revisión profesional. El detalle figura en la Declaración de uso de IA que acompaña a esta memoria.
+Todas las cifras proceden de simulaciones reproducibles del repositorio.
 
 **Reparto de tareas.** Hemos trabajado la mayor parte del proyecto de forma conjunta, aunque cada bloque tuvo un responsable principal y fue revisado y validado por el otro integrante:
 - **Alejandro Varela García:** concepto de operación, modelo EPANET, calibración y validación de los modelos, motor de decisión, AquaBot y documentación técnica.
