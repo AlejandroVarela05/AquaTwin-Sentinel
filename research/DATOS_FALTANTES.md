@@ -14,7 +14,7 @@ Seguimos la secuencia del encargo: fuente primaria → fuente de la misma famili
 | Curvas actualizadas de bombas (2024) | Rev. J → 404 | Rev. C (2015) | A (fechada) | Desconocido | Descargar Rev. J o pedir ficha al fabricante |
 | Precio de bombas, variador, obra | No hay precios públicos fiables | Rangos hipotéticos | C | Las conclusiones económicas son de orden de magnitud | Pedir ofertas |
 | Pérdidas de agua (evaporación, arrastre, lavado) | Sin datos del caso | 4 mm/d, 1 L/usuario, 6 m³/d | C | 11,85 m³/d netos; sensibilidad pendiente de ampliar | Contadores de reposición |
-| Datos de campo para calibrar | No encontramos datasets abiertos de parques | Calibración **sintética** (demostración) | — | No hay validación externa | Campaña de medida (ver docs/CALIBRACION_PENDIENTE.md) |
+| Datos de campo para calibrar | No encontramos datasets abiertos de parques | Calibración **sintética** (demostración) | — | No hay validación externa | Campaña de medida (ver docs/CALIBRACION_CON_DATOS_REALES.md) |
 | Texto de EN 1069, UNE-EN 15288, UNE-EN 13451-3 | Solo fichas AENOR | NORMA_NO_ACCESIBLE | — | Ningún umbral atribuido | Adquirir las normas y revisión profesional |
 | Tasa de desgaste de una bomba | Sin datos | 0,4 %/día de altura (S01) | C | El día de detección/fallo depende de ella | Histórico de mantenimiento |
 | Precisión de sensores | Sin fichas concretas | 0,5 % (caudal), 0,05-0,08 m (presión), 1 % (potencia) | C | Métricas IA; sensibilidad ×2 y ×3 en el ruido | Fichas de los instrumentos elegidos |

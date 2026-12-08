@@ -1,6 +1,6 @@
 # Matriz de verificación (generada)
 
-Última generación: 02/12/2026 17:43 UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. **32 cumplen · 0 no cumplen · 0 sin verificar** de 32.
+Esta matriz se genera automáticamente a partir de los resultados reales de las pruebas (`docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json`) y de las evidencias de inspección registradas. Para cada requisito indica cómo se verifica, dónde, con qué criterio y qué resultado se obtuvo. Gracias a ello, la documentación no puede afirmar que algo funciona si las pruebas dicen lo contrario. **32 cumplen · 0 no cumplen · 0 sin verificar** de 32.
 
 | Requisito | Prio. | Método | Lugar | Criterio | Evidencias [resultado] | Resultado |
 |---|---|---|---|---|---|---|

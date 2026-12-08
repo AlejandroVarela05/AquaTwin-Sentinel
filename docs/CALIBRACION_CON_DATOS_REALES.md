@@ -1,6 +1,8 @@
-# Calibración pendiente
+# Calibración con datos de una instalación real
 
-**No existe `model/modelo_calibrado.inp`** porque no tenemos ningún dato medido en una instalación real. Lo que sí hay es una **demostración metodológica** con verdad virtual (`results/analisis/calibracion_sintetica.json` y `model/demo_calibracion_sintetica.inp`, cuyo título lo advierte). No debe presentarse como calibración ni validación externa.
+El modelo hidráulico M-HID ya está **calibrado y validado frente al activo simulado**, a través de la cadena real de datos (API → MQTT → planta → histórico), como se explica en la ficha M-HID del documento 6 (`docs/cap7/06_FICHAS_MODELOS.md`). Lo que no existe, ya que la instalación es ficticia, es una calibración con medidas de una instalación física. Este documento recoge lo que aprendimos de la calibración y qué campaña de medida haría falta para repetirla en una instalación real.
+
+Como paso previo, también hicimos una **demostración metodológica** con «verdad virtual» (`results/analisis/calibracion_sintetica.json` y `model/demo_calibracion_sintetica.inp`, cuyo título lo advierte), que no debe presentarse como validación externa.
 
 ## Qué aprendimos de la demostración
 - Con medidas en tres configuraciones (A+B+C, A+C, B+C) se identifica bien el **factor de altura de la bomba** (0,960 frente a 0,962 real) y razonablemente la **presión de tobera** (1,8 frente a 1,7 m); la **rugosidad no es identificable** (intervalo 0,0015-0,02 mm frente a 0,035 real): en tuberías de plástico cortas pesa poco y queda enmascarada por otros errores (aquí, un prefiltro 1,5 veces más sucio que no estaba en el modelo).

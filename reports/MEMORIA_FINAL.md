@@ -1,52 +1,71 @@
 # 1. Identificación y alcance de este documento {: .nobreak }
 
-**Autores:** Alejandro Varela García y Nicolás Bentosinos Bouchot. **Asignatura:** Empresa Inteligente y Gemelos Digitales (G26GXX4.08A), actividad AE03. **Repositorio:** `AquaTwin-Sentinel/`. **Motor de cálculo:** EPANET 2.2.0 (libepanet de WNTR 1.5.0). **Huella de parámetros:** `a2069e118f390066`.
+**Autores:** Alejandro Varela García y Nicolás Bentosinos Bouchot. **Asignatura:** Empresa Inteligente y Gemelos Digitales. **Proyecto:** AquaTwin Sentinel. **Motor de cálculo:** EPANET 2.2.0 (libepanet de WNTR 1.5.0). **Huella de parámetros:** `a2069e118f390066`. Es un código que identifica de forma única el conjunto de datos con el que se calcularon todas las cifras: si alguien cambia un solo parámetro, el código cambia.
 
-Esta memoria analiza el **caso** (escenarios, economía, normativa). La **documentación técnica del gemelo** que pide la rúbrica del proyecto (CONOPS, requisitos, diseño, interfaces, maqueta, fichas de modelo, despliegue, verificación y sostenimiento) está en `reports/DOCUMENTACION_TECNICA.pdf` (fuente: `docs/cap7/`). La correspondencia criterio a criterio está en `docs/MATRIZ_REQUISITOS_ACADEMICOS.md`. En las tablas usamos tres clases de dato: **A** (real documentado, con fuente y página), **B** (derivado con un cálculo reproducible) y **C** (hipótesis o dato sintético creado por nosotros). Ningún dato C se presenta como medida.
+Esta memoria analiza **el caso**: qué ocurre en la zona de toboganes cuando algo falla, qué decisiones conviene tomar y cuánto cuestan las mejoras. Por su parte, el funcionamiento interno del gemelo digital se describe en un documento aparte, la **Documentación técnica**. Allí están el concepto de operación, los requisitos, el diseño, las interfaces, la maqueta, las fichas de los modelos, el despliegue y el plan de verificación. Ambos documentos se complementan y comparten las mismas cifras, porque las dos salen de los mismos resultados.
+
+A lo largo de la memoria distinguimos siempre el **origen de cada dato** mediante tres clases:
+
+- **A · Real documentado:** dato publicado por una fuente identificable (una ley, el catálogo de un fabricante, una estadística oficial), con su página.
+- **B · Derivado:** dato que calculamos a partir de datos de clase A con un procedimiento que cualquiera puede repetir.
+- **C · Hipótesis o sintético:** dato que hemos supuesto nosotros, justificándolo, o que procede de una simulación.
+
+Ningún dato de clase C se presenta como si fuera una medida real. Esta distinción es importante, ya que el parque es ficticio y, por tanto, no disponemos de mediciones de una instalación concreta.
 
 # 2. Resumen ejecutivo
 
-**El problema.** En la zona de tres toboganes de un parque acuático (ficticio, en Galicia) una sola bomba principal, P1, alimenta las tres atracciones. Si falla, la reserva P2 es más pequeña. Queríamos saber, con cifras, qué se puede mantener abierto, cómo detectar antes el deterioro y qué mejora merece la pena.
+**El problema.** En la zona de tres toboganes de un parque acuático (ficticio, situado en Galicia) una única bomba principal, llamada P1, alimenta las tres atracciones. Existe una bomba de reserva, P2, pero es más pequeña. Por consiguiente, si P1 falla en plena temporada surge una pregunta muy concreta: ¿qué toboganes se pueden mantener abiertos de forma segura? Asimismo, queríamos saber cómo detectar el deterioro antes de que se produzca la avería y qué mejora compensa realmente su coste.
 
-**Lo que hemos construido.** Un gemelo digital académico que ejecuta EPANET 2.2 sobre un modelo trazable (curvas reales de bombas Lowara, caudales de toboganes de fichas de WhiteWater y AQUARENA, hipótesis declaradas), diez escenarios reproducibles, sensores virtuales con fallos inyectados, tres métodos de detección comparados, un motor de decisión con restricciones duras, un asistente (AquaBot) que responde solo con resultados, y un dashboard con el parque en 3D sincronizado con las simulaciones.
+**Lo que hemos construido.** Para responder, hemos desarrollado un **gemelo digital** académico, es decir, una réplica digital de la instalación que se alimenta de sus datos, calcula cómo debería comportarse y avisa cuando algo no cuadra. Sus piezas son las siguientes:
 
-**Cifras principales (todas de `results/`).**
+- un modelo hidráulico en **EPANET 2.2**, el programa de referencia de la Agencia de Protección Ambiental de EE. UU. para calcular redes de agua a presión. Es trazable, porque cada dato tiene su origen: curvas reales de las bombas Lowara, caudales de los toboganes tomados de fichas de WhiteWater y AQUARENA, e hipótesis declaradas;
+- diez escenarios reproducibles, que simulan desde el funcionamiento normal hasta averías combinadas;
+- sensores virtuales que generan medidas con errores realistas y fallos provocados a propósito;
+- tres métodos de detección de fallos, comparados entre sí con métricas estándar;
+- un motor de decisión que propone qué hacer respetando restricciones de seguridad que no se pueden saltar;
+- un asistente conversacional (AquaBot) que solo responde con resultados del propio sistema;
+- un panel de control con el parque en 3D sincronizado con las simulaciones;
+- un flujo de datos en vivo con una planta simulada, que permite ver el gemelo funcionando en tiempo real.
 
-- Caso base (S00): P1 trabaja a 104,4 L/s y 23,16 m, rendimiento 84,2 %, 30,1 kW; los tres toboganes reciben 28,0, 25,0 y 50,0 L/s, dentro de sus ventanas. Energía de la jornada: 286,0 kWh (46,6 €).
-- Si P1 falla a las 14:00 y no se hace nada (S02), los tres toboganes se quedan sin agua: disponibilidad del servicio 38,9 %.
-- Con la reserva P2 (S03) no se pueden alimentar los tres toboganes. El motor evaluó 14 opciones con EPANET y recomienda abrir **A+B** reequilibrando válvulas (14,1 kW): disponibilidad 77,8 %. Mantener los tres abiertos («política ingenua») deja 15,75 horas·tobogán funcionando con caudal insuficiente.
-- Una fuga de 20 cm² en el ramal A (S04) pierde 23,0 L/s y baja el caudal de **todos** los ramales; aislando VS-A en 15 minutos, B y C siguen funcionando. Sin aislar se perderían 542 m³ ese día.
-- La detección por residuos físicos (M1) obtiene F1 = 0,975 frente a 0,414 de las reglas de umbral, y detecta la degradación de P1 el día 2 frente al día 30 (fallo funcional el día 38). Es un resultado optimista: los datos son sintéticos.
-- Una reserva igual a P1 elevaría la disponibilidad del día del fallo del 77,8 % al 97,2 %; un variador en P1 ahorraría 2.771 kWh por temporada (452 €), pero con nuestros supuestos no se amortiza en 10 años.
+**Cifras principales** (todas proceden de la carpeta `results/` del proyecto):
 
-**Decisión: «sí, con condiciones»** (ver §16): el sistema puede apoyar la operación de la zona y la decisión de respaldo, siempre que se cumplan condiciones medibles y nunca como autorización de apertura.
+- **Caso base (S00).** P1 bombea 104,4 L/s a una altura de 23,16 m, con un rendimiento del 84,2 % y una potencia eléctrica de 30,1 kW. Los tres toboganes reciben 28,0, 25,0 y 50,0 L/s, todos dentro de su rango seguro. La jornada consume 286,0 kWh (46,6 €).
+- **Avería sin respuesta (S02).** Si P1 falla a las 14:00 y no se hace nada, los tres toboganes se quedan sin agua y la disponibilidad del servicio cae al 38,9 %.
+- **Respaldo con la reserva (S03).** P2 no es capaz de alimentar los tres toboganes a la vez. El motor de decisión evaluó 14 opciones con EPANET y recomienda abrir **A+B**, reajustando las válvulas, con 14,1 kW. Así, la disponibilidad sube al 77,8 %. En cambio, mantener los tres abiertos (la «política ingenua») deja 15,75 horas·tobogán funcionando con agua insuficiente.
+- **Fuga (S04).** Una rotura de 20 cm² en el ramal A pierde 23,0 L/s y, además, baja el caudal de **todos** los ramales, no solo el del A. Si se aísla en 15 minutos, B y C siguen funcionando; si no, se pierden 542 m³ ese día.
+- **Detección (S01 e IA).** Comparar las medidas con lo que predice el modelo físico obtiene una puntuación F1 de 0,975, frente a 0,414 de las reglas de umbral fijo; la F1 es una nota de 0 a 1 que combina aciertos y falsas alarmas. Además, avisa del desgaste de P1 el día 2, frente al día 30, cuando el fallo funcional llega el día 38. Es un resultado optimista, ya que los datos son sintéticos.
+- **Inversiones (S09).** Una reserva igual a P1 elevaría la disponibilidad del día del fallo del 77,8 % al 97,2 %. Por otro lado, un variador de velocidad en P1 ahorraría 2.771 kWh por temporada (452 €), pero con nuestros supuestos no se amortiza en 10 años.
+
+**Decisión: «sí, con condiciones»** (apartado 16). El sistema puede apoyar la operación de la zona y la decisión de respaldo, siempre que se cumplan unas condiciones medibles y nunca como autorización para abrir una atracción.
 
 # 3. Introducción: cómo funciona el agua de un tobogán
 
-Un tobogán acuático necesita un caudal de agua continuo que lubrica el canal y controla la velocidad del usuario. Ese agua **no se consume**: una bomba la aspira del vaso de llegada, la eleva por una tubería a presión hasta la plataforma de salida, se vierte al canal y vuelve al vaso por gravedad en uno o dos minutos. Lo que sí se pierde es poco: evaporación, agua que sacan los bañistas, salpicaduras, lavado de filtros y fugas. Lo explicamos con detalle en `research/ESTADO_DEL_ARTE.md`; aquí basta con tres ideas:
+Antes de modelar nada, conviene entender el fenómeno físico, puesto que de él dependen todas las decisiones posteriores.
 
-1. **Caudal de circulación ≠ consumo.** En nuestro caso base recirculamos 3.570 m³ al día y las pérdidas netas estimadas son 11,85 m³ (S06): unas 301 veces menos.
-2. **Altura manométrica.** Es la «energía por unidad de peso» que la bomba da al agua, expresada en metros de columna de agua. Tiene que cubrir el desnivel hasta la tobera, la presión que necesita la tobera y las **pérdidas de carga** (la energía que se disipa por rozamiento en tuberías y accesorios).
-3. **Curva Q-H.** Cada bomba da más altura cuanto menos caudal impulsa. El punto donde trabaja de verdad es el cruce de su curva con la curva de la red. Por eso una bomba más pequeña no «da menos caudal a cada tobogán por igual»: algunos ramales se quedan sin agua antes que otros.
+Un tobogán acuático necesita un **caudal** continuo de agua: el volumen que pasa por un punto en cada segundo, que medimos en litros por segundo (L/s). Ese agua cumple dos funciones: lubrica el canal y controla la velocidad del usuario. Sin embargo, **no se consume**. Una bomba la aspira del vaso de llegada (la piscina donde termina el tobogán), la eleva por una tubería a presión hasta la plataforma de salida, se vierte en el canal y regresa al vaso por gravedad en uno o dos minutos. Lo que realmente se pierde es poco: la evaporación, el agua que sacan los bañistas al salir, las salpicaduras, el lavado de los filtros y las posibles fugas. La explicación completa está en `research/ESTADO_DEL_ARTE.md`. Para seguir esta memoria basta con tres ideas:
+
+1. **Caudal de circulación no es lo mismo que consumo.** En nuestro caso base recirculamos 3.570 m³ al día, mientras que las pérdidas netas estimadas son de solo 11,85 m³ (escenario S06), es decir, unas 301 veces menos. Confundir ambos conceptos llevaría a sobreestimar enormemente el gasto de agua.
+2. **Altura manométrica.** Es la energía que la bomba comunica a cada unidad de peso de agua, y se expresa en metros de columna de agua (m). Dicho de forma sencilla: «hasta qué altura sería capaz de subir el agua». Esa altura tiene que cubrir tres cosas: el desnivel hasta la tobera (la boquilla de salida en lo alto del tobogán), la presión que necesita la propia tobera y las **pérdidas de carga**, que son la energía que se disipa por rozamiento en tuberías, codos y válvulas.
+3. **Curva Q-H de una bomba.** Cada bomba da más altura cuanto menos caudal impulsa, y viceversa. Su punto de trabajo real es el cruce entre su curva y la curva de la red (la altura que la red exige para cada caudal). Por esta razón, una bomba más pequeña no reparte «un poco menos de agua a cada tobogán por igual». Al contrario, algunos ramales se quedan sin agua antes que otros, en concreto los que necesitan más altura.
 
 # 4. Pregunta, objetivos y criterios de éxito
 
-**Pregunta principal.** ¿Cómo podemos anticipar fallos del sistema de agua de la zona de toboganes, mantener el mayor servicio técnicamente admisible y escoger mejoras que reduzcan pérdidas, energía y tiempo de interrupción, con simulaciones reproducibles y datos fiables?
+**Pregunta principal.** ¿Cómo podemos anticipar fallos del sistema de agua de la zona de toboganes, mantener el mayor servicio técnicamente admisible y escoger mejoras que reduzcan las pérdidas, la energía y el tiempo de interrupción, apoyándonos en simulaciones reproducibles y en datos fiables?
 
-**Objetivos (medibles en este prototipo).**
+**Objetivos medibles del prototipo** (entre paréntesis, si se han alcanzado):
 
-1. Modelo EPANET 2.2 ejecutable sin errores ni avisos en el caso base, con el 100 % de los parámetros con procedencia (conseguido: 0 avisos; test de procedencia).
-2. Al menos diez escenarios reproducibles con KPI, series y explicación causal (conseguido: S00-S09).
-3. Comparar al menos tres métodos de detección con división por episodio y métricas estándar (conseguido: M0, M1, M2 y Isolation Forest).
-4. Motor de decisión que nunca elija una opción inviable y recomiende parar si no hay ninguna admisible (probado).
-5. Escena 3D interactiva sincronizada con EPANET (conseguido; capturas en `assets/capturas/`).
-6. Decisión empresarial con condiciones verificables y análisis económico con supuestos declarados (§14 y §16).
+1. Un modelo EPANET 2.2 que se ejecute sin errores ni avisos en el caso base y con el 100 % de los parámetros acompañados de su origen. *(Conseguido: 0 avisos del programa y una prueba automática que comprueba la procedencia de cada parámetro.)*
+2. Al menos diez escenarios reproducibles, cada uno con sus indicadores clave (KPI), series temporales y una explicación de las causas. *(Conseguido: S00 a S09.)*
+3. Comparar al menos tres métodos de detección, separando los datos por episodios completos para que el método no «haga trampa» viendo datos de prueba, y con métricas estándar. *(Conseguido: M0, M1, M2 e Isolation Forest.)*
+4. Un motor de decisión que nunca elija una opción insegura y que recomiende parar si no existe ninguna admisible. *(Probado con pruebas automáticas.)*
+5. Una escena 3D interactiva sincronizada con EPANET. *(Conseguido; capturas en `assets/capturas/`.)*
+6. Una decisión empresarial con condiciones verificables y un análisis económico con los supuestos declarados. *(Apartados 14 y 16.)*
 
-**Alcance.** Escala A: parque 3D completo como **contexto no simulado**. Escala B: zona de tres toboganes calculada en detalle. No hemos ampliado la red a todo el parque: no tendríamos datos para defenderla.
+**Alcance.** Trabajamos a dos escalas. Por un lado, el parque completo aparece en 3D como **contexto no simulado**, solo para situar la zona. Por otro lado, la zona de los tres toboganes se calcula en detalle. Deliberadamente no hemos ampliado el cálculo a todo el parque, ya que no tendríamos datos con los que defenderlo.
 
 # 5. Fuentes y clases de datos
 
-Hemos consultado 30 fuentes (legislación, fichas de fabricante, manual de EPANET, estadísticas oficiales y documentos docentes), todas con URL, fecha real de consulta y huella SHA-256 en `research/FUENTES.csv`. Cada parámetro del modelo tiene una fila en `research/MATRIZ_EQUIPOS.csv`.
+Hemos consultado 30 fuentes: legislación, fichas de fabricantes, el manual de EPANET, estadísticas oficiales y los documentos de la asignatura. Todas están registradas en `research/FUENTES.csv` con su dirección web, la fecha real de consulta y una huella SHA-256 del documento descargado. Esa huella es una especie de «DNI» del fichero, que demuestra que el documento es exactamente el que se leyó. Además, cada parámetro del modelo tiene su fila en `research/MATRIZ_EQUIPOS.csv`.
 
 | Dato | Valor | Clase | Fuente |
 |---|---|---|---|
@@ -61,79 +80,122 @@ Hemos consultado 30 fuentes (legislación, fichas de fabricante, manual de EPANE
 | Coeficientes de pérdidas singulares | 0,2-10 | A | Manual EPANET 2.2, tabla 3.3 |
 | Precio de la electricidad (no doméstico, 20-499 MWh, sin IVA, 2026-S1) | 0,1631 €/kWh | A | Eurostat nrg_pc_205 |
 | Coste unitario del agua, Galicia 2024 | 1,29 €/m³ | A (no es una tarifa) | INE |
-| Presión en tobera, cotas, longitudes, diámetros, pérdidas de agua, CAPEX | ver `parametros.yaml` | C | Hipótesis del equipo con sensibilidad |
+| Presión en tobera, cotas, longitudes, diámetros, pérdidas de agua, inversión | ver `parametros.yaml` | C | Hipótesis del equipo, con análisis de sensibilidad |
 
-Cuando faltó un dato seguimos la secuencia fuente primaria → misma familia → cálculo físico → hipótesis con rango (`research/DATOS_FALTANTES.md`). Por ejemplo, la ventana de TBG-C es ±15 % porque solo encontramos un valor publicado.
+Cuando faltaba un dato, seguimos siempre el mismo orden, documentado en `research/DATOS_FALTANTES.md`: primero, la fuente primaria; si no existía, un producto de la misma familia; después, un cálculo físico; y, solo en último lugar, una hipótesis con su rango. Por ejemplo, la ventana de caudal de TBG-C es de ±15 % porque únicamente encontramos un valor publicado para ese tipo de tobogán.
 
 # 6. Normativa y matriz de aplicabilidad
 
-Situamos el caso en Galicia a fecha 26/11/2026. El resumen está en `legal/INFORME_NORMATIVO.md` y la matriz de 33 requisitos en `legal/MATRIZ_NORMATIVA.csv`.
+Situamos el caso en Galicia, con la legislación consultada el 26/11/2026. El resumen está en `legal/INFORME_NORMATIVO.md` y la matriz completa, con 33 requisitos, en `legal/MATRIZ_NORMATIVA.csv`. Para cada norma analizamos si aplica, por qué y con qué límites:
 
-- **RD 742/2013** (criterios técnico-sanitarios de piscinas): aplica, porque un parque acuático es piscina de uso público tipo 1 (art. 2.2.a). La actualización del BOE de 06/11/2026 **solo deroga la disposición adicional tercera** (formación del personal), por el RD 952/2026 con efectos desde el 7/11/2026; el resto sigue vigente. Usamos sus umbrales del anexo I (pH 7,2-8,0, cierre < 6 o > 9; cloro libre 0,5-2,0 mg/L, cierre por ausencia o > 5; turbidez ≤ 5 UNF, cierre > 20) en el módulo de **alarmas** de calidad, con datos sintéticos.
-- **RD 952/2026** (biocidas): entra en vigor el 1/7/2027; condicionado en el tiempo.
-- **Decreto 119/2019 de Galicia**: aplica a todas las piscinas de Galicia; relevantes la dosificación independiente por vaso (art. 12.4), la calibración de medidores (art. 13.4) y los toboganes en zona acotada con normas técnicas (art. 16.4).
-- **RD 487/2022** (legionelosis, modificado por RD 614/2024): **condicionado** a agua ≥ 24 ºC con aerosolización; requiere datos reales.
-- **EN 1069-1:2026, DIN EN 1069-2:2026-09, UNE-EN 15288-1:2019+A1:2025, UNE-EN 13451-3:2023+A1:2026**: hemos verificado su existencia, edición y estado en la tienda de AENOR, **pero no su contenido**. El estándar existe, pero no hemos verificado el requisito detallado: requeriríamos acceso a la norma y revisión profesional. Por eso **ningún umbral del modelo se atribuye a una norma**.
+- **RD 742/2013** (criterios técnico-sanitarios de las piscinas). **Aplica**, ya que un parque acuático es una piscina de uso público de tipo 1 (art. 2.2.a). La actualización del BOE del 06/11/2026 **solo deroga la disposición adicional tercera** (la formación del personal), a través del RD 952/2026, con efectos desde el 7/11/2026; el resto sigue vigente. Utilizamos sus umbrales del anexo I en el módulo de **alarmas** de calidad del agua, con datos sintéticos:
+  - pH entre 7,2 y 8,0, con cierre si baja de 6 o supera 9;
+  - cloro libre entre 0,5 y 2,0 mg/L, con cierre por ausencia o si supera 5;
+  - turbidez de hasta 5 UNF, con cierre por encima de 20.
+- **RD 952/2026** (biocidas). Entra en vigor el 1/7/2027, por lo que su aplicación está **condicionada en el tiempo**.
+- **Decreto 119/2019 de Galicia.** Aplica a todas las piscinas de Galicia. Para nuestro caso resultan relevantes la dosificación independiente por vaso (art. 12.4), la calibración de los medidores (art. 13.4) y que los toboganes estén en una zona acotada y cumplan sus normas técnicas (art. 16.4).
+- **RD 487/2022** (prevención de la legionelosis, modificado por el RD 614/2024). Está **condicionado**: solo aplicaría si el agua estuviera a 24 ºC o más y se generaran aerosoles, algo que requeriría datos reales de temperatura.
+- **Normas técnicas de toboganes y equipamiento** (EN 1069-1:2026, DIN EN 1069-2:2026-09, UNE-EN 15288-1:2019+A1:2025, UNE-EN 13451-3:2023+A1:2026). Hemos verificado su existencia, edición y estado en la tienda de AENOR, **pero no su contenido**, ya que son normas de pago. En consecuencia, **ningún umbral del modelo se atribuye a una de estas normas**: atribuirles un valor sin haberlas leído sería inventarlo.
 
-**Consecuencia de diseño:** el sistema nunca muestra «apto» ni «aprobado», solo «cumple criterios del caso», y recuerda que el control de rutina del agua (RD 742/2013, anexo III) es previo a cualquier apertura.
+**Consecuencia para el diseño.** El sistema nunca muestra «apto» ni «aprobado». Como mucho, indica «cumple los criterios del caso» y recuerda que el control de rutina del agua (RD 742/2013, anexo III) debe hacerse antes de cualquier apertura.
 
 # 7. Arquitectura del gemelo y nivel de madurez
 
-<figure><img src="../engineering/P_ID/pid_zona_toboganes.png"><figcaption>Figura 1. P&amp;ID simplificado generado desde el mismo código que el .inp (IDs idénticos). Fuente: engineering/P_ID.</figcaption></figure>
+<figure><img src="../engineering/P_ID/pid_zona_toboganes.png"><figcaption>Figura 1. Esquema P&amp;ID simplificado de la zona (P&amp;ID: diagrama de tuberías e instrumentación). Se genera desde el mismo código que el modelo de EPANET, de modo que los identificadores coinciden. Fuente: engineering/P_ID.</figcaption></figure>
 
-El núcleo de cálculo es: parámetros con procedencia → generador del `.inp` → EPANET 2.2 → resultados → evaluación, sensores virtuales, IA, decisión y AquaBot → API FastAPI → dashboard 3D. **Un único origen de la verdad:** el frontend no contiene cifras de simulación (hay un test que lo comprueba).
+El núcleo de cálculo sigue una cadena sencilla:
 
-**Gemelo en vivo.** Sobre ese núcleo funciona un flujo de datos automático:
+1. Los parámetros, cada uno con su procedencia, se cargan en el sistema.
+2. Un generador construye con ellos el fichero del modelo (`.inp`).
+3. EPANET 2.2 lo calcula.
+4. Sobre sus resultados trabajan la evaluación, los sensores virtuales, la inteligencia artificial, el motor de decisión y AquaBot.
+5. Una API (la interfaz de programación que comunica el cálculo con la pantalla) se lo entrega al panel 3D.
 
-1. Un **activo simulado** (con parámetros ocultos al gemelo) publica 27 señales cada 2 s por MQTT, con valor, calidad y marca temporal.
-2. Un conector único las guarda en bruto en un lago de datos y las procesa.
-3. El modelo EPANET calibrado calcula el valor esperado de cada señal.
-4. Los residuos alimentan el diagnóstico y el motor de decisión.
-5. Un operador puede aplicar la recomendación, que vuelve al activo como comando y está sujeta a sus enclavamientos.
+Aplicamos un principio importante: **un único origen de la verdad**. El panel no contiene ninguna cifra escrita a mano, sino que todo lo que muestra procede del cálculo; hay una prueba automática que lo comprueba.
 
-Diseño completo en la documentación técnica (documentos 3 y 4).
+**El gemelo en vivo.** Sobre este núcleo funciona, además, un flujo de datos automático y continuo:
 
-**Madurez, con evidencia:** **nivel 4 de 5 (prescriptivo con lazo de retorno supervisado) sobre un activo simulado.** La escala es nuestra de trabajo: la de la guía no estaba disponible. Frente a una instalación real **no** es un gemelo: no recibe datos de campo y su modelo hidráulico solo está validado frente al simulador. El único modelo validado con datos reales es el de la bomba (catálogo del fabricante).
+1. Una **planta simulada**, que hace las veces de instalación real y cuyos parámetros internos el gemelo desconoce, publica 27 señales cada 2 segundos. Cada señal lleva su valor, su calidad y la hora a la que se midió. Lo hace mediante MQTT, un protocolo de mensajería ligero muy usado en la industria y en el Internet de las cosas.
+2. Un conector único recibe esas señales, las guarda tal cual en un **lago de datos** (un almacén de todo lo recibido, antes de procesarlo) y después las procesa.
+3. El modelo EPANET, previamente calibrado, calcula qué valor debería tener cada señal.
+4. La diferencia entre lo medido y lo esperado, llamada **residuo**, alimenta el diagnóstico y el motor de decisión.
+5. Un operador puede aplicar la recomendación. Esta vuelve a la planta en forma de orden, aunque la planta comprueba sus propias protecciones (enclavamientos) antes de ejecutarla.
+
+El diseño completo está en la Documentación técnica (documentos 3 y 4).
+
+**Nivel de madurez.** Situamos el sistema en el **nivel 4 de 5**: es prescriptivo, porque no solo describe y predice, sino que recomienda qué hacer, y tiene un lazo de retorno supervisado. No obstante, hay que matizarlo, ya que ese nivel se alcanza **sobre una planta simulada**. Frente a una instalación real **no** sería todavía un gemelo, puesto que no recibe datos de campo y su modelo hidráulico solo está validado frente al simulador. El único modelo validado con datos reales es el de la bomba, contrastado con el catálogo del fabricante.
 
 # 8. Modelo hidráulico en EPANET 2.2
 
-**Topología.** Vaso R0 (embalse de carga constante, lámina 100,00 m) → aspiración DN350 y prefiltro → bombas P1 (Lowara e-NSC 150-315/300, 30 kW) y P2 (e-NSC 125-250/150, 15 kW) con retención → colector DN300 → tres ramales con válvula de seccionamiento, zanja, válvula de equilibrado (TCV), montante con retención, válvula de aislamiento y tobera. Las toberas están a 112,0 (TBG-A), 115,0 (TBG-B) y 107,0 m (TBG-C).
+**Topología, es decir, cómo está conectada la red.** El agua sale del vaso R0, que EPANET trata como un embalse de nivel constante (lámina en la cota 100,00 m). A continuación:
+
+1. pasa por la tubería de aspiración (DN350) y por un prefiltro;
+2. entra en las bombas P1 (Lowara e-NSC 150-315/300, 30 kW) y P2 (e-NSC 125-250/150, 15 kW), cada una con su válvula de retención;
+3. se reúne en un colector (DN300);
+4. se reparte en tres ramales, cada uno con válvula de seccionamiento, tubería enterrada, válvula de equilibrado (TCV), tubería vertical con retención, válvula de aislamiento y tobera.
+
+Las toberas están a 112,0 m (TBG-A), 115,0 m (TBG-B) y 107,0 m (TBG-C). DN es el diámetro nominal en milímetros. Las válvulas de retención solo dejan pasar el agua en un sentido. Las TCV (*throttle control valves*) son válvulas que se cierran parcialmente para frenar el agua y repartir el caudal entre ramales.
 
 **Decisiones de modelado clave** (detalle en `docs/DECISIONES.md`):
 
-- **Toberas como emisores** (q = C·p^0,5, descarga a la atmósfera): una bomba incapaz entrega menos caudal. Con demandas fijas (DDA) y solo P2, EPANET «serviría» 103 L/s con -11,7 m de presión en las toberas, un resultado imposible; con emisores da 72,8 L/s.
-- **Retenciones en los montantes:** en la primera prueba, con las bombas paradas, el emisor de EPANET 2.2 dejaba entrar agua por las toberas altas y salir por la baja. Lo detectamos con un test de «agua mágica» y lo corregimos con un componente real.
-- **By-pass de caudal mínimo** (DN20): sin él, la bolsa de agua entre retenciones quedaba desconectada y EPANET le asignaba una carga arbitraria que impedía arrancar P2. Con él, **ningún escenario produce avisos del solver**.
-- **Equilibrado de ramales:** simulamos la puesta en marcha ajustando las TCV hasta el caudal de diseño (error < 0,05 L/s).
+- **Toberas como emisores.** Un emisor es un orificio cuyo caudal depende de la presión: más presión, más caudal (q = C·p^0,5). Así, si la bomba no tiene fuerza suficiente, el modelo entrega menos agua, como pasaría en la realidad. La alternativa, fijar una demanda constante (en inglés, *demand driven analysis*, DDA), da resultados imposibles: con solo P2, EPANET «serviría» 103 L/s con una presión de -11,7 m en las toberas, es decir, negativa. Con emisores, en cambio, da 72,8 L/s.
+- **Válvulas de retención en las tuberías verticales.** En la primera prueba, con las bombas paradas, EPANET dejaba entrar agua por las toberas altas y salir por la baja: un «agua mágica» que no puede existir. Lo detectamos con una prueba automática y lo corregimos añadiendo un componente que también existiría en la realidad.
+- **Bypass de caudal mínimo (DN20).** Es una pequeña tubería de derivación. Sin él, el agua atrapada entre dos retenciones quedaba aislada y EPANET le asignaba una presión arbitraria que impedía arrancar P2. Con él, **ningún escenario produce avisos del programa**.
+- **Equilibrado de ramales.** Simulamos la puesta en marcha real, en la que un técnico ajusta las TCV hasta que cada tobogán recibe su caudal de diseño. Nuestro ajuste deja un error inferior a 0,05 L/s.
 
-**Selección de la bomba (calculando antes la altura).** El ramal crítico (TBG-B) necesita ~19,9 m de altura de bomba con su válvula abierta. Comparamos tres modelos con EPANET, nuevos y envejecidos (ε = 0,05 mm y −5 % de altura):
+**Selección de la bomba, calculando primero lo que pide la red.** Antes de elegir la bomba, calculamos que el ramal más exigente (TBG-B, el de la tobera más alta) necesita unos 19,9 m de altura con su válvula abierta. Después comparamos tres modelos con EPANET, tanto nuevos como envejecidos. Simulamos el envejecimiento con tuberías algo más rugosas (rugosidad ε = 0,05 mm) y un 5 % menos de altura en la bomba:
 
 | Candidata | P eléctrica nueva [kW] | Margen en TBG-B nueva [m] | Margen envejecida [m] | Decisión |
 |---|---|---|---|---|
-| e-NSC 150-250/300 | 27,47 | 1,38 | 0,12 | Descartada: sin margen al envejecer |
+| e-NSC 150-250/300 | 27,47 | 1,38 | 0,12 | Descartada: se queda sin margen al envejecer |
 | **e-NSC 150-315/300** | 30,10 | 3,23 | 1,89 | **Elegida (P1)** |
-| e-NSC 150-315/370 | 35,76 | 7,85 | — | Descartada: +5,7 kW que se queman en válvulas |
+| e-NSC 150-315/370 | 35,76 | 7,85 | — | Descartada: +5,7 kW que se pierden frenando el agua en las válvulas |
 
-**Cálculo independiente.** Recalculamos a mano velocidades y pérdidas (Darcy-Weisbach con Swamee-Jain) y la ecuación de energía en el ramal B. La máxima diferencia con EPANET en un tramo es 0,042 m; el error de continuidad en los nudos 2,3e-05 L/s; el residuo de la ecuación de energía 2e-06 m; la altura de P1 por la curva del catálogo 23,158 m frente a 23,158 m en EPANET. La energía de la jornada es 285,99 kWh con nuestro cálculo y 286,12 kWh según el informe de energía de EPANET (rendimiento combinado medio 78,67 %). Detalle en `engineering/MEMORIA_CALCULO.md`.
+**Comprobación independiente, a mano.** Para no fiarnos ciegamente del programa, recalculamos por nuestra cuenta las velocidades y las pérdidas, con la ecuación de Darcy-Weisbach y el factor de rozamiento de Swamee-Jain, y comprobamos la ecuación de la energía en el ramal B. Los resultados coinciden:
 
-<figure><img src="../results/S00/S00_caudales.png"><figcaption>Figura 2. S00: caudal por tobogán en la jornada (EPS de 24 h, paso de 5 min). Bandas: ventana del caso. Fuente: results/S00/timeseries.csv.</figcaption></figure>
+| Comprobación | Resultado |
+|---|---|
+| Máxima diferencia con EPANET en un tramo | 0,042 m |
+| Error de continuidad en los nudos (el agua que entra en cada nudo es la que sale) | 2,3e-05 L/s |
+| Residuo de la ecuación de la energía | 2e-06 m |
+| Altura de P1: según la curva del catálogo / según EPANET | 23,158 m / 23,158 m |
+| Energía de la jornada: nuestro cálculo / informe de EPANET | 285,99 kWh / 286,12 kWh |
+| Rendimiento combinado medio | 78,67 % |
 
-**Instante frente a periodo extendido.** A las 13:00, la foto fija y la EPS dan exactamente el mismo caudal porque el vaso es de carga constante y los toboganes no cambian de demanda: aquí la EPS aporta los arranques, paradas y eventos, no la evolución de un depósito como en la práctica de Outeiro.
+El detalle está en `engineering/MEMORIA_CALCULO.md`.
+
+<figure><img src="../results/S00/S00_caudales.png"><figcaption>Figura 2. S00: caudal por tobogán a lo largo de la jornada (simulación de 24 h con pasos de 5 minutos). Las bandas indican el rango seguro de cada tobogán. Fuente: results/S00/timeseries.csv.</figcaption></figure>
+
+**Una foto fija frente a toda la jornada.** EPANET puede calcular un instante concreto o un periodo extendido (EPS, *extended period simulation*), que encadena instantes a lo largo del día. A las 13:00, ambos cálculos dan exactamente el mismo caudal, puesto que el vaso tiene nivel constante y los toboganes no cambian su demanda. Por tanto, en este caso la simulación de la jornada aporta sobre todo los arranques, las paradas y los eventos (averías, fugas), y no la evolución del nivel de un depósito.
 
 # 9. Software desarrollado
 
-- **Motor y escenarios** (`backend/app/aquatwin/`): parámetros con validación de procedencia, generador `.inp`, ejecución de EPANET, evaluación, escenarios S00-S09, balance del vaso, análisis.
-- **Sensores virtuales:** lecturas cada minuto a partir de EPANET con ruido según una clase de precisión supuesta, y fallos inyectados (sesgo, congelado, deriva, pérdida de paquetes, latencia). Cada lectura está etiquetada `SINTETICO_CON_RUIDO` o `FALLO_INYECTADO`.
-- **IA:** M0 (umbrales), M1 (residuos físicos con EWMA y diagnóstico por firmas), M2 (bosque aleatorio) e Isolation Forest (§11).
-- **Motor prescriptivo:** enumera bombas × combinaciones de toboganes × reequilibrado × velocidad, ejecuta EPANET en cada una y ordena por seguridad → servicio → energía → intervención. Si nada cumple, recomienda «PARADA / REVISIÓN POR PERSONAL COMPETENTE».
-- **AquaBot:** modo offline determinista (plantillas sobre resultados, con citas); reformulación opcional con un LLM solo si se activa por variable de entorno y descartada si introduce cifras nuevas.
-- **API y dashboard 3D** (FastAPI + Three.js): ocho pestañas; laboratorio que ejecuta EPANET en vivo; la escena refleja estados y caudales.
+El software se organiza en varios bloques, cada uno con una función clara:
 
-<figure><img src="../assets/capturas/02_S03_respaldo_toboganes_3D.png"><figcaption>Figura 3. Captura auténtica del dashboard: S03 a las 15:00 (P1 averiada, P2 en marcha, TBG-C fuera de servicio). El parque fuera de la zona modelada aparece como «entorno contextual no simulado».</figcaption></figure>
+- **Motor y escenarios** (`backend/app/aquatwin/`). Valida la procedencia de los parámetros, genera el modelo, ejecuta EPANET, evalúa los resultados, simula los escenarios S00 a S09, calcula el balance de agua del vaso y realiza los análisis.
+- **Sensores virtuales.** Generan lecturas cada minuto a partir de EPANET. Les añaden el error aleatorio propio de un instrumento real, según una clase de precisión supuesta, y les inyectan fallos a propósito: desviación sistemática (sesgo), lectura congelada, deriva lenta, pérdida de datos y retraso. Cada lectura queda etiquetada como `SINTETICO_CON_RUIDO` o `FALLO_INYECTADO`, de modo que nunca se confunde con una medida real.
+- **Inteligencia artificial.** Incluye tres detectores más uno de referencia, que comparamos en el apartado 11:
+  - M0, reglas de umbral;
+  - M1, residuos frente al modelo físico;
+  - M2, un bosque aleatorio, un método de aprendizaje automático que combina muchos árboles de decisión;
+  - Isolation Forest, un método que busca datos «raros» sin saber qué es un fallo.
+- **Motor de decisión.** Prueba todas las combinaciones de bombas, toboganes abiertos, reajuste de válvulas y velocidad, y ejecuta EPANET en cada una. Después las ordena por este criterio: primero la seguridad, después el servicio, luego la energía y, por último, la menor intervención. Si ninguna cumple, recomienda «PARADA / REVISIÓN POR PERSONAL COMPETENTE».
+- **AquaBot.** Funciona sin conexión y de forma determinista: siempre da la misma respuesta a la misma pregunta, construida con los resultados y citando su origen. Opcionalmente puede reformular el texto con un modelo de lenguaje, pero esa versión se descarta si introduce alguna cifra que no esté en los resultados.
+- **API y panel 3D.** Usan FastAPI para el servidor y Three.js para los gráficos 3D. El panel tiene una pestaña en vivo y ocho de análisis, entre ellas un laboratorio que ejecuta EPANET al momento; la escena 3D refleja los estados y los caudales.
+
+<figure><img src="../assets/capturas/02_S03_respaldo_toboganes_3D.png"><figcaption>Figura 3. Captura real del panel: escenario S03 a las 15:00 (P1 averiada, P2 en marcha, TBG-C fuera de servicio). El parque fuera de la zona modelada aparece como «entorno contextual no simulado».</figcaption></figure>
 
 # 10. Diseño experimental y trazabilidad
 
-Todos los escenarios parten del **mismo modelo base**; cada cálculo crea una configuración nueva, así que ningún fallo queda «puesto» para el siguiente (hay un test). Cada carpeta `results/<ID>/` contiene ficha (pregunta, configuración, fecha, motor, huella de parámetros, semilla), `.inp`, `.rpt`, serie temporal, KPI, figuras y explicación; `results/manifest.json` los indexa.
+Todos los escenarios parten del **mismo modelo base**, y cada cálculo crea una configuración nueva. De este modo, ningún fallo se queda «puesto» por error para el escenario siguiente; existe además una prueba automática que lo garantiza.
+
+Cada carpeta `results/<ID>/` contiene lo necesario para que cualquiera repita y entienda el resultado:
+
+- una ficha con la pregunta, la configuración, la fecha, el motor, la huella de parámetros y la semilla aleatoria;
+- el modelo (`.inp`) y el informe de EPANET (`.rpt`);
+- la serie temporal, los indicadores, las figuras y la explicación.
+
+El fichero `results/manifest.json` los indexa todos.
 
 | ID | Pregunta | Qué cambia | Evento |
 |---|---|---|---|
@@ -141,20 +203,24 @@ Todos los escenarios parten del **mismo modelo base**; cada cálculo crea una co
 | S01 | ¿Detectamos la degradación antes del fallo? | Altura de P1 −0,4 %/día (C) | 45 días |
 | S02 | ¿Qué queda si cae P1 sin respuesta? | P1 cerrada | 14:00 |
 | S03 | ¿Qué es admisible con P2? | P1 cae; P2 arranca; cierres | 14:00 / 14:15 |
-| S04 | ¿Qué zona pierde capacidad con una rotura y cómo se aísla? | Orificio 20 cm² en el ramal A (C) | 13:00 / 13:15 |
-| S05 | ¿Se distinguen fallos encadenados? | P1 −8 %, fuga 6 cm², sesgo +10 % en FT-B | 12:00 / 13:00 |
+| S04 | ¿Qué zona pierde capacidad con una rotura y cómo se aísla? | Orificio de 20 cm² en el ramal A (C) | 13:00 / 13:15 |
+| S05 | ¿Se distinguen fallos encadenados? | P1 −8 %, fuga de 6 cm², sesgo +10 % en FT-B | 12:00 / 13:00 |
 | S06 | ¿Cómo es el balance de agua? | Pérdidas y reposición (C) | — |
 | S07 | ¿Qué margen tienen otras combinaciones? | Combinaciones y variador | — |
-| S08 | ¿Cuándo deja de ser fiable la recomendación? | Sensores congelados, pérdidas, latencia | 12:30 / 13:00 |
+| S08 | ¿Cuándo deja de ser fiable la recomendación? | Sensores congelados, pérdidas, retraso | 12:30 / 13:00 |
 | S09 | ¿Qué mejora aporta más? | Reserva igual, DN200, variador, sensores | — |
 
 # 11. Resultados y explicación causal
 
+En este apartado no nos limitamos a dar cifras, sino que explicamos **por qué** ocurre cada cosa, ya que entender la causa es lo que permite decidir bien.
+
 ## 11.1 Avería de P1 sin respuesta (S02)
-A las 14:00 la presión del colector pasa de 24,53 a 2,50 m y el caudal a cero en los tres ramales. **Causa:** sin bomba no hay energía para elevar el agua 7-15 m hasta las toberas; las retenciones evitan que la red se vacíe hacia el vaso por la bomba, pero no generan caudal. La disponibilidad cae a 38,9 %.
+A las 14:00 la presión del colector pasa de 24,53 a 2,50 m y el caudal cae a cero en los tres ramales. **Causa:** sin bomba no hay energía para elevar el agua entre 7 y 15 m hasta las toberas. Las válvulas de retención evitan que la red se vacíe hacia el vaso a través de la bomba, pero no pueden generar caudal. En consecuencia, la disponibilidad del servicio cae al 38,9 %.
 
 ## 11.2 Respaldo con P2 (S03): la decisión central
-Con todo abierto, P2 trabaja a la derecha de su curva y da 19,5, 12,7 y 40,6 L/s: **los tres por debajo de su mínimo**. TBG-B, la tobera más alta, es la más perjudicada porque necesita más altura: cuando P2 da poca presión, el agua se va por los ramales «fáciles». El motor evaluó estas opciones con EPANET:
+Si, tras la avería, se arranca P2 y se dejan los tres toboganes abiertos, P2 trabaja en la zona derecha de su curva (mucho caudal y poca altura) y da 19,5, 12,7 y 40,6 L/s: **los tres por debajo de su mínimo seguro**. TBG-B, la tobera más alta, es la más perjudicada. La razón es que, cuando la bomba da poca presión, el agua se escapa por los ramales «fáciles», los que exigen menos altura.
+
+Por este motivo, el motor de decisión evaluó con EPANET las siguientes opciones:
 
 | Abiertos | Reequilibrado | Q A [L/s] | Q B [L/s] | Q C [L/s] | P [kW] | Admisible | Motivo (primer motivo de rechazo) |
 |---|---|---|---|---|---|---|---|
@@ -173,39 +239,85 @@ Con todo abierto, P2 trabaja a la derecha de su curva y da 19,5, 12,7 y 40,6 L/s
 | A+B+C | no | 19,5 | 12,7 | 40,6 | 15,66 | no | TBG-A: 19.5 L/s por debajo de su ventana [25.0, 33.3] L/s |
 | A+B+C | sí | 25,4 | 4,5 | 50,0 | 16,01 | no | TBG-A: 25.4 L/s dentro de la ventana pero sin el margen del 5% [26.2, 31.6] L/s |
 
-Hay 3 combinaciones admisibles de dos toboganes. Gana **A+B** con reequilibrado porque, a igual servicio (dos toboganes), consume menos (14,1 kW). Sin reequilibrar, A+B se queda a 26,2 L/s en TBG-A, dentro de la ventana pero sin el margen del 5 % que exigimos para cubrir la incertidumbre del modelo. En la jornada, aplicando la recomendación a las 14:15, la disponibilidad es 77,8 % frente a 38,9 % de la política ingenua, que además mantiene 15,75 horas·tobogán con caudal insuficiente.
+Hay 3 combinaciones admisibles de dos toboganes. Gana **A+B** con reequilibrado porque, ofreciendo el mismo servicio (dos toboganes), consume menos (14,1 kW). Conviene fijarse en un detalle: sin reequilibrar, A+B deja TBG-A en 26,2 L/s. Ese valor está dentro de su rango, pero no tiene el margen del 5 % que exigimos para cubrir la incertidumbre del modelo, y por eso se descarta. A lo largo de la jornada, aplicando la recomendación a las 14:15, la disponibilidad es del 77,8 %. En cambio, con la política ingenua es del 38,9 % y, además, deja 15,75 horas·tobogán con caudal insuficiente, lo cual supone un riesgo para los usuarios.
 
-<figure><img src="../results/S03/S03_opciones.png"><figcaption>Figura 4. S03: potencia de P2 por combinación sin reequilibrar; verde = admisible. Fuente: results/S03/kpis.json.</figcaption></figure>
+<figure><img src="../results/S03/S03_opciones.png"><figcaption>Figura 4. S03: potencia de P2 en cada combinación sin reequilibrar; en verde, las admisibles. Fuente: results/S03/kpis.json.</figcaption></figure>
 
 ## 11.3 Rotura en el ramal A (S04)
-El orificio descarga 23,0 L/s. P1 pasa de 103,1 a 112,9 L/s entregados (incluida la fuga) y su altura baja: la presión del colector cae de 24,53 a 22,55 m y **todos** los ramales pierden caudal (A 22,3, B 21,1, C 46,6 L/s). TBG-A, aguas abajo de la fuga, sale de su ventana. **La fuga no es un problema solo del ramal A.** Al cerrar VS-A (13:15) la fuga se anula; B y C reciben 29,9 y 54,7 L/s porque el colector sube a 27,36 m. La disponibilidad es la misma con y sin aislar (75,9 % y 75,9 %) porque TBG-A queda inservible en ambos casos; lo que cambia es el agua (sin aislar se pierden 542 m³, aislando 20,7 m³) y el riesgo: sin aislar, TBG-A funciona 6,50 horas con caudal insuficiente. Tras aislar, el motor recomienda B+C con P2 reequilibrada (15,5 kW): con P1 sin reequilibrar, TBG-C quedaría a 54,7 L/s, sin margen respecto a su máximo.
+El orificio de la rotura descarga 23,0 L/s. Como consecuencia, P1 pasa de entregar 103,1 a 112,9 L/s (fuga incluida) y, al trabajar con más caudal, su altura baja. La presión del colector cae de 24,53 a 22,55 m y, por tanto, **todos** los ramales pierden caudal: A 22,3, B 21,1 y C 46,6 L/s. TBG-A, situado aguas abajo de la fuga, sale de su rango seguro. La conclusión es clara: **una fuga no es un problema solo del ramal donde ocurre**.
+
+Al cerrar la válvula de seccionamiento VS-A (13:15), la fuga se anula. B y C reciben entonces 29,9 y 54,7 L/s, ya que la presión del colector sube a 27,36 m.
+
+Curiosamente, la disponibilidad es la misma con y sin aislar (75,9 % y 75,9 %), puesto que TBG-A queda inservible en ambos casos. Sin embargo, lo que cambia es muy relevante:
+
+- el agua: sin aislar se pierden 542 m³, y aislando, 20,7 m³;
+- el riesgo: sin aislar, TBG-A funciona 6,50 horas con caudal insuficiente.
+
+Tras aislar, el motor recomienda B+C con P2 reequilibrada (15,5 kW), ya que con P1 sin reequilibrar TBG-C quedaría en 54,7 L/s, sin margen respecto a su máximo.
 
 <figure><img src="../results/S04/S04_caudales.png"><figcaption>Figura 5. S04: caudales con la fuga (13:00) y tras aislar VS-A (13:15). Fuente: results/S04/timeseries.csv.</figcaption></figure>
 
 ## 11.4 Degradación progresiva (S01)
-Con una pérdida hipotética de 0,4 % de altura al día, el primer tobogán que sale de su ventana es **TBG-A**, el día 38. No es el más alto, sino el de ventana relativa más estrecha (−10,7 % entre diseño y mínimo). M1 declara alarma sostenida el día 2 (36 días de anticipación) y M0 el día 30 (8 días). Con PT-HDR, PT-ASP y FT-TOT estimamos el factor de altura de la bomba con un error máximo de 0,037. No podemos prometer el día real de rotura.
+Suponemos que P1 pierde un 0,4 % de altura al día por desgaste, una hipótesis de clase C. En ese caso, el primer tobogán que sale de su rango es **TBG-A**, el día 38. Llama la atención que no sea el más alto, sino el que tiene la ventana relativa más estrecha: solo un −10,7 % entre su caudal de diseño y su mínimo.
 
-<figure><img src="../results/S01/S01_alarmas.png"><figcaption>Figura 6. S01: fracción de la jornada en alarma por día de desgaste. Datos sintéticos (semillas 7000 + día).</figcaption></figure>
+M1 declara una alarma sostenida el día 2, es decir, con 36 días de anticipación, mientras que M0 lo hace el día 30 (8 días). Además, con los sensores de presión (PT-HDR y PT-ASP) y el caudalímetro total (FT-TOT) estimamos el factor de altura de la bomba con un error máximo de 0,037. Aun así, no podemos prometer el día exacto en que se rompería.
+
+<figure><img src="../results/S01/S01_alarmas.png"><figcaption>Figura 6. S01: fracción de la jornada en alarma según el día de desgaste. Datos sintéticos (semillas 7000 + día).</figcaption></figure>
 
 ## 11.5 Fallos encadenados (S05)
-El desgaste solo baja TBG-B de 25,04 a 23,08 L/s; la fuga sola a 23,79; juntos a 22,00 L/s (la suma de efectos aislados daría 21,83): casi aditivos, con una pequeña interacción por la curva de la bomba. M1, comparando cada fase con la anterior, diagnostica «degradacion_bomba» al inicio, «sesgo_sensor (FT-B)» a las 12:00 y «fuga_ramal_A» a las 13:00: distingue las tres causas aunque se superpongan.
+En la realidad, los fallos no siempre llegan de uno en uno, así que probamos tres a la vez:
+
+- el desgaste solo baja TBG-B de 25,04 a 23,08 L/s;
+- la fuga sola lo baja a 23,79 L/s;
+- juntos lo bajan a 22,00 L/s, mientras que la suma de sus efectos por separado daría 21,83.
+
+Es decir, los efectos son casi aditivos, con una pequeña interacción debida a la curva de la bomba. Lo más interesante es que M1, comparando cada fase con la anterior, diagnostica «degradacion_bomba» al inicio, «sesgo_sensor (FT-B)» a las 12:00 y «fuga_ramal_A» a las 13:00. Por tanto, distingue las tres causas aunque se superpongan.
 
 ## 11.6 Agua y nivel del vaso (S06)
-Pérdidas netas diarias 11,85 m³ (evaporación 1,80, arrastre 4,05, lavado 6,0) frente a 3.570 m³ recirculados. El nivel baja -2,63 cm al arrancar (agua en tránsito por los canales). Bajar el vaso 20 cm cambia los caudales como máximo 0,18 L/s: la hipótesis de carga constante vale en operación normal. Con la fuga sin aislar y sin reposición, el descenso admisible supuesto (15 cm) se supera a las 13:43 y al cierre el nivel habría bajado 122 cm: ahí habría que modelar el vaso como depósito.
+Las pérdidas netas diarias son de 11,85 m³ (evaporación 1,80, arrastre 4,05 y lavado de filtros 6,0), frente a 3.570 m³ recirculados. Al arrancar, el nivel del vaso baja -2,63 cm, ya que parte del agua está «en tránsito» por los canales. Si el vaso bajara 20 cm, los caudales cambiarían como mucho 0,18 L/s; por tanto, suponer el nivel constante es válido en operación normal.
+
+Sin embargo, con la fuga sin aislar y sin reponer agua, el descenso admisible supuesto (15 cm) se supera a las 13:43, y al cierre el nivel habría bajado 122 cm. En esa situación ya habría que modelar el vaso como un depósito de nivel variable.
 
 ## 11.7 Otras combinaciones y variador (S07)
-Cerrar un tobogán **no** es neutro: con P1 a velocidad fija y solo A+B abiertos, TBG-A recibe 33,9 L/s, por encima de su máximo, porque P1 sube su altura al bajar el caudal y las válvulas, ajustadas para tres ramales, ya no frenan bastante. Con variador, P1 a 0,84 de su velocidad lo resuelve con 15,4 kW. Con los tres abiertos, el variador a 0,95 reduce la potencia de 30,10 a 26,93 kW manteniendo el caudal de diseño.
+Cerrar un tobogán **no** es neutro para los demás. Con P1 a velocidad fija y solo A+B abiertos, TBG-A recibe 33,9 L/s, por encima de su máximo. Esto se debe a que P1 sube su altura al bajar el caudal y las válvulas, ajustadas para tres ramales, ya no frenan lo suficiente.
+
+En cambio, con un **variador** (un equipo que regula la velocidad de giro de la bomba) basta con que P1 funcione al 0,84 de su velocidad para resolverlo, con 15,4 kW. Con los tres toboganes abiertos, el variador al 0,95 reduce la potencia de 30,10 a 26,93 kW, manteniendo el caudal de diseño.
 
 ## 11.8 Sensores averiados (S08)
-Si FT-A se congela a las 12:30, a las 13:30 sigue leyendo 28,42 L/s cuando TBG-A recibe en realidad 22,28 L/s (por debajo de su mínimo). M1 avisa a las 12:39 («indeterminado») y a las 12:44 identifica «sensor congelado» en FT-A, antes de que aparezca la fuga. La latencia de 5 min retrasa 5 min la detección. Con un sensor esencial no fiable, la salida del motor pasa a «PARADA / REVISIÓN POR PERSONAL COMPETENTE».
+Un sensor averiado puede engañar más que no tener sensor. Si el caudalímetro FT-A se congela a las 12:30, a las 13:30 sigue marcando 28,42 L/s cuando TBG-A recibe en realidad 22,28 L/s, por debajo de su mínimo.
 
-# 12. Calibración sintética, verificación, incertidumbre y sensibilidad
+M1 avisa a las 12:39 con un diagnóstico «indeterminado» y, a las 12:44, identifica «sensor congelado» en FT-A, antes de que aparezca la fuga. Un retraso de 5 minutos en la transmisión retrasa la detección 5 minutos. En consecuencia, cuando un sensor esencial deja de ser fiable, la salida del motor de decisión pasa a «PARADA / REVISIÓN POR PERSONAL COMPETENTE».
 
-**Verificación del código.** §8 y `tests/` (105 pruebas): conversiones, continuidad, energía, bomba sobre su curva, ley del orificio, «agua mágica», reinicio de escenarios, regresión con versión de solver fijada.
+# 12. Calibración, verificación, incertidumbre y sensibilidad
 
-**Calibración (demostración metodológica, no de campo).** No tenemos medidas reales. Creamos una «verdad virtual» con rugosidad 0,035 mm, factor de altura 0,962, presión de tobera 1,7 m y un prefiltro 1,5 veces más sucio que el modelo no conoce, y ajustamos por rejilla con medidas sintéticas en tres configuraciones. Resultado: factor de altura 0,960 (bien identificado), presión de tobera 1,8 m (cerca), rugosidad 0,010 mm (intervalo compatible 0,0015-0,02 mm: **no identificable** con estos sensores). El RMSE de FT-TOT baja de 3,15 a 0,10 L/s. Lo más importante: **sin calibrar, M1 estaría en alarma el 99,7 % de una jornada sin fallos**; calibrado, el 52,6 %; con una corrección de sesgo de una jornada de puesta en marcha, el 0,0 %. La decisión con P2 no cambia (9 → 8 opciones admisibles).
+**Verificación del código.** Verificar consiste en comprobar que el programa calcula lo que pretendemos que calcule. Además de la comprobación a mano del apartado 8, las 106 pruebas automáticas de `tests/` verifican, entre otras cosas:
 
-**Sensibilidad.** Variamos un parámetro cada vez:
+- las conversiones de unidades, la continuidad y la ecuación de la energía;
+- que la bomba trabaja sobre su curva y que la fuga sigue la ley del orificio;
+- que no aparece el «agua mágica»;
+- que cada escenario empieza desde cero;
+- que los resultados no cambian entre versiones del programa (prueba de regresión).
+
+**Calibración: demostración del método.** Calibrar consiste en ajustar los parámetros inciertos del modelo para que reproduzca las medidas. Como no tenemos medidas reales, hemos creado una «verdad virtual» con valores que el calibrador desconoce:
+
+- una rugosidad de 0,035 mm;
+- un factor de altura de 0,962;
+- una presión de tobera de 1,7 m;
+- un prefiltro 1,5 veces más sucio de lo que el modelo cree.
+
+A partir de medidas sintéticas en tres configuraciones, probamos sistemáticamente combinaciones de valores (búsqueda por rejilla). El resultado es instructivo:
+
+- el factor de altura (0,960) queda bien identificado;
+- la presión de tobera (1,8 m) queda cerca del valor verdadero;
+- la rugosidad (0,010 mm, con un intervalo compatible de 0,0015-0,02 mm) **no se puede identificar** con estos sensores, porque apenas influye en lo que miden.
+
+El error típico (RMSE, la raíz del error cuadrático medio) de FT-TOT baja de 3,15 a 0,10 L/s.
+
+Lo más importante, sin embargo, es otra cifra: **sin calibrar, M1 estaría en alarma el 99,7 % de una jornada sin fallos**. Calibrado, ese porcentaje baja al 52,6 %, y con una corrección de sesgo basada en una jornada de puesta en marcha, al 0,0 %. La decisión con P2 no cambia (9 → 8 opciones admisibles).
+
+Además, en el gemelo en vivo repetimos la calibración con los datos que llegan de la planta simulada por MQTT, y la validamos en configuraciones que no se usaron para ajustarla; el detalle está en la ficha M-HID de la Documentación técnica.
+
+**Análisis de sensibilidad.** Para saber qué hipótesis podrían cambiar las conclusiones, variamos un parámetro cada vez y observamos el efecto:
 
 | Parámetro | Valor | Q A base | Q B base | Q C base | Mejor opción con P2 | Nº admisibles con P2 |
 |---|---|---|---|---|---|---|
@@ -227,55 +339,76 @@ Si FT-A se congela a las 12:30, a las 13:30 sigue leyendo 28,42 L/s cuando TBG-A
 | ventana_TBG-C_rel | 0.15 | 28,03 | 25,04 | 50,03 | A+B | 9 |
 | ventana_TBG-C_rel | 0.2 | 28,03 | 25,04 | 50,03 | A+B | 9 |
 
-Ninguna variación probada cambia la opción recomendada con P2; sí cambian el margen y el número de opciones admisibles (sobre todo la presión de tobera y la altura real de P2). **Datos que más merecería medir:** presión necesaria en las toberas, curva real de P2 y caudal por ramal.
+Ninguna de las variaciones probadas cambia la opción recomendada con P2. Sí cambian, en cambio, el margen y el número de opciones admisibles, sobre todo con la presión de tobera y la altura real de P2. De ahí se deduce qué **datos merecería más la pena medir**: la presión que necesitan las toberas, la curva real de P2 y el caudal de cada ramal.
 
 # 13. Seguridad, AMFE y decisiones que no autorizamos
 
-El AMFE (`engineering/AMFE_RIESGOS.md`) cubre diez modos de fallo con causa, variable observable, efecto físico con evidencia, detección, mitigación y límite. Su escala de prioridad es **académica**. Interlocks conceptuales: sin caudal por ramal o presión de colector fiables → parada/revisión; ninguna opción admisible → parada; avería de bomba → estudio de contingencia automático; calidad del agua → solo alerta y decisión humana.
+Para analizar los riesgos utilizamos un **AMFE** (análisis modal de fallos y efectos), una técnica que recorre sistemáticamente cada forma en que algo puede fallar. Está en `engineering/AMFE_RIESGOS.md` y cubre diez modos de fallo. Para cada uno se indican la causa, la variable en la que se notaría, el efecto físico con su evidencia, cómo se detecta, cómo se mitiga y sus límites. Su escala de prioridad es **académica**: sirve para ordenar los riesgos, no para certificar nada.
 
-**Lo que el sistema no decide nunca:** abrir una atracción, declarar apta el agua, aprobar una instalación o actuar sobre equipos. Tampoco calcula transitorios, succión en rejillas ni el comportamiento del usuario en el canal.
+A partir de él definimos unos **enclavamientos conceptuales**, es decir, reglas que bloquean decisiones peligrosas:
+
+- si no hay medidas fiables de caudal por ramal o de presión de colector, se recomienda parar y revisar;
+- si ninguna opción es admisible, se recomienda parar;
+- ante una avería de bomba, se lanza automáticamente el estudio de contingencia;
+- en la calidad del agua, el sistema solo alerta, y la decisión es siempre humana.
+
+**Lo que el sistema no decide nunca:** abrir una atracción, declarar apta el agua, aprobar una instalación o actuar sobre los equipos sin la confirmación de una persona. Tampoco calcula fenómenos que quedan fuera de su alcance: los golpes de ariete (transitorios de presión), la succión en las rejillas o el comportamiento del usuario dentro del canal.
 
 # 14. Impacto empresarial y análisis económico
 
-**Base de la temporada** (92 días, supuesto): 26.311 kWh de bombeo (4.291 € a 0,1631 €/kWh) y 1.090 m³ de agua neta repuesta (~1.406 € a 1,29 €/m³). Los CAPEX son **hipótesis de orden de magnitud** sin ofertas reales.
+**La temporada como referencia** (92 días, supuesto): el bombeo consume 26.311 kWh (4.291 € a 0,1631 €/kWh) y hay que reponer 1.090 m³ netos de agua (unos 1.406 € a 1,29 €/m³). Los costes de inversión (CAPEX) son **hipótesis de orden de magnitud**, ya que no disponemos de ofertas reales.
 
-| Alternativa | CAPEX supuesto [€] | Efecto medido | Valoración |
+| Alternativa | Inversión supuesta [€] | Efecto medido | Valoración |
 |---|---|---|---|
-| A · Actual + plan de parada | 0 | Día de fallo de P1: disponibilidad 77,8 % (2 de 3 toboganes) | Base |
-| B · Reserva igual a P1 | 9.000-16.000 | Día de fallo: 97,2 % | 33,3-59,3 € por hora·tobogán recuperada con 3 días de fallo por temporada y 10 años |
+| A · Situación actual + plan de parada | 0 | Día de fallo de P1: disponibilidad 77,8 % (2 de 3 toboganes) | Referencia |
+| B · Reserva igual a P1 | 9.000-16.000 | Día de fallo: 97,2 % | 33,3-59,3 € por hora·tobogán recuperada, con 3 días de fallo por temporada durante 10 años |
 | C · Ramal B en DN200 | 14.000-26.000 | P2 sigue sin poder abrir los tres toboganes | **Descartada**: el cuello de botella es la curva de P2, no la tubería |
-| D · Variador en P1 | 3.500-7.000 | −2.771 kWh/temporada (452 €); resuelve el exceso de caudal al cerrar ramales | VAN 10 años al 6 %: -173 a -3.673 €; retorno simple 7,7-15,5 años |
-| E · Sensores de ramal | 9.000-18.000 | F1 de M1 0,823 → 0,975; diagnóstico 72,4 % → 94,5 % | Beneficio en diagnóstico, no cuantificado en euros |
+| D · Variador en P1 | 3.500-7.000 | −2.771 kWh/temporada (452 €); además resuelve el exceso de caudal al cerrar ramales | VAN a 10 años al 6 %: -173 a -3.673 €; retorno simple de 7,7-15,5 años |
+| E · Sensores por ramal | 9.000-18.000 | F1 de M1 de 0,823 a 0,975; diagnóstico del 72,4 % al 94,5 % | Beneficio en diagnóstico, no cuantificado en euros |
 
-La seguridad es una **restricción**, no una moneda: ninguna alternativa se valora por ahorrar a costa de abrir fuera de ventana. No convertimos horas de tobogán en ingresos porque no tenemos un modelo de demanda.
+El **VAN** (valor actual neto) suma los ahorros futuros descontados y les resta la inversión. Si es negativo, como ocurre con el variador, la inversión no se recupera con el ahorro energético en el plazo considerado.
+
+Por último, insistimos en un principio: la seguridad es una **restricción**, no una moneda de cambio. Ninguna alternativa se valora por ahorrar a costa de abrir un tobogán fuera de su rango seguro. Asimismo, no convertimos las horas de tobogán en ingresos, ya que no tenemos un modelo de demanda de visitantes que lo justifique.
 
 # 15. Discusión: qué aprendimos y qué falló
 
-**Qué funciona.** El modelo es trazable y verificable; los escenarios explican causas con cifras; el motor de decisión rechaza opciones inviables y razona; M1 supera claramente a los umbrales; la escena 3D muestra lo mismo que EPANET.
+**Qué funciona.** El modelo es trazable y verificable, y los escenarios explican las causas con cifras. El motor de decisión rechaza las opciones inviables y justifica sus elecciones. M1 supera claramente a los umbrales fijos y, además, la escena 3D muestra exactamente lo mismo que calcula EPANET.
 
-**Qué falló durante el trabajo y lo corregimos** (registro completo en `docs/REGISTRO_EJECUCION.md`): agua entrando por toberas con bombas paradas; controles a las 00:00 que no se disparaban en cálculos instantáneos (las fugas no aparecían y M1 «no detectaba» fugas); la orden `OPEN` restablecía la velocidad del variador; una calibración «perfecta» por usar el mismo modelo; textos que afirmaban qué tobogán fallaba sin comprobarlo. La lección: **cada fallo inyectado debe comprobarse contra su efecto físico esperado**.
+**Qué falló durante el trabajo y cómo lo corregimos** (el registro completo está en `docs/REGISTRO_EJECUCION.md`):
 
-**Qué no sabemos.** La presión real de las toberas, la curva actual de las bombas, las pérdidas de agua reales, los precios, y el contenido de las normas EN/UNE.
+- entraba agua por las toberas con las bombas paradas;
+- los eventos programados a las 00:00 no se ejecutaban en los cálculos instantáneos, de modo que las fugas no aparecían y M1 parecía «no detectar» fugas;
+- la orden de abrir la bomba restablecía la velocidad del variador;
+- una primera calibración salía «perfecta» porque usaba el mismo modelo para generar los datos y para ajustarlos;
+- algunos textos afirmaban qué tobogán fallaba sin comprobarlo.
 
-**Del modelo al gemelo: tres datos a medir para la decisión de respaldo.**
+La lección que extraemos es clara: **cada fallo provocado debe comprobarse contra su efecto físico esperado**, ya que un resultado demasiado bueno suele esconder un error.
 
-1. *Caudal por ramal* (caudalímetro electromagnético en cada montante, cada segundo agregado a 1 min). Si falta o llega mal, no se puede comprobar la ventana: el sistema ya recomienda parar.
-2. *Presión de aspiración y de colector* (transmisores en J-ASP y J-HDR, cada segundo). Sin ellas, no se estima el desgaste de la bomba ni la colmatación.
-3. *Potencia eléctrica de P1 y P2* (analizador de red, cada minuto). Si se equivoca, el ahorro del variador y el rendimiento quedan sin base.
+**Qué no sabemos.** La presión real que necesitan las toberas, la curva actual de las bombas, las pérdidas de agua reales, los precios de las mejoras y el contenido de las normas EN/UNE de pago.
 
-**La cifra en la que menos confiamos:** la presión de 1,5 m en la tobera (hipótesis C sin ficha), de la que dependen los caudales exactos y el margen de cada opción.
+**Del modelo al gemelo: tres datos que habría que medir** para que la decisión de respaldo se apoyara en la instalación real:
+
+1. **Caudal por ramal.** Un caudalímetro electromagnético en cada tubería vertical, leyendo cada segundo y agregado a 1 minuto. Si falta o llega mal, no se puede comprobar el rango seguro, y por eso el sistema ya recomienda parar.
+2. **Presión de aspiración y de colector.** Transmisores en J-ASP y J-HDR, leyendo cada segundo. Sin ellos no se puede estimar el desgaste de la bomba ni la suciedad del filtro.
+3. **Potencia eléctrica de P1 y P2.** Un analizador de red, cada minuto. Si se equivoca, el ahorro del variador y el rendimiento se quedan sin base.
+
+**La cifra en la que menos confiamos** es la presión de 1,5 m en la tobera, una hipótesis de clase C sin ficha técnica que la respalde, ya que de ella dependen los caudales exactos y el margen de cada opción.
 
 # 16. Conclusión y decisión
 
-**Respuesta: «sí, con condiciones».** El sistema sirve para anticipar fallos y decidir el respaldo de la zona de toboganes, siempre que:
+**Respuesta: «sí, con condiciones».** El sistema sirve para anticipar fallos y para decidir el respaldo de la zona de toboganes, siempre que se cumplan estas condiciones:
 
-1. **Antes de usarlo en una instalación real**, se mida la presión necesaria en las toberas y la curva de P2, se instalen caudalímetros por ramal y transmisores de presión, y se calibre con tres configuraciones estables; el umbral de M1 se fija con una semana de funcionamiento normal (sin ello, M1 daría falsas alarmas el 99,7 % del tiempo).
-2. **Si P1 falla:** arrancar P2 en ≤ 15 min, abrir solo A+B con las consignas de reequilibrado calculadas (o la combinación que el motor recomiende con los datos medidos) y cerrar TBG-C; nunca mantener los tres abiertos.
-3. **Si aparece una fuga en un ramal:** cerrar su válvula de seccionamiento en ≤ 15 min; con el ramal A aislado, operar B+C solo con reequilibrado o variador (sin ello TBG-C queda sin margen respecto a su máximo).
-4. **Si un sensor esencial falla o está congelado:** parada y revisión.
-5. **Nunca** abrir una atracción sin el control de rutina del agua (RD 742/2013, anexo III) y la verificación de personal competente.
+1. **Antes de usarlo en una instalación real:**
+   - medir la presión necesaria en las toberas y la curva real de P2;
+   - instalar caudalímetros por ramal y transmisores de presión;
+   - calibrar el modelo con tres configuraciones estables;
+   - fijar el umbral de M1 con una semana de funcionamiento normal, ya que sin ello M1 daría falsas alarmas el 99,7 % del tiempo.
+2. **Si P1 falla:** arrancar P2 en 15 minutos como máximo, abrir solo A+B con los ajustes de válvulas calculados (o la combinación que el motor recomiende con los datos medidos) y cerrar TBG-C. Nunca mantener los tres abiertos.
+3. **Si aparece una fuga en un ramal:** cerrar su válvula de seccionamiento en 15 minutos como máximo. Con el ramal A aislado, operar B+C solo con reequilibrado o con variador, puesto que sin ello TBG-C se queda sin margen respecto a su máximo.
+4. **Si un sensor esencial falla o se congela:** parar y revisar.
+5. **Nunca** abrir una atracción sin el control de rutina del agua (RD 742/2013, anexo III) y sin la verificación de personal competente.
 
-**Qué haríamos primero si solo pudiéramos hacer una cosa:** instalar los caudalímetros por ramal (alternativa E): sin ellos no se puede verificar ninguna recomendación y el diagnóstico cae del 94,5 % al 72,4 %. En segundo lugar, una reserva igual a P1 (B), si su coste real confirma el orden de magnitud supuesto. El variador (D) no se justifica solo por energía con nuestros supuestos, pero sí si se quiere operar con menos toboganes sin reequilibrar.
+**Qué haríamos primero si solo pudiéramos hacer una cosa:** instalar los caudalímetros por ramal (alternativa E), ya que sin ellos no se puede verificar ninguna recomendación y el diagnóstico cae del 94,5 % al 72,4 %. En segundo lugar, una reserva igual a P1 (alternativa B), si su coste real confirma el orden de magnitud supuesto. Por último, el variador (alternativa D) no se justifica solo por el ahorro de energía con nuestros supuestos. Sin embargo, sí tendría sentido si se quisiera operar con menos toboganes sin necesidad de reajustar las válvulas.
 
 # 17. Referencias (APA 7) y reproducibilidad
 
@@ -310,24 +443,31 @@ La seguridad es una **restricción**, no una moneda: ninguna alternativa se valo
 - Xunta de Galicia. Consellería de Sanidade. (2019). *Decreto 119/2019, de 19 de septiembre, por el que se regulan los criterios higiénico-sanitarios de las piscinas de Galicia* [legislación autonómica (publicación original)]. https://www.xunta.gal/dog/Publicados/2019/20191008/AnuncioC3K1-300919-0001_es.html Consultado el 2026-11-26. `L03b_D119_2019_DOG_es`
 - Xylem / Lowara. (2015). *e-NSC Baureihe 50 Hz - Technischer Katalog (cod. 191002953 Rev. C, 03/2015)* [catálogo técnico de fabricante]. https://www.xylem.com/siteassets/location-specific-content-for-country-sites/germany/aaa-technical-documents/191002953_c_03-2015_e-nsc-32-300_50hz--de-2015-03-25.pdf Consultado el 2026-11-26. `B02_LOWARA_ENSC_2015_DE`
 
-**Reproducibilidad.** `python -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .`; `python scripts/run_validation.py` regenera modelo, escenarios, IA y análisis; `python -m pytest` ejecuta 105 pruebas; `python reports/build_reports.py` regenera estos PDF; `./scripts/run_local.sh` abre el dashboard en http://127.0.0.1:8765.
+**Reproducibilidad.** Cualquier persona puede repetir todos los resultados de esta memoria con estos pasos:
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .
+python scripts/run_validation.py      # regenera el modelo, los escenarios, la IA y los análisis
+python -m pytest                      # ejecuta las 106 pruebas automáticas
+python reports/build_reports.py       # regenera estos PDF
+./scripts/arrancar_todo.sh            # pone en marcha el gemelo en vivo en http://127.0.0.1:8765
+```
 
 # 18. Declaración de uso de IA y reparto de tareas
 
-Hemos utilizado **Claude Code (Anthropic, Claude Opus 5.5)** como asistente durante todo el proyecto. Siguiendo nuestras instrucciones, generó la mayor parte del código, la documentación y la presentación, y ejecutó las simulaciones y las pruebas.
+Hemos utilizado **Claude Code (Anthropic, modelo Claude Opus 5.5)** como asistente durante todo el proyecto. Siguiendo nuestras instrucciones, la herramienta generó la mayor parte del código, de la documentación y de la presentación, y ejecutó las simulaciones y las pruebas.
 
-Nosotros:
+Por nuestra parte:
 
 - definimos el problema, los usuarios y el encargo;
 - tomamos las decisiones del proyecto;
 - revisamos los resultados;
-- usamos la herramienta para entender el código, la interfaz y los conceptos;
+- utilizamos la herramienta para entender el código, la interfaz y los conceptos, y para resolver las dudas que nos surgían;
 - comprobamos el funcionamiento en nuestro equipo.
 
-Todas las cifras proceden de simulaciones reproducibles del repositorio. La IA no ha sustituido la medición en campo, la lectura de normas de pago ni la revisión profesional. Detalle en `docs/PROCEDENCIA_IA.md`; la declaración oficial se presenta firmada con la plantilla del campus.
+Todas las cifras proceden de simulaciones reproducibles del repositorio. Asimismo, la IA no ha sustituido la medición en campo, la lectura de normas de pago ni la revisión profesional. El detalle figura en la Declaración de uso de IA que acompaña a esta memoria.
 
-**Reparto de tareas** (detalle en `docs/REPARTO_TAREAS.md`): trabajamos casi todo de forma conjunta, con un responsable principal por bloque.
+**Reparto de tareas.** Hemos trabajado la mayor parte del proyecto de forma conjunta, aunque cada bloque tuvo un responsable principal y fue revisado y validado por el otro integrante:
 
 - **Alejandro Varela García:** concepto de operación, modelo EPANET, calibración y validación de los modelos, motor de decisión, AquaBot y documentación técnica.
-- **Nicolás Bentosinos Bouchot:** requisitos, normativa, escenarios, gemelo en vivo (activo simulado, MQTT, calidad del dato), detección e IA, interfaz, despliegue y pruebas, y economía.
-- Cada bloque lo revisó y validó el otro integrante.
+- **Nicolás Bentosinos Bouchot:** requisitos, normativa, escenarios, gemelo en vivo (planta simulada, MQTT y calidad del dato), detección e IA, interfaz, despliegue y pruebas, y economía.

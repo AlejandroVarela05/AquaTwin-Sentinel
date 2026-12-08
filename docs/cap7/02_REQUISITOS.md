@@ -1,12 +1,27 @@
 # 2. Especificación de requisitos y trazabilidad
 
-**Fuente única:** `docs/cap7/requisitos.yaml` (32 requisitos). `scripts/generar_matrices.py` genera a partir de ella las fichas REQ, la matriz de trazabilidad en ambos sentidos (`02b_FICHAS_REQ_Y_TRAZABILIDAD.md`) y la matriz de verificación con resultados (`08b_MATRIZ_VERIFICACION.md`). La prueba `tests/test_trazabilidad.py` impide que un requisito apunte a una prueba que no existe y que quede una capacidad o un componente sin requisitos.
+Un **requisito** es una condición concreta que el sistema debe cumplir y que, además, se puede comprobar. Mientras el concepto de operación (documento 1) explica *para qué* sirve el gemelo, los requisitos traducen esas intenciones a frases verificables. Por ejemplo, «el sistema avisa rápido» no es un requisito válido. En cambio, «la alerta aparece en menos de 5 segundos tras el disparo de la bomba» sí lo es, ya que se puede medir y comprobar.
+
+Para evitar contradicciones, todos los requisitos están escritos en **un único fichero fuente**, `docs/cap7/requisitos.yaml`, que contiene 32 requisitos. A partir de él, un programa (`scripts/generar_matrices.py`) genera automáticamente tres cosas:
+- las fichas de cada requisito;
+- la matriz de trazabilidad (apartado 2b);
+- la matriz de verificación con los resultados reales de las pruebas (apartado 8b).
+
+Además, una prueba automática (`tests/test_trazabilidad.py`) impide dos errores típicos: que un requisito haga referencia a una prueba que no existe y que quede alguna capacidad o algún componente sin requisitos. De esta forma, la documentación no puede contradecir a lo que realmente se ha probado.
 
 ## 2.1 Reglas de redacción
 
-- Cada requisito tiene identificador `REQ-nn`, prioridad (**I** imprescindible / **D** deseable), un criterio de aceptación **medible** y un método de verificación: prueba automática (P), prueba de extremo a extremo con el sistema desplegado (E), análisis (A) o inspección (N).
-- Cada requisito deriva de una capacidad del CONOPS (CAP-01..07) y se asigna a uno o varios componentes del documento de diseño (ACT, BRK, CON, LAG, CAL, HID, BOM, DIA, DEC, API, UI, MAQ, ESC, BOT, DEP).
-- Prohibimos los deseos no verificables («rápido», «robusto»): cada adjetivo lleva su número.
+Todos los requisitos siguen las mismas reglas:
+
+- **Identificación y prioridad.** Cada requisito tiene un identificador (`REQ-nn`) y una prioridad: **I** (imprescindible), si el sistema no tendría sentido sin él, o **D** (deseable), si aporta valor pero no es esencial.
+- **Criterio medible.** Cada requisito incluye un criterio de aceptación con una cifra o un resultado observable.
+- **Método de verificación**, que puede ser de cuatro tipos:
+  - **P**, prueba automática, un programa que comprueba el resultado;
+  - **E**, prueba de extremo a extremo con el sistema completo en marcha, desde la planta hasta el usuario;
+  - **A**, análisis, por ejemplo una validación estadística;
+  - **N**, inspección, revisando una evidencia registrada.
+- **Origen y destino.** Cada requisito nace de una capacidad del concepto de operación (CAP-01 a CAP-07) y se asigna a uno o varios **componentes** del diseño, es decir, las piezas de software que lo hacen posible (ACT, BRK, CON, LAG, CAL, HID, BOM, DIA, DEC, API, UI, MAQ, ESC, BOT y DEP, descritas en el documento 3).
+- **Nada de adjetivos vacíos.** Prohibimos expresiones no verificables como «rápido» o «robusto», de modo que cada adjetivo va acompañado de su número.
 
 ## 2.2 Resumen
 
@@ -20,9 +35,11 @@
 | CAP-06 Dato, seguridad y trazabilidad | REQ-22, 23, 24, 25, 26, 27 | — |
 | CAP-07 Despliegue y sostenimiento | REQ-29, 30 | REQ-31, 32 |
 
-Total: 32 requisitos (27 imprescindibles, 5 deseables). Las fichas completas, con enunciado, usuario beneficiario, componente, criterio y pruebas, están en `02b_FICHAS_REQ_Y_TRAZABILIDAD.md`. **Plantilla:** la ficha sigue una estructura propia, porque el anexo 10.1 de la guía no estaba disponible; si su plantilla tiene otros campos, basta con añadirlos a `requisitos.yaml` y regenerar.
+En total hay **32 requisitos: 27 imprescindibles y 5 deseables**. Las fichas completas de cada uno (enunciado, usuario beneficiario, componente, criterio y pruebas) se recogen en el apartado 2b, junto con la trazabilidad en ambos sentidos.
 
-## 2.3 Requisitos con riesgo de no cumplirse
+## 2.3 Requisitos que conviene leer con matices
 
-- **REQ-32** (despliegue en otra máquina): el profesor nos indicó (02/12/2026) que basta con que funcione en nuestro equipo. Además lo hemos probado en una instalación limpia y en contenedores Linux.
-- **REQ-06** se cumple frente al **activo simulado**, no frente a una instalación real (documento 6, ficha M-HID).
+Todos los requisitos se cumplen, aunque dos de ellos conviene interpretarlos con cuidado:
+
+- **REQ-32 (despliegue en otra máquina).** El profesor de la asignatura nos indicó (02/12/2026) que, para este proyecto, basta con que el sistema funcione en nuestro equipo. Aun así, lo hemos probado en una instalación limpia, en otra carpeta y desde cero, y en contenedores Linux, que son un entorno distinto del de desarrollo.
+- **REQ-06 (validación del modelo hidráulico).** Se cumple frente a la **planta simulada**, no frente a una instalación real, ya que no disponemos de una (documento 6, ficha M-HID).

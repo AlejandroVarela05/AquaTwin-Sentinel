@@ -1,47 +1,48 @@
-# Resumen de entrega (actualizado el 01/12/2026)
+# Resumen de entrega
 
-## Qué se ha construido realmente
-- **Gemelo en vivo:**
-  - un activo simulado (EPANET + verdad oculta + instrumentos + enclavamientos) publica 27 señales V/Q/K cada 2 s por **MQTT** (bróker con Argon2, ACL y TLS);
-  - un **conector único** guarda cada mensaje en el **lago** y lo procesa;
-  - la calidad del dato se evalúa con rango, obsolescencia, congelado y desconexión;
-  - el **modelo EPANET calibrado** da el valor esperado de cada señal;
-  - el diagnóstico por firmas y las estimaciones (fuga, P1) alimentan las alertas por destinatario y la **recomendación con lazo de retorno supervisado**.
-- **Modelos validados:**
-  - M-BOMBA con datos reales del fabricante (rodete independiente: RMSE 0,12 m, máx. 0,93 %);
-  - M-HID calibrado por MQTT y validado en 4 configuraciones nuevas (RMSE ≤ 0,08 L/s y ≤ 0,05 m).
-- **Maqueta digital:** jerarquía + glTF con tags, usada en el diagnóstico y en un visor en vivo.
-- **Despliegue:**
-  - scripts de arranque, parada, copia y restauración (probados);
-  - entornos de desarrollo y producción;
-  - Docker Compose **probado** en contenedores Linux ARM64: 105 pruebas dentro del contenedor, E2E 7/7, producción con TLS (`docs/evidencias/docker_linux.txt`).
-- **Documentación técnica del capítulo 7** (`docs/cap7/`, PDF de 43 pp.):
-  - CONOPS con OV-1, 32 requisitos con trazabilidad generada, diseño, interfaces y catálogo de tags;
-  - maqueta, fichas de modelo, despliegue, V&V y sostenimiento, glosario.
-- Lo anterior: 10 escenarios S00-S09, IA M0/M1/M2, motor de decisión, AquaBot, dashboard 3D, memoria del caso, normativa, economía.
-- **Presentación de 5-7 minutos** (19 diapositivas de poco texto en tonos agua + 5 ocultas de anexo) con demo en vivo de 1 min 45 s; guion con la frase exacta de cada diapositiva.
+**Autores:** Alejandro Varela García y Nicolás Bentosinos Bouchot · **Fecha de realización:** diciembre de 2026
 
-## Pruebas pasadas
-- **105/105 pytest** (macOS y dentro del contenedor Linux).
+## Qué se ha construido
+
+- **Gemelo en vivo.**
+  - Un activo simulado (EPANET, parámetros ocultos, error de los instrumentos y enclavamientos) publica 27 señales V/Q/K cada 2 s por **MQTT**, a través de un bróker con contraseñas Argon2, permisos por tópico (ACL) y cifrado TLS.
+  - Un **conector único** guarda cada mensaje en el **lago de datos** y después lo procesa.
+  - La calidad de cada dato se evalúa según su rango, su antigüedad, si está congelado y si el equipo se ha desconectado.
+  - El **modelo EPANET calibrado** da el valor esperado de cada señal.
+  - El diagnóstico por firmas y las estimaciones (caudal de fuga, pérdida de altura de P1) alimentan las alertas, dirigidas a cada destinatario, y la **recomendación con lazo de retorno supervisado**.
+- **Modelos validados.**
+  - M-BOMBA, con datos reales del fabricante (rodete independiente): RMSE de 0,12 m y error máximo del 0,93 %.
+  - M-HID, calibrado a través de MQTT y validado en 4 configuraciones nuevas: RMSE ≤ 0,08 L/s y ≤ 0,05 m.
+- **Maqueta digital.** Jerarquía de la instalación y modelo glTF enlazados con los tags, que se usan en el diagnóstico y en un visor en vivo.
+- **Despliegue.**
+  - Scripts de arranque, parada, copia y restauración, todos probados.
+  - Entornos de desarrollo y producción separados.
+  - Docker Compose **probado** en contenedores Linux ARM64: pruebas dentro del contenedor, E2E 7/7 y producción con TLS (`docs/evidencias/docker_linux.txt`).
+- **Documentación técnica del capítulo 7** (`docs/cap7/` y su PDF): concepto de operación con OV-1, 32 requisitos con trazabilidad generada, diseño, interfaces y catálogo de tags, maqueta, fichas de los modelos, despliegue, verificación y sostenimiento, y glosario.
+- **Análisis del caso:** 10 escenarios (S00-S09), comparación de detectores M0/M1/M2, motor de decisión, AquaBot, panel de control con el parque en 3D, memoria, normativa y economía.
+- **Presentación de 5-7 minutos** en tonos agua, con poco texto por diapositiva, demo en vivo, vídeo de la demo como plan B y guion oral para los dos autores.
+
+## Pruebas superadas
+
+- **106/106 pruebas automáticas** (pytest).
 - **E2E 7/7** con el sistema desplegado.
-- **Prueba del bróker 7/7**.
-- Despliegue limpio: 101 pruebas, arranque, copia y restauración.
-- Matriz: 31 de 32 requisitos cumplen y 1 queda sin verificar (otra máquina).
+- **Prueba de seguridad del bróker 7/7**.
+- Estabilidad: 10 minutos de operación normal sin ninguna alarma.
+- Instalación limpia desde cero: pruebas, arranque, copia y restauración.
+- Matriz de verificación: **32 de 32 requisitos cumplen**.
 
 ## Comandos
+
 ```bash
 ./scripts/arrancar_todo.sh                         # bróker + activo (8766) + gemelo (8765)
-.venv/bin/python -m pytest                         # 105 pruebas
+.venv/bin/python -m pytest                         # 106 pruebas
 .venv/bin/python scripts/prueba_extremo_a_extremo.py
 .venv/bin/python scripts/campana_calibracion.py    # recalibración
 ./scripts/parar_todo.sh
 ```
 
-## Bloqueos y riesgos
-- **Despliegue en otra máquina física y Docker: sin probar** (condición mínima 4).
-- **Sin historial Git.**
-- No tenemos la *Guía* (plantillas de los anexos 10.1, 10.2 y 10.4).
-- El activo es un simulador; los únicos datos reales son los del catálogo.
-- Declaración de IA, reparto, nombres y ensayo de la exposición: pendientes de las personas.
+## Alcance y límites
 
-Detalle: `docs/CHECKLIST_FINAL.md` y `docs/PENDIENTES.md`.
+- El activo es un simulador; los únicos datos reales son los del catálogo del fabricante de las bombas.
+- Según el criterio del profesor (02/12/2026), basta con que el sistema funcione en nuestro equipo.
+- El resto de limitaciones están detalladas en `docs/LIMITACIONES.md`.

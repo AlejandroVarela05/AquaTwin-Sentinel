@@ -230,7 +230,7 @@ def fill(template: str, N: dict) -> str:
 def main():
     N = numbers()
     (REP / "valores_informe.json").write_text(json.dumps(N, ensure_ascii=False, indent=1))
-    for tpl, out, title in (("plantilla_memoria.md", "MEMORIA_FINAL", "Memoria AE03"),
+    for tpl, out, title in (("plantilla_memoria.md", "MEMORIA_FINAL", "Memoria del proyecto"),
                             ("plantilla_resumen.md", "RESUMEN_EJECUTIVO", "Resumen ejecutivo"),
                             ("plantilla_decisiones.md", "INFORME_DECISIONES", "Informe de decisiones")):
         text = fill((REP / tpl).read_text(), N)
@@ -240,7 +240,7 @@ def main():
             cover = (f"<div class='cover'><div><p class='sub'>Empresa Inteligente y Gemelos Digitales · AE03 Proyecto</p><h1>AquaTwin Sentinel</h1>"
                      f"<p class='sub'>Gemelo digital inteligente para prevención de fallos, resiliencia hidráulica, optimización energética y decisiones operativas en la zona de toboganes de un parque acuático ficticio en Galicia</p></div>"
                      f"<div class='band'><b>Autores:</b> Alejandro Varela García · Nicolás Bentosinos Bouchot<br><b>Profesores:</b> Rubén Ferreiroa García y Roi Ferreiroa García<br>"
-                     f"<b>Fecha de generación:</b> {N['fecha']} · <b>Motor:</b> {N['motor']} · <b>Parámetros:</b> {N['hash']}</div>"
+                     f"<b>Fecha de realización:</b> diciembre de 2026 · <b>Motor:</b> {N['motor']} · <b>Parámetros:</b> {N['hash']}</div>"
                      f"<p style='font-size:9pt;color:#555'>Prototipo académico. No es un proyecto visado, ni una autorización sanitaria, ni una certificación de seguridad. "
                      f"Todas las cifras se regeneran con <code>python scripts/run_validation.py</code> y <code>python reports/build_reports.py</code>.</p></div>")
         render(text, title, REP / f"{out}.pdf", cover, toc=(out == "MEMORIA_FINAL"))

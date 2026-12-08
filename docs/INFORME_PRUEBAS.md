@@ -1,10 +1,10 @@
 # Informe de pruebas
 
-**Fecha:** 01/12/2026 · **Entorno:** macOS 27 arm64, Python 3.11.5, WNTR 1.5.0 (libepanet 2.2.0), amqtt 0.12.2, paho-mqtt 2.2.0, pytest, Playwright Chromium.
+**Fecha de realización:** diciembre de 2026 · **Entorno:** macOS 27 arm64, Python 3.11.5, WNTR 1.5.0 (libepanet 2.2.0), amqtt 0.12.2, paho-mqtt 2.2.0, pytest, Playwright Chromium.
 
 ## 1. Pruebas automáticas (pytest)
 
-**Resultado: 105 pruebas, 105 pasadas, 0 fallidas (≈ 15 s)**, también dentro del contenedor Linux ARM64. Comando: `.venv/bin/python -m pytest --junitxml=docs/evidencias/pytest.xml`. Log: `docs/evidencias/pytest_log.txt`.
+**Resultado: 106 pruebas, 106 pasadas, 0 fallidas.** Dentro del contenedor Linux ARM64 pasaron también las 105 que existían el 01/12/2026. Comando: `.venv/bin/python -m pytest --junitxml=docs/evidencias/pytest.xml`. Log: `docs/evidencias/pytest_log.txt`.
 
 | Fichero | Qué prueba | Nº |
 |---|---|---|
@@ -14,7 +14,7 @@
 | `tests/test_recommendations.py` | Motor de decisión (nunca inviable; parar si no hay solución o falla un sensor); calidad del agua; IA sin fuga de información; AquaBot | 14 |
 | `tests/test_api.py` | API: salud, IDs, simulación, entradas inválidas, frontend sin cifras fijas | 13 |
 | `tests/test_report.py` | Informes y presentación | 4 |
-| `tests/test_vivo.py` | V/Q/K; lago en bruto antes de procesar; calidad (rango, obsolescencia, congelado, desconexión); dato reenviado sin pisar el actual; operación normal sin alarmas; **fuga diagnosticada y estimada**; **disparo de P1 → recomendación → el activo la ejecuta**; enclavamientos; calidad del agua → responsable; el gemelo no lee la verdad oculta; roles de la API; catálogo coherente; maqueta glTF ↔ tags; **M-BOMBA validada con el catálogo**; **M-HID validada en configuraciones independientes**; transmisor en cero de escala; recomendación vigente; AquaBot en vivo; EPANET con varios hilos | 21 |
+| `tests/test_vivo.py` | V/Q/K; lago en bruto antes de procesar; calidad (rango, obsolescencia, congelado, desconexión); dato reenviado sin pisar el actual; operación normal sin alarmas; **fuga diagnosticada y estimada**; **disparo de P1 → recomendación → el activo la ejecuta**; enclavamientos; calidad del agua → responsable; el gemelo no lee la verdad oculta; roles de la API; catálogo coherente; maqueta glTF ↔ tags; **M-BOMBA validada con el catálogo**; **M-HID validada en configuraciones independientes**; transmisor en cero de escala; recomendación vigente; AquaBot en vivo; EPANET con varios hilos; detección con el transmisor congelado en cero | 22 |
 | `tests/test_trazabilidad.py` (**nuevo**) | 20-40 requisitos con ID, prioridad y método; cada uno con capacidad y componente; sin huérfanos; toda prueba referenciada existe | 4 |
 
 ## 2. Prueba de extremo a extremo con el sistema desplegado
@@ -46,7 +46,7 @@
 - arranque en puertos alternativos: activo online, 27 tags, modelo calibrado, diagnóstico normal;
 - copia de seguridad con SHA-256 y restauración: 150 lecturas restauradas.
 
-Evidencias: `despliegue_limpio.txt` y `copia_restauracion.txt`. **Misma máquina**: la prueba en otra máquina sigue pendiente (REQ-32).
+Evidencias: `despliegue_limpio.txt` y `copia_restauracion.txt`. Se hizo en el mismo equipo, lo que es suficiente según el criterio del profesor del 02/12/2026 (REQ-32).
 
 ## 5. Interfaz
 

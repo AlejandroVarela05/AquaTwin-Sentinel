@@ -1,6 +1,6 @@
 # Fichas de requisitos y trazabilidad (generado)
 
-Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el 02/12/2026 17:43 UTC. Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).
+Este apartado lo genera automáticamente `scripts/generar_matrices.py` a partir de `docs/cap7/requisitos.yaml`, el fichero único donde están escritos los requisitos. Primero se muestra la **trazabilidad**, es decir, de qué capacidad nace cada requisito, qué componentes lo hacen posible y qué pruebas lo comprueban. La trazabilidad se presenta en los dos sentidos: de la capacidad a la prueba y, a la inversa, del componente a los requisitos que atiende. Después se incluye la ficha completa de cada requisito.
 
 ## Matriz de trazabilidad: capacidad → requisito → componente → prueba
 

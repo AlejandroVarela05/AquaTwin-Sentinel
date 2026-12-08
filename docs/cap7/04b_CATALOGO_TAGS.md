@@ -1,6 +1,6 @@
 # Catálogo de tags (generado)
 
-Generado desde `config/catalogo_tags.yaml` (versión 1.0). Raíz de tópicos: `aquapark/galicia/zona-toboganes`. Periodo de publicación: 2.0 s para todas las señales. Obsolescencia: 3 periodos. Nomenclatura ISA-5.1 + identificador del elemento del modelo EPANET. Rangos y precisiones: hipótesis C (clase de instrumento habitual, no ficha de fabricante).
+Este catálogo recoge todas las señales (tags) que el activo envía al gemelo y se genera automáticamente desde `config/catalogo_tags.yaml` (versión 1.0). Todos los tópicos MQTT cuelgan de la raíz `aquapark/galicia/zona-toboganes`. Cada señal se publica cada 2.0 s y, si pasan más de 3 periodos sin recibirla, el gemelo la considera obsoleta y deja de fiarse de ella. Los nombres siguen la norma ISA-5.1 (la primera letra indica la magnitud: F caudal, P presión, J potencia, A análisis) junto con el identificador del elemento del modelo EPANET. Los rangos y las precisiones (σ, la incertidumbre de cada instrumento, relativa y absoluta) son hipótesis de clase C, basadas en la clase de instrumento habitual y no en una ficha de fabricante concreta.
 
 | Tag | Descripción | Tipo | Unidad | Rango | σ (rel · abs) | Elemento del modelo | Equipo (maqueta) | Tópico |
 |---|---|---|---|---|---|---|---|---|

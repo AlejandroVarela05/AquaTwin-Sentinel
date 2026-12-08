@@ -1,8 +1,8 @@
 # Reparto de tareas
 
-**Equipo:** Alejandro Varela García (AVG) y Nicolás Bentosinos Bouchot (NBB).
+**Equipo:** Alejandro Varela García (AVG) y Nicolás Bentosinos Bouchot (NBB) · **Fecha de realización:** diciembre de 2026
 
-> **Borrador para revisar antes de firmar.** El equipo indica que ha trabajado casi todo de forma conjunta. Este reparto, redactado con ayuda del asistente a partir de esa indicación, asigna a cada bloque una persona **responsable principal** y otra que lo **revisó y validó**. Corregid cualquier fila que no refleje lo que pasó de verdad: lo firmáis vosotros y en la defensa cada uno debe poder explicar lo suyo.
+Hemos trabajado la mayor parte del proyecto de forma conjunta. Aun así, para que quede claro quién se encargó de cada parte, cada bloque tiene una persona **responsable principal** y otra que **revisó y validó** sus resultados. De esta forma, cada uno puede explicar en detalle lo suyo y, además, conoce el trabajo del otro.
 
 ## Reparto por bloques
 
@@ -38,4 +38,8 @@
 
 Cada uno presenta los bloques de los que es responsable principal (ver `presentation/GUION_ORAL.md`).
 
-Firma / fecha: ____________________ (AVG) · ____________________ (NBB)
+## Firma
+
+Alejandro Varela García: ____________________
+
+Nicolás Bentosinos Bouchot: ____________________

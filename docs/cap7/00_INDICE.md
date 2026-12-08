@@ -1,14 +1,16 @@
 # Documentación técnica de AquaTwin Sentinel (capítulo 7)
 
-**Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia.** Prototipo académico de la asignatura de Gemelos Digitales (UIE). Equipo: Alejandro Varela García, Nicolás Bentosinos Bouchot. Versión 1.1.
+**Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia.** Prototipo académico de la asignatura de Gemelos Digitales (UIE). Equipo: Alejandro Varela García y Nicolás Bentosinos Bouchot. Versión 1.1. Fecha de realización: diciembre de 2026.
 
-> No es un proyecto visado ni una autorización. El activo es un **simulador** y todos sus datos son sintéticos. Los únicos datos reales usados para validar son los del catálogo del fabricante de las bombas.
+> Este documento no es un proyecto visado ni una autorización. El activo es un **simulador** y, por tanto, todos sus datos son sintéticos. Los únicos datos reales que usamos para validar son los del catálogo del fabricante de las bombas.
 
 ## Estructura
 
+La documentación se divide en nueve documentos, cada uno dedicado a un aspecto del gemelo. Siguen un orden lógico: primero se explica para qué sirve el sistema, después qué debe cumplir, cómo está diseñado y, por último, cómo se comprueba y se mantiene.
+
 | Nº | Documento | Fichero |
 |---|---|---|
-| 1 | Propósito y concepto de operación (CONOPS, OV-1, capacidades, madurez) | `01_CONOPS.md` |
+| 1 | Propósito y concepto de operación (CONOPS, vista general OV-1, capacidades y madurez) | `01_CONOPS.md` |
 | 2 | Especificación de requisitos (32) y trazabilidad | `02_REQUISITOS.md`, `02b_FICHAS_REQ_Y_TRAZABILIDAD.md` (generado), `requisitos.yaml` (fuente) |
 | 3 | Arquitectura y documento de diseño | `03_DOCUMENTO_DISENO.md` |
 | 4 | Especificación de interfaces y calidad del dato | `04_ESPECIFICACION_INTERFACES.md`, `04b_CATALOGO_TAGS.md` (generado) |
@@ -18,18 +20,20 @@
 | 8 | Verificación, validación y sostenimiento | `08_VERIFICACION_Y_SOSTENIMIENTO.md`, `08b_MATRIZ_VERIFICACION.md` (generado) |
 | 9 | Glosario | `09_GLOSARIO.md` |
 
-Versión en PDF (todo en un documento, con figuras y tablas numeradas): `reports/DOCUMENTACION_TECNICA.pdf`. El análisis del caso (escenarios S00-S09, economía, normativa) está en `reports/MEMORIA_FINAL.pdf`.
+La versión en PDF reúne todo en un único documento, con figuras y tablas numeradas: `reports/DOCUMENTACION_TECNICA.pdf`. Por otro lado, el análisis del caso (escenarios S00-S09, economía y normativa) se encuentra en `reports/MEMORIA_FINAL.pdf`.
 
-**Sobre la plantilla:** no hemos tenido acceso a la *Guía para la construcción de un gemelo digital* (capítulo 7 y anexos 10.1, 10.2 y 10.4). Ordenamos los documentos según los criterios de la rúbrica. Si la guía fija otra estructura o fichas con otros campos, hay que adaptarlo (ver `docs/PENDIENTES.md`).
+Los documentos marcados como «generados» los produce automáticamente un programa a partir de los datos y de los resultados reales de las pruebas. De esta manera, nunca pueden contradecir lo que el sistema hace realmente.
 
 ## Correspondencia con la rúbrica
 
+Para facilitar la evaluación, esta tabla indica dónde está la evidencia principal de cada criterio de la rúbrica:
+
 | Criterio | Evidencia principal |
 |---|---|
-| Condición 1: flujo de datos real y automático con calidad y marca temporal | Activo simulado → MQTT → conector (doc. 4); E2E-01 |
-| Condición 2: al menos un modelo validado contra datos reales con métrica declarada | M-BOMBA frente al catálogo del fabricante: RMSE 0,12 m, error máx. 0,93 % (doc. 6 § 6.1) |
-| Condición 3: un servicio entrega valor a un usuario identificado | SRV-3 al operador (E2E-02); SRV-4 al responsable de calidad (E2E-07) |
-| Condición 4: despliegue reproducible en otra máquina | Scripts + Compose (doc. 7). **Otra máquina física: pendiente** |
-| Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` + trazabilidad generada (doc. 2) |
+| Condición 1: flujo de datos real y automático, con calidad y marca temporal | Activo simulado → MQTT → conector (doc. 4); prueba E2E-01 |
+| Condición 2: al menos un modelo validado contra datos reales, con su métrica declarada | M-BOMBA frente al catálogo del fabricante: RMSE 0,12 m y error máximo del 0,93 % (doc. 6, § 6.1) |
+| Condición 3: un servicio entrega valor a un usuario identificado | SRV-3 al operador (E2E-02) y SRV-4 al responsable de calidad del agua (E2E-07) |
+| Condición 4: despliegue reproducible | Scripts de instalación y arranque, contenedores Docker Compose e instalación limpia probada (doc. 7). Según el criterio del profesor, basta con que funcione en nuestro equipo |
+| Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` y la trazabilidad generada (doc. 2) |
 | A1-A9 | Documentos 1-9 |
-| B1-B5 | `presentation/` (diapositivas, guion de 6 min 35 s, guion de la demo en vivo) |
+| B1-B5 | `presentation/` (diapositivas, guion oral de unos 6 minutos y guion de la demostración en vivo) |

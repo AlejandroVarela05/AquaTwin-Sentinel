@@ -1,110 +1,127 @@
 # 4. Especificación de interfaces y calidad del dato
 
-Una ficha por sistema externo. La estructura de cada ficha es nuestra: el anexo 10.2 de la guía no estaba disponible y habría que adaptarla si su plantilla difiere. El catálogo completo de tags está en `04b_CATALOGO_TAGS.md`, generado desde `config/catalogo_tags.yaml`.
+Este documento define con precisión **cómo se comunica el gemelo con el exterior** y **cómo decide si puede fiarse de cada dato que recibe**. Ambas cosas son críticas. Si la comunicación no está bien definida, dos sistemas no se entienden; y si no se controla la calidad del dato, el gemelo podría tomar decisiones a partir de lecturas erróneas.
 
-## 4.1 Ficha IF-E1 · Activo (zona de toboganes) ↔ gemelo
+Para cada sistema externo redactamos una **ficha** que resume todo lo necesario para conectarse a él. Por su parte, la lista completa de las 27 señales (el **catálogo de tags**, donde un *tag* es el nombre único de cada señal, como «FT-A» para el caudal del tobogán A) está en el apartado 4b y se genera automáticamente desde `config/catalogo_tags.yaml`.
 
-| Campo | Valor |
+## 4.1 Ficha IF-E1 · Planta (zona de toboganes) ↔ gemelo
+
+| Campo | Valor y explicación |
 |---|---|
-| Sistema externo | Autómata o pasarela de la sala de bombas. En el prototipo, el **activo simulado** (`simulador/`) |
-| Protocolo | MQTT 3.1.1 sobre TCP. TLS 1.2+ en el puerto 8883 (obligatorio en producción); 1883 sin cifrar solo en desarrollo y en 127.0.0.1 |
-| Patrón | Publicación/suscripción a través del bróker. Un único conector en el gemelo (`ConectorMQTT`) |
-| QoS | 1 (al menos una vez) en medidas, estados y comandos. Los duplicados se toleran: la clave es (tag, t) |
-| Retención | Estados, alarmas y `sistema/estado` retenidos (dan la foto inmediata al conectar); medidas sin retener |
-| Frecuencia | Todas las señales cada **2 s** (`periodo_publicacion_s`). Volumen ≈ 13,5 mensajes/s ≈ 1,2 millones de mensajes/día |
-| Espacio de nombres | `aquapark/galicia/zona-toboganes/<clase>/<tag>`, con clase ∈ {medidas, estados, alarmas}; además `sistema/estado`, `comandos/solicitud` y `comandos/respuesta` (estilo de espacio unificado de nombres, UNS) |
-| Codificación | JSON UTF-8 |
-| Reloj | Marca temporal en **origen**, UTC, ISO 8601 con milisegundos. En producción, activo y gemelo sincronizados por NTP con la misma fuente; el gemelo vigila el desfase (§ 4.4) |
+| Sistema externo | En una instalación real, el autómata (PLC) o la pasarela de la sala de bombas; en el prototipo, la **planta simulada** (`simulador/`) |
+| Protocolo | MQTT 3.1.1 sobre TCP. Con cifrado TLS 1.2 o superior en el puerto 8883 (obligatorio en producción); el puerto 1883, sin cifrar, solo se usa en desarrollo y dentro del propio equipo |
+| Patrón de comunicación | Publicación/suscripción a través de un intermediario, el **bróker**: la planta publica sus datos en él y el gemelo se suscribe para recibirlos. En el gemelo, un único conector (`ConectorMQTT`) gestiona toda la comunicación |
+| Garantía de entrega (QoS) | Nivel 1, «al menos una vez», en medidas, estados y órdenes: ningún mensaje se pierde, aunque alguno podría llegar repetido. Los duplicados no causan problemas, porque cada lectura se identifica por su señal y su hora |
+| Mensajes retenidos | Los estados, las alarmas y `sistema/estado` se publican como **retenidos**: el bróker guarda el último y se lo entrega a quien se conecte después, de modo que el gemelo tiene una foto completa nada más conectarse. Las medidas no se retienen |
+| Frecuencia | Todas las señales cada **2 segundos**. Esto supone unos 13,5 mensajes por segundo, es decir, alrededor de 1,2 millones al día |
+| Nombres de los temas | `aquapark/galicia/zona-toboganes/<clase>/<tag>`, con clase igual a medidas, estados o alarmas, además de `sistema/estado`, `comandos/solicitud` y `comandos/respuesta`. Esta jerarquía sigue la idea de un **espacio unificado de nombres** (UNS), en el que la estructura de los temas refleja la de la planta |
+| Codificación | JSON (texto estructurado) en UTF-8 |
+| Reloj | Cada dato lleva la hora en que se midió (hora de **origen**), en UTC y en formato ISO 8601 con milisegundos. En producción, la planta y el gemelo se sincronizarían con la misma fuente horaria (NTP), y aun así el gemelo vigila el desfase (§ 4.4) |
 
-### 4.1.1 Mensaje de medida/estado: estructura V/Q/K con marca temporal
+### 4.1.1 Mensaje de medida o de estado: valor, calidad, clave y hora
+
+Cada mensaje sigue una estructura fija que llamamos **V/Q/K**: **v**alor, calidad (*quality*) y clave (*key*), más la hora. Por ejemplo:
 
 ```json
 {"k": "FT-A", "v": 28.04, "q": "GOOD", "t": "2026-11-30T16:23:22.762Z", "u": "L/s", "seq": 704, "src": "planta-sim-01"}
 ```
 
+Este mensaje dice que el caudalímetro del tobogán A marcaba 28,04 L/s, con calidad buena, a las 16:23:22.762 (UTC), y que es el mensaje número 704 que envía la planta.
+
 | Campo | Significado | Reglas |
 |---|---|---|
-| `k` (clave) | Identificador del tag del catálogo | Debe existir en el catálogo; si no, el mensaje se rechaza |
-| `v` (valor) | Valor numérico en la unidad del catálogo | `null` si el instrumento no da señal |
-| `q` (calidad en origen) | `GOOD` · `UNCERTAIN` · `BAD`, como en OPC UA | El gemelo **no la mejora nunca**: solo puede empeorarla |
-| `t` | Marca temporal de la medida en origen | ISO 8601 UTC |
-| `u`, `seq`, `src` | Unidad, nº de secuencia del emisor, emisor | `seq` permite contar las pérdidas |
+| `k` (clave) | Nombre de la señal en el catálogo | Debe existir en el catálogo; si no, el mensaje se rechaza |
+| `v` (valor) | Valor numérico, en la unidad del catálogo | Vale `null` si el instrumento no da señal |
+| `q` (calidad en origen) | `GOOD` (fiable) · `UNCERTAIN` (dudosa) · `BAD` (errónea), igual que en el estándar industrial OPC UA | El gemelo **nunca la mejora**: solo puede empeorarla si detecta un problema |
+| `t` | Hora a la que se tomó la medida | Formato ISO 8601, en UTC |
+| `u`, `seq`, `src` | Unidad, número de secuencia y emisor | El número de secuencia permite contar los mensajes perdidos, ya que si salta de 704 a 707 faltan dos |
 
-*Interpretamos «V/Q/K» como valor / calidad / clave, más la marca temporal. Si la guía define otra cosa con esas letras, hay que ajustar el nombre de los campos en `live/vqk.py`.*
+### 4.1.2 Orden del gemelo a la planta y respuesta
 
-### 4.1.2 Comando (gemelo → activo) y respuesta
+Cuando el operador aplica una recomendación, el gemelo envía una orden como esta:
 
 ```json
 {"accion": "aplicar_configuracion", "bombas": ["P2"], "toboganes": ["TBG-A", "TBG-B"], "aislar_ramales": [],
  "tcv_K": {"VE-A": 31.2, "VE-B": 12.7, "VE-C": 89.619}, "id": "9a8cd74e3a", "usuario": "OPERADOR",
  "t": "2026-11-30T16:21:04.201Z", "origen": "gemelo-aquatwin"}
 ```
+
+Y la planta responde así:
+
 ```json
 {"id": "9a8cd74e3a", "accion": "aplicar_configuracion", "resultado": "EJECUTADO", "motivo": "configuración aplicada",
  "estado": {"bombas": ["P2"], "toboganes": ["TBG-A", "TBG-B"], "aislados": []}, "t": "...", "src": "planta-sim-01"}
 ```
 
-Acciones admitidas: `aplicar_configuracion` y `rearmar` (este exige `confirmado_en_campo: true`). Cualquier otra acción, cualquier identificador desconocido o cualquier incoherencia (un tobogán abierto con su ramal aislado) da como resultado `RECHAZADO` con su motivo. El activo **no arranca una bomba disparada** (enclavamiento propio). Los valores de `tcv_K` del ejemplo son ilustrativos: los reales los calcula el motor de decisión.
+Solo se admiten dos acciones:
+- `aplicar_configuracion`: qué bombas, qué toboganes y qué ajuste de válvulas;
+- `rearmar`: volver a habilitar una bomba cuya protección saltó, lo que además exige `confirmado_en_campo: true`.
 
-### 4.1.3 Suscripción y acceso a históricos
+Cualquier otra acción, cualquier nombre desconocido o cualquier incoherencia (por ejemplo, abrir un tobogán cuyo ramal está aislado) recibe la respuesta `RECHAZADO` con su motivo. Asimismo, la planta **no arranca una bomba cuya protección ha saltado**, ya que es uno de sus enclavamientos propios. Los valores de ajuste del ejemplo son ilustrativos; los reales los calcula el motor de decisión.
 
-- **Suscripción del gemelo:** `…/medidas/#`, `…/estados/#`, `…/alarmas/#`, `…/sistema/estado` y `…/comandos/respuesta`. Los estados retenidos dan la foto completa al (re)conectar.
-- **Suscripción de los usuarios:** no se conectan al bróker. El panel se suscribe al gemelo por Server-Sent Events (`GET /api/vivo/stream`, una foto por segundo).
-- **Históricos:** `GET /api/vivo/historico/{tag}?desde=<ISO>&hasta=<ISO>&limite=<n>` devuelve `[{t, v, q_origen, q, motivo, retrasado}]` desde SQLite. El lago en bruto (`data/lake/raw/AAAA-MM-DD.jsonl`) guarda cada mensaje tal como llegó, para reprocesarlo o auditarlo.
+### 4.1.3 Suscripción y acceso al histórico
+
+- **El gemelo se suscribe** a `…/medidas/#`, `…/estados/#`, `…/alarmas/#`, `…/sistema/estado` y `…/comandos/respuesta`. El símbolo `#` significa «todo lo que cuelgue de aquí». Gracias a los estados retenidos, tiene la foto completa nada más conectarse o reconectarse.
+- **Los usuarios no se conectan al bróker**, sino al gemelo. El panel recibe del gemelo una foto actualizada cada segundo mediante SSE (*Server-Sent Events*, una técnica que permite al servidor enviar datos al navegador de forma continua) en `GET /api/vivo/stream`.
+- **El histórico** se consulta con `GET /api/vivo/historico/{tag}?desde=<hora>&hasta=<hora>&limite=<n>`. Para cada lectura devuelve su hora, el valor, la calidad en origen, la calidad evaluada por el gemelo, el motivo y si llegó con retraso. Además, el lago en bruto (`data/lake/raw/AAAA-MM-DD.jsonl`) conserva cada mensaje exactamente como llegó, por si hay que volver a procesarlo o auditarlo.
 
 ### 4.1.4 Seguridad de la interfaz
 
-| Medida | Implementación | Evidencia |
+| Medida | Cómo está implementada | Evidencia |
 |---|---|---|
-| Autenticación | Usuario y contraseña por servicio. Hash **Argon2** en `config/secretos/mqtt_passwd`, generado por `configurar_credenciales.py`. Sin acceso anónimo | `prueba_broker_acl.txt` |
-| Autorización (mínimo privilegio) | `simulador`: publica medidas, estados, alarmas, sistema y respuestas; solo lee `comandos/solicitud`. `gemelo`: lee todo; solo publica `comandos/solicitud`. ACL también en la **entrega** y en los mensajes retenidos | idem, 7/7 OK |
-| Cifrado | TLS en 8883 con CA propia de pruebas (`--tls`). En producción, la PKI de la organización | conexión TLS verificada |
-| Secretos | Fuera de Git (`.gitignore`); permisos 600; variables de entorno en los contenedores | `.gitignore` |
-| Auditoría | Cada comando, recomendación y respuesta queda en `data/lake/auditoria.jsonl` con usuario y hora | `GET /api/vivo/auditoria` |
+| Autenticación (comprobar quién es quién) | Cada servicio tiene su usuario y contraseña. Las contraseñas se guardan cifradas con **Argon2**, un algoritmo diseñado para que no se puedan descifrar, en `config/secretos/mqtt_passwd`, generado por `configurar_credenciales.py`. No se admiten usuarios anónimos | `prueba_broker_acl.txt` |
+| Autorización por mínimo privilegio (cada uno solo puede lo imprescindible) | La cuenta de la planta solo puede publicar medidas, estados, alarmas, su estado y las respuestas, y solo puede leer `comandos/solicitud`. La cuenta del gemelo puede leerlo todo, pero solo publicar en `comandos/solicitud`. Estos permisos (ACL, listas de control de acceso) se aplican también en la **entrega** y en los mensajes retenidos | La misma evidencia, 7/7 correctas |
+| Cifrado | TLS en el puerto 8883, con una autoridad certificadora propia para pruebas (`--tls`); en producción se usarían los certificados de la empresa | Conexión cifrada verificada |
+| Secretos | Fuera del control de versiones (`.gitignore`), con permisos de lectura solo para su propietario y pasados como variables de entorno a los contenedores | `.gitignore` |
+| Auditoría | Cada orden, recomendación y respuesta queda registrada en `data/lake/auditoria.jsonl` con el usuario y la hora | `GET /api/vivo/auditoria` |
 
-**Hallazgo de seguridad corregido.** Con la ACL estándar de amqtt 0.12.2, un cliente cuya suscripción se denegaba (SUBACK 0x80) recibía igualmente los mensajes retenidos. Lo detectó nuestra propia prueba. Lo corregimos con un filtro de entrega y un filtro de retenidos (`AclEstricta`, `BrokerSeguro`).
+**Un fallo de seguridad que encontramos y corregimos.** Con el control de permisos estándar de amqtt 0.12.2, un cliente al que se le denegaba una suscripción seguía recibiendo los mensajes retenidos. Por tanto, podía leer datos a los que no tenía derecho. Lo detectó nuestra propia prueba de seguridad y lo solucionamos añadiendo un filtro en la entrega de mensajes y otro en los retenidos (`AclEstricta` y `BrokerSeguro`). Después repetimos la prueba con resultado correcto.
 
-### 4.1.5 Comportamiento ante desconexión del activo
+### 4.1.5 Qué ocurre si se desconecta la planta
 
-| Situación | Detección | Comportamiento del gemelo | Comportamiento del activo |
+Uno de los puntos clave de una interfaz es su comportamiento ante una desconexión. MQTT ofrece para ello el **testamento** (en inglés, *Last Will and Testament*, LWT): un mensaje que cada cliente deja preparado en el bróker al conectarse y que el bróker publica automáticamente si ese cliente desaparece sin despedirse. Así, el gemelo se entera de inmediato de que la planta se ha caído.
+
+| Situación | Cómo se detecta | Qué hace el gemelo | Qué hace la planta |
 |---|---|---|---|
-| Caída del activo o de su red | Testamento MQTT (LWT) publicado por el bróker al vencer el keepalive (5 s); o falta de datos durante 3 periodos (6 s) | Todas las señales a **BAD** (`activo_desconectado` / `dato_obsoleto`). Diagnóstico «sin datos fiables». Recomendación **suspendida**. Alerta CRÍTICA al operador. Se muestra el último valor con su edad | Guarda las lecturas en un búfer local (hasta 20 000 mensajes ≈ 25 min) |
-| Reconexión | Mensaje `online` retenido y llegada de datos | Vuelve a GOOD. Las lecturas reenviadas van al histórico marcadas `retrasado` y **no sustituyen** al valor actual | Vacía el búfer en orden, con la marca temporal original |
-| Caída del bróker o del gemelo | El conector pierde la sesión | Reconexión automática (1-30 s); sesión persistente (QoS 1) | Encola los mensajes (paho) |
+| Se cae la planta o su red | El bróker publica el testamento al vencer el plazo de 5 s sin noticias, o los datos dejan de llegar durante 3 periodos (6 s) | Marca todas las señales como erróneas (`activo_desconectado` o `dato_obsoleto`), pone el diagnóstico en «sin datos fiables», **suspende** la recomendación y lanza una alerta CRÍTICA al operador. Sigue mostrando el último valor con su antigüedad | Guarda sus lecturas en una memoria temporal (hasta 20 000 mensajes, unos 25 minutos) |
+| Vuelve la conexión | Llega el mensaje «online» retenido y vuelven los datos | Los datos vuelven a ser fiables (GOOD). Las lecturas reenviadas se añaden al histórico marcadas como `retrasado` y **no sustituyen** al valor actual | Vacía su memoria en orden, con la hora original de cada lectura |
+| Se cae el bróker o el gemelo | El conector pierde la conexión | Se reconecta solo, esperando de 1 a 30 segundos, y recupera la sesión | Encola los mensajes hasta que vuelve la conexión |
 
-Evidencia: E2E-05. Detección en 2,1 s; 7 lecturas reenviadas incorporadas al histórico.
+Lo hemos comprobado en la prueba de extremo a extremo E2E-05: la desconexión se detectó en unos 2 segundos y las lecturas reenviadas se incorporaron correctamente al histórico.
 
 ## 4.2 Calidad del dato evaluada por el gemelo
 
-| Regla | Condición | Calidad | Motivo |
+Además de la calidad que indica la planta, el gemelo aplica sus propias reglas para decidir si se fía de cada dato:
+
+| Regla | Condición | Calidad resultante | Motivo registrado |
 |---|---|---|---|
-| Sin señal | `v = null` o `q` de origen BAD | BAD | `sin_señal` |
-| Rango | v fuera del rango del catálogo | BAD | `fuera_de_rango` |
-| Marca temporal | t posterior a la recepción en más de 2 s | UNCERTAIN | `marca_temporal_en_el_futuro` |
-| Retraso | t anterior a la recepción en más de 3 periodos | se conserva | `reenviado_tras_corte` (al histórico; no pisa el actual) |
-| Congelado | 15 lecturas exactamente iguales seguidas (los instrumentos reales tienen ruido) | UNCERTAIN | `posible_congelado` |
-| Obsolescencia | Sin actualización en 3 periodos | BAD | `dato_obsoleto` |
-| Activo desconectado | LWT u `offline` | BAD | `activo_desconectado` |
-| Coherencia con el modelo | Residuo de un único sensor > 3 veces el del siguiente | se excluye del diagnóstico | diagnóstico `sesgo_sensor` |
-| Pérdidas | Saltos en `seq` del mismo emisor (sin contar los retenidos) | contador | `mensajes_perdidos_por_secuencia` |
+| Sin señal | El valor es `null` o la planta ya lo marca como erróneo | BAD | `sin_señal` |
+| Rango | El valor está fuera del rango del instrumento según el catálogo | BAD | `fuera_de_rango` |
+| Hora imposible | La hora del dato es más de 2 s posterior a su recepción | UNCERTAIN | `marca_temporal_en_el_futuro` |
+| Retraso | El dato llega más de 3 periodos tarde | Se conserva | `reenviado_tras_corte` (va al histórico sin sustituir el valor actual) |
+| Lectura congelada | 15 lecturas exactamente iguales seguidas, algo imposible en un instrumento real, que siempre tiene algo de ruido, salvo en el mínimo de escala | UNCERTAIN | `posible_congelado` |
+| Antigüedad | Sin actualización en 3 periodos (6 s) | BAD | `dato_obsoleto` |
+| Planta desconectada | Llega el testamento o un «offline» | BAD | `activo_desconectado` |
+| Incoherencia con el modelo | Un único sensor se separa del modelo tres veces más que el siguiente | Se excluye del diagnóstico | diagnóstico `sesgo_sensor` |
+| Pérdidas | Saltos en el número de secuencia (sin contar los retenidos ni los reenviados) | Contador | `mensajes_perdidos_por_secuencia` |
 
-Solo las señales GOOD entran en el residuo del modelo y en el motor de decisión. Si una señal esencial (FT-A/B/C o PT-HDR) no es GOOD, el motor no recomienda operar (REQ-17).
+**Consecuencia práctica:** solo las señales fiables (GOOD) entran en el cálculo de residuos y en el motor de decisión. Si una señal esencial, como el caudal de un tobogán (FT-A/B/C) o la presión del colector (PT-HDR), no es fiable, el motor no recomienda operar (requisito REQ-17), puesto que no podría comprobar que los toboganes están dentro de su rango seguro.
 
-## 4.3 Ficha IF-E2 · Usuarios ↔ gemelo (API HTTP)
+## 4.3 Ficha IF-E2 · Usuarios ↔ gemelo (API web)
 
 | Campo | Valor |
 |---|---|
-| Protocolo | HTTP/1.1 (detrás de un proxy TLS en producción); OpenAPI en `/docs` |
-| Autenticación | `Authorization: Bearer <token>`. Tokens por rol en `config/secretos/credenciales.env` |
-| Roles | **LECTOR**: estado, histórico, alertas, auditoría (en desarrollo, la lectura es abierta). **OPERADOR**: `POST /api/vivo/recomendacion/{id}/aplicar`, `POST /api/vivo/comandos`. **ADMIN**: `POST /api/vivo/calibracion/recargar` |
-| Errores | 401 sin token o con token inválido; 403 rol insuficiente; 409 recomendación no vigente o activo fuera de línea; 503 gemelo en vivo no arrancado |
-| Evidencia | `test_api_vivo_exige_roles`, E2E-06 (401/403) |
+| Protocolo | HTTP/1.1, detrás de un proxy con cifrado TLS en producción. La documentación de todas las funciones se genera automáticamente (OpenAPI) y está en `/docs` |
+| Autenticación | Cabecera `Authorization: Bearer <clave>`, con claves por rol guardadas en `config/secretos/credenciales.env` |
+| Roles | **LECTOR**: consulta el estado, el histórico, las alertas y la auditoría (en desarrollo, la lectura es abierta). **OPERADOR**: además, aplica recomendaciones y envía órdenes (`POST /api/vivo/recomendacion/{id}/aplicar`, `POST /api/vivo/comandos`). **ADMIN**: además, recarga la calibración (`POST /api/vivo/calibracion/recargar`) |
+| Errores | 401: falta la clave o no es válida; 403: el rol no tiene permiso; 409: la recomendación ya no está vigente o la planta está desconectada; 503: el gemelo en vivo no está en marcha |
+| Evidencia | `test_api_vivo_exige_roles` y la prueba E2E-06 (401 sin clave, 403 con el rol LECTOR al intentar enviar una orden) |
 
-Principales recursos: `/api/vivo/estado`, `/api/vivo/stream`, `/api/vivo/historico/{tag}`, `/api/vivo/catalogo`, `/api/vivo/lago`, `/api/vivo/auditoria`, `/api/modelos/hidraulico/estado`, `/api/modelos/bomba/{ficha}/curva`, `/api/simulate`, `/api/decide`, `/api/scenarios/*`, `/api/aquabot`.
+Las principales funciones disponibles son `/api/vivo/estado`, `/api/vivo/stream`, `/api/vivo/historico/{tag}`, `/api/vivo/catalogo`, `/api/vivo/lago`, `/api/vivo/auditoria`, `/api/modelos/hidraulico/estado`, `/api/modelos/bomba/{ficha}/curva`, `/api/simulate`, `/api/decide`, `/api/scenarios/*` y `/api/aquabot`.
 
 ## 4.4 Sincronización temporal
 
-En el prototipo los tres procesos comparten el reloj de la máquina. En producción:
-- Activo y gemelo se sincronizan por NTP con la misma fuente de la red OT.
-- El gemelo usa siempre la marca **de origen** para el histórico y la de recepción para la obsolescencia.
-- Un desfase hacia el futuro de más de 2 s marca UNCERTAIN.
+Que todos los relojes coincidan es imprescindible para comparar datos. En el prototipo, los tres procesos comparten el reloj del mismo equipo, así que el problema no se da. En una instalación real, en cambio, se procedería así:
+- la planta y el gemelo se sincronizarían con la misma fuente horaria de la red industrial (protocolo NTP);
+- el gemelo usaría siempre la hora **de origen** para el histórico y la de recepción para calcular la antigüedad de cada dato;
+- un dato con una hora más de 2 segundos posterior a la actual se marcaría como dudoso (UNCERTAIN), ya que revela un reloj mal ajustado.

@@ -15,7 +15,7 @@ Ver `QUICKSTART.md`. En resumen:
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .
 .venv/bin/python scripts/run_validation.py      # regenera modelo, escenarios, IA y análisis (~3 min)
-.venv/bin/python -m pytest                      # 105 pruebas
+.venv/bin/python -m pytest                      # 106 pruebas
 ./scripts/arrancar_todo.sh                      # bróker + activo simulado (8766) + gemelo en vivo (8765)
 ./scripts/parar_todo.sh
 ```
@@ -34,11 +34,14 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin
 | `research/`, `legal/`, `engineering/` | Fuentes, fichas, normativa, memoria de cálculo, AMFE y P&ID |
 | `reports/` | Memoria, resumen ejecutivo e informe de decisiones (PDF + MD), generados desde los resultados |
 | `presentation/` | PPTX editable, guion para dos personas y demo |
-| `docs/` | Decisiones, limitaciones, registro de ejecución, pruebas, pendientes, IA, guías y checklist |
-| `tests/` | 105 pruebas automáticas (+ E2E en `scripts/prueba_extremo_a_extremo.py`) |
+| `docs/` | Decisiones, limitaciones, registro de ejecución, informe de pruebas, declaración de IA, reparto de tareas y guías |
+| `tests/` | 106 pruebas automáticas (+ E2E en `scripts/prueba_extremo_a_extremo.py`) |
 
 ## Clases de datos
 A = real documentado (con fuente y página) · B = derivado reproducible · C = hipótesis o sintético. Todo parámetro sin procedencia bloquea la generación del modelo.
 
-## Pendiente de las personas
-Despliegue en otra máquina y con Docker, historial Git, la *Guía* a la que remite la rúbrica, declaración de IA, reparto real, nombres y ensayo de la exposición (ver `docs/PENDIENTES.md`).
+## Autores
+Alejandro Varela García y Nicolás Bentosinos Bouchot. Declaración de uso de IA en `docs/PROCEDENCIA_IA.md` y reparto de tareas en `docs/REPARTO_TAREAS.md`.
+
+## Despliegue
+Probado en local, en una instalación limpia desde cero y con Docker Compose en contenedores Linux ARM64 (`docs/cap7/07_DESPLIEGUE_Y_OPERACION.md`).

@@ -67,8 +67,10 @@ def main():
     py, e2e = resultados_pytest(), resultados_e2e()
     caps, comps, reqs = r["capacidades"], r["componentes"], r["requisitos"]
     fichas = ["# Fichas de requisitos y trazabilidad (generado)", "",
-              f"Generado por `scripts/generar_matrices.py` desde `docs/cap7/requisitos.yaml` el {datetime.now(timezone.utc):%d/%m/%Y %H:%M} UTC. "
-              "Plantilla de ficha propia (la del anexo 10.1 de la guía no estaba disponible: adaptar si difiere).", "",
+              "Este apartado lo genera automáticamente `scripts/generar_matrices.py` a partir de `docs/cap7/requisitos.yaml`, el fichero único donde están escritos los requisitos. "
+              "Primero se muestra la **trazabilidad**, es decir, de qué capacidad nace cada requisito, qué componentes lo hacen posible y qué pruebas lo comprueban. "
+              "La trazabilidad se presenta en los dos sentidos: de la capacidad a la prueba y, a la inversa, del componente a los requisitos que atiende. "
+              "Después se incluye la ficha completa de cada requisito.", "",
               "## Matriz de trazabilidad: capacidad → requisito → componente → prueba", "",
               "| Capacidad | Requisito | Prioridad | Componentes | Pruebas |", "|---|---|---|---|---|"]
     for q in reqs:
@@ -102,7 +104,8 @@ def main():
         w.writerows(filas)
     n = {k: sum(x["resultado"] == k for x in filas) for k in ("CUMPLE", "NO CUMPLE", "NO VERIFICADO")}
     mv = ["# Matriz de verificación (generada)", "",
-          f"Última generación: {datetime.now(timezone.utc):%d/%m/%Y %H:%M} UTC. Fuentes: `docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json` y evidencias de inspección. "
+          "Esta matriz se genera automáticamente a partir de los resultados reales de las pruebas (`docs/evidencias/pytest.xml`, `docs/evidencias/e2e_resultados.json`) y de las evidencias de inspección registradas. "
+          "Para cada requisito indica cómo se verifica, dónde, con qué criterio y qué resultado se obtuvo. Gracias a ello, la documentación no puede afirmar que algo funciona si las pruebas dicen lo contrario. "
           f"**{n['CUMPLE']} cumplen · {n['NO CUMPLE']} no cumplen · {n['NO VERIFICADO']} sin verificar** de {len(filas)}.", "",
           "| Requisito | Prio. | Método | Lugar | Criterio | Evidencias [resultado] | Resultado |", "|---|---|---|---|---|---|---|"]
     for x in filas:
@@ -114,9 +117,10 @@ def main():
 
 def catalogo_md():
     c = yaml.safe_load((ROOT / "config" / "catalogo_tags.yaml").read_text(encoding="utf-8"))
-    L = ["# Catálogo de tags (generado)", "", f"Generado desde `config/catalogo_tags.yaml` (versión {c['version_catalogo']}). Raíz de tópicos: `{c['raiz_topicos']}`. "
-         f"Periodo de publicación: {c['periodo_publicacion_s']} s para todas las señales. Obsolescencia: {c['factor_obsolescencia']} periodos. "
-         "Nomenclatura ISA-5.1 + identificador del elemento del modelo EPANET. Rangos y precisiones: hipótesis C (clase de instrumento habitual, no ficha de fabricante).", "",
+    L = ["# Catálogo de tags (generado)", "", f"Este catálogo recoge todas las señales (tags) que el activo envía al gemelo y se genera automáticamente desde `config/catalogo_tags.yaml` (versión {c['version_catalogo']}). "
+         f"Todos los tópicos MQTT cuelgan de la raíz `{c['raiz_topicos']}`. Cada señal se publica cada {c['periodo_publicacion_s']} s y, si pasan más de {c['factor_obsolescencia']} periodos sin recibirla, el gemelo la considera obsoleta y deja de fiarse de ella. "
+         "Los nombres siguen la norma ISA-5.1 (la primera letra indica la magnitud: F caudal, P presión, J potencia, A análisis) junto con el identificador del elemento del modelo EPANET. "
+         "Los rangos y las precisiones (σ, la incertidumbre de cada instrumento, relativa y absoluta) son hipótesis de clase C, basadas en la clase de instrumento habitual y no en una ficha de fabricante concreta.", "",
          "| Tag | Descripción | Tipo | Unidad | Rango | σ (rel · abs) | Elemento del modelo | Equipo (maqueta) | Tópico |", "|---|---|---|---|---|---|---|---|---|"]
     for t in c["tags"]:
         sig = f"{t.get('sigma_rel', 0)} · {t.get('sigma_abs', 0)}" if t.get("sigma_abs") is not None else "—"
