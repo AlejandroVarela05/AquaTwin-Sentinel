@@ -1,4 +1,5 @@
 # Evidencia REQ-32 · criterio de aceptación del profesor sobre el despliegue (02/12/2026)
+# Los recuentos de las evidencias siguientes corresponden a sus fechas; la suite actual contiene 105 pruebas.
 Indicación ORAL del profesor de la asignatura, comunicada por el equipo (Alejandro Varela García y Nicolás
 Bentosinos Bouchot) el 02/12/2026: para la condición mínima «el sistema se despliega de forma reproducible en otra
 máquina» basta con que el sistema funcione en el equipo de los estudiantes.

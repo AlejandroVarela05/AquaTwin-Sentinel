@@ -42,7 +42,7 @@
 `scripts/prueba_despliegue_limpio.sh`:
 - copia sin entorno, sin datos y sin secretos;
 - entorno virtual nuevo e instalación desde `requirements.lock`;
-- **101 pruebas pasadas**;
+- **101 pruebas pasaron en la instalación limpia del 30/11**; la suite actual contiene 105;
 - arranque en puertos alternativos: activo online, 27 tags, modelo calibrado, diagnóstico normal;
 - copia de seguridad con SHA-256 y restauración: 150 lecturas restauradas.
 
@@ -61,7 +61,7 @@ Generada desde estos resultados: **32 de 32 requisitos cumplen**. Ver `docs/cap7
 
 Docker Desktop, contenedores **Linux ARM64** (python:3.11-slim), en la misma máquina física (`docs/evidencias/docker_linux.txt`):
 - la imagen se construye;
-- **106 pruebas pasan dentro del contenedor** con un usuario sin privilegios (3 ejecuciones seguidas);
+- **106 pruebas pasaron dentro del contenedor** con un usuario sin privilegios en la ejecución registrada del 08/12; la suite actual contiene 105;
 - `docker compose up -d`: bróker sano, activo en línea, gemelo conectado;
 - contra los contenedores, **seguridad del bróker 7/7 y E2E 7/7** (`e2e_resultados_docker.json`);
 - en producción (`docker-compose.prod.yml`): MQTT con TLS entre contenedores, lectura de la API con token (401 sin él), sin 1883 ni panel del activo expuestos.
@@ -82,7 +82,7 @@ Llevarlo a Linux destapó cinco fallos reales, todos corregidos y descritos en `
 ## 7. Limitaciones de las pruebas
 
 - No hay datos reales de la instalación: el activo es un simulador y los únicos datos reales son los del catálogo del fabricante.
-- Otra máquina: la integración continua de GitHub (Ubuntu x86-64) pasa las 106 pruebas, la E2E 7/7, la seguridad del bróker 7/7, la copia y restauración y Docker (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279; `docs/evidencias/ci_github.txt`).
+- Otra máquina: el run histórico de integración continua de GitHub (Ubuntu x86-64) pasó 106 pruebas, la E2E 7/7 y la seguridad del bróker 7/7; también completó la copia, restauración y Docker (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279; `docs/evidencias/ci_github.txt`). La suite actual contiene 105 pruebas.
 - No se ha probado en Windows.
 - No hay pruebas de carga.
 - Los tiempos de la E2E dependen del periodo de 2 s y de las constantes aceleradas del simulador.

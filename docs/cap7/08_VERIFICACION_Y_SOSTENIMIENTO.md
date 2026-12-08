@@ -29,7 +29,7 @@ Todos los requisitos se cumplen. Aun así, por transparencia, recogemos aquí lo
 
 | Aspecto | Situación | Causa | Acción propuesta | Responsable | Plazo |
 |---|---|---|---|---|---|
-| REQ-32 Despliegue en otra máquina | **CUMPLE**: probado en otra máquina el 08/12/2026 | — | La integración continua de GitHub lo instala y lo prueba desde cero en cada push (Ubuntu x86-64): 106 pruebas, bróker 7/7, E2E 7/7, copia y restauración, y Docker (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279) | Nicolás Bentosinos Bouchot | Continuo, en cada push |
+| REQ-32 Despliegue en otra máquina | **CUMPLE**: evidencia histórica del 08/12/2026 | — | El run registrado de GitHub Actions (revisión anterior) pasó 106 pruebas, bróker 7/7, E2E 7/7, copia y restauración, y Docker. La suite actual tiene 105 pruebas (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279) | Nicolás Bentosinos Bouchot | Continuo, en cada push |
 | Contenedores | **Probados** en Linux ARM64 (01/12/2026 y 08/12/2026) y en x86-64 en la integración continua (08/12/2026) | — | Mantener la construcción de la imagen en la integración continua | Alejandro Varela García | Continuo, en cada push |
 | Historial de versiones | Disponible desde el 01/12/2026 (antes no se versionaba) | El desarrollo inicial no se guardó en Git | Mantener cambios pequeños y bien explicados, sin reconstruir un historial ficticio | Equipo | Continuo |
 | REQ-06 Validación de M-HID | CUMPLE, pero frente al **simulador** | No disponemos de una instalación real | Si se consiguen datos de una instalación real, repetir la campaña (`campana_calibracion.py` admite cualquier fuente que publique el mismo catálogo de tags) | — | Fuera del alcance académico |

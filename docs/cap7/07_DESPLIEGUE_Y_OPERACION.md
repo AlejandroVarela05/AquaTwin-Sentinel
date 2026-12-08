@@ -54,7 +54,7 @@ docker compose down          # parada (los volúmenes se conservan)
 
 **Resultado de la verificación (01/12/2026, `docs/evidencias/docker_linux.txt`).** Lo probamos con Docker Desktop en contenedores **Linux ARM64**:
 - la imagen se construye correctamente;
-- **las 106 pruebas pasan dentro del contenedor**, con un usuario sin privilegios, en 3 ejecuciones seguidas (repetido el 08/12/2026 con la suite completa);
+- **106 pruebas pasaron dentro del contenedor** con un usuario sin privilegios en la ejecución registrada del 08/12; la suite actual contiene 105;
 - `docker compose up -d` deja el bróker sano, el activo en línea y el gemelo conectado;
 - **la prueba de seguridad (7/7) y la E2E (7/7) pasan contra los contenedores**;
 - con la configuración de producción, el MQTT va cifrado entre contenedores, la API exige token para leer (responde 401, «no autorizado», si no se aporta) y no quedan expuestos ni el puerto 1883 ni el panel del activo.
@@ -90,5 +90,5 @@ Los secretos (`config/secretos/`) no se incluyen en la copia general, sino que s
 
 - **Instalación limpia.** Clonamos el repositorio en otra carpeta del mismo equipo, creamos un entorno virtual nuevo, instalamos desde `requirements.lock`, ejecutamos las pruebas y arrancamos el sistema (`docs/evidencias/despliegue_limpio.txt`). Así demostramos que el proyecto no depende de ficheros que estén fuera del repositorio.
 - **Contenedores Linux ARM64.** El sistema completo, las pruebas y la E2E funcionan en un sistema operativo distinto del de desarrollo (`docs/evidencias/docker_linux.txt`).
-- **Otra máquina: integración continua de GitHub (08/12/2026).** Al subir el repositorio, GitHub lo instaló desde cero en uno de sus servidores (Ubuntu 26.04, procesador x86-64), es decir, en un ordenador, un sistema operativo y una arquitectura distintos de los de desarrollo. Allí pasaron las 106 pruebas, la prueba de seguridad del bróker (7/7), la E2E con el sistema completo en marcha (7/7) y el ciclo de copia y restauración, y además se construyó y levantó la imagen Docker. Ejecución: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279 (evidencia descargada en `docs/evidencias/ci_github.txt` y `docs/evidencias/ci_github/`). Esta comprobación se repite automáticamente cada vez que se sube un cambio.
+- **Otra máquina: integración continua de GitHub (08/12/2026).** La ejecución registrada en Ubuntu 26.04 x86-64 corresponde a una revisión anterior: pasó 106 pruebas, la seguridad del bróker (7/7), la E2E (7/7), la copia y restauración, y construyó la imagen Docker. La suite actual contiene 105 pruebas. Ejecución histórica: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279 (evidencia en `docs/evidencias/ci_github.txt` y `docs/evidencias/ci_github/`). El workflow está configurado para activarse en cada push.
 - **Criterio del profesor (02/12/2026).** Nos indicó que bastaba con que el sistema funcionara en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). Aun así, gracias a la integración continua hemos podido demostrarlo también en otra máquina.

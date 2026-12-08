@@ -29,7 +29,7 @@
 - **Prueba de seguridad del bróker 7/7**.
 - Estabilidad: 10 minutos de operación normal sin ninguna alarma.
 - Instalación limpia desde cero: pruebas, arranque, copia y restauración.
-- **Otra máquina:** en la ejecución de integración continua registrada en `docs/evidencias/ci_github.txt` pasaron 106 pruebas, la E2E 7/7 y la seguridad del bróker 7/7; también se completaron la copia, la restauración y la imagen Docker.
+- **Otra máquina:** en la ejecución histórica de integración continua registrada en `docs/evidencias/ci_github.txt` pasaron 106 pruebas, la E2E 7/7 y la seguridad del bróker 7/7; también se completaron la copia, la restauración y la imagen Docker. La suite actual tiene 105 pruebas.
 - Matriz de verificación: **32 de 32 requisitos cumplen**.
 
 ## Comandos

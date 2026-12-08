@@ -1679,7 +1679,7 @@ docker compose down          # parada (los volúmenes se conservan)
 **Resultado de la verificación (01/12/2026, `docs/evidencias/docker_linux.txt`).** Lo probamos con Docker Desktop en contenedores **Linux ARM64**:
 
 - la imagen se construye correctamente;
-- **las 106 pruebas pasan dentro del contenedor**, con un usuario sin privilegios, en 3 ejecuciones seguidas (repetido el 08/12/2026 con la suite completa);
+- **106 pruebas pasaron dentro del contenedor** con un usuario sin privilegios en la ejecución registrada del 08/12; la suite actual contiene 105;
 - `docker compose up -d` deja el bróker sano, el activo en línea y el gemelo conectado;
 - **la prueba de seguridad (7/7) y la E2E (7/7) pasan contra los contenedores**;
 - con la configuración de producción, el MQTT va cifrado entre contenedores, la API exige token para leer (responde 401, «no autorizado», si no se aporta) y no quedan expuestos ni el puerto 1883 ni el panel del activo.
@@ -1718,7 +1718,7 @@ Los secretos (`config/secretos/`) no se incluyen en la copia general, sino que s
 
 - **Instalación limpia.** Clonamos el repositorio en otra carpeta del mismo equipo, creamos un entorno virtual nuevo, instalamos desde `requirements.lock`, ejecutamos las pruebas y arrancamos el sistema (`docs/evidencias/despliegue_limpio.txt`). Así demostramos que el proyecto no depende de ficheros que estén fuera del repositorio.
 - **Contenedores Linux ARM64.** El sistema completo, las pruebas y la E2E funcionan en un sistema operativo distinto del de desarrollo (`docs/evidencias/docker_linux.txt`).
-- **Otra máquina: integración continua de GitHub (08/12/2026).** Al subir el repositorio, GitHub lo instaló desde cero en uno de sus servidores (Ubuntu 26.04, procesador x86-64), es decir, en un ordenador, un sistema operativo y una arquitectura distintos de los de desarrollo. Allí pasaron las 106 pruebas, la prueba de seguridad del bróker (7/7), la E2E con el sistema completo en marcha (7/7) y el ciclo de copia y restauración, y además se construyó y levantó la imagen Docker. Ejecución: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279 (evidencia descargada en `docs/evidencias/ci_github.txt` y `docs/evidencias/ci_github/`). Esta comprobación se repite automáticamente cada vez que se sube un cambio.
+- **Otra máquina: integración continua de GitHub (08/12/2026).** La ejecución registrada en Ubuntu 26.04 x86-64 corresponde a una revisión anterior: pasó 106 pruebas, la seguridad del bróker (7/7), la E2E (7/7), la copia y restauración, y construyó la imagen Docker. La suite actual contiene 105 pruebas. Ejecución histórica: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279 (evidencia en `docs/evidencias/ci_github.txt` y `docs/evidencias/ci_github/`). El workflow está configurado para activarse en cada push.
 - **Criterio del profesor (02/12/2026).** Nos indicó que bastaba con que el sistema funcionara en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). Aun así, gracias a la integración continua hemos podido demostrarlo también en otra máquina.
 
 
@@ -1758,7 +1758,7 @@ Todos los requisitos se cumplen. Aun así, por transparencia, recogemos aquí lo
 
 | Aspecto | Situación | Causa | Acción propuesta | Responsable | Plazo |
 |---|---|---|---|---|---|
-| REQ-32 Despliegue en otra máquina | **CUMPLE**: probado en otra máquina el 08/12/2026 | — | La integración continua de GitHub lo instala y lo prueba desde cero en cada push (Ubuntu x86-64): 106 pruebas, bróker 7/7, E2E 7/7, copia y restauración, y Docker (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279) | Nicolás Bentosinos Bouchot | Continuo, en cada push |
+| REQ-32 Despliegue en otra máquina | **CUMPLE**: evidencia histórica del 08/12/2026 | — | El run registrado de GitHub Actions (revisión anterior) pasó 106 pruebas, bróker 7/7, E2E 7/7, copia y restauración, y Docker. La suite actual tiene 105 pruebas (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279) | Nicolás Bentosinos Bouchot | Continuo, en cada push |
 | Contenedores | **Probados** en Linux ARM64 (01/12/2026 y 08/12/2026) y en x86-64 en la integración continua (08/12/2026) | — | Mantener la construcción de la imagen en la integración continua | Alejandro Varela García | Continuo, en cada push |
 | Historial de versiones | Disponible desde el 01/12/2026 (antes no se versionaba) | El desarrollo inicial no se guardó en Git | Mantener cambios pequeños y bien explicados, sin reconstruir un historial ficticio | Equipo | Continuo |
 | REQ-06 Validación de M-HID | CUMPLE, pero frente al **simulador** | No disponemos de una instalación real | Si se consiguen datos de una instalación real, repetir la campaña (`campana_calibracion.py` admite cualquier fuente que publique el mismo catálogo de tags) | — | Fuera del alcance académico |
