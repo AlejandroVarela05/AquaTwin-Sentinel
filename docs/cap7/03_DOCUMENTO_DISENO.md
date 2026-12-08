@@ -23,7 +23,7 @@ Antes de construir, fijamos una serie de principios. Son reglas generales que gu
 
 ## 3.3 Arquitectura por capas
 
-Organizar el sistema en **capas** significa agrupar las piezas según su función, de forma que cada capa solo se relacione con las contiguas. La ventaja es que se puede cambiar una capa (por ejemplo, la presentación) sin afectar a las demás.
+Organizar el sistema en **capas** significa agrupar las piezas según su función, de forma que cada capa solo se relacione con las contiguas. La ventaja es que se puede cambiar una capa (por ejemplo, la interfaz) sin afectar a las demás.
 
 ![Fig. 2](figuras/fig2_arquitectura.png)
 
@@ -36,7 +36,7 @@ Organizar el sistema en **capas** significa agrupar las piezas según su funció
 | Datos | Conservar lo recibido (en bruto y procesado) y lo decidido (auditoría) | LAG |
 | Modelos | Explicar y predecir el comportamiento de la instalación | HID, BOM, DIA (M1), CAL |
 | Servicios | Convertir modelo + datos en información, alertas y recomendaciones | DIA (servicio), DEC, ESC, BOT |
-| Presentación | Llevar el servicio al usuario | UI, MAQ |
+| Interfaz | Llevar el servicio al usuario | UI, MAQ |
 
 ## 3.4 Descomposición hardware / software (despliegue)
 

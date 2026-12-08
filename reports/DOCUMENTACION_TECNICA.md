@@ -40,7 +40,7 @@ Para facilitar la evaluación, esta tabla indica dónde está la evidencia princ
 | Condición 4: despliegue reproducible | Scripts de instalación y arranque, contenedores Docker Compose, instalación limpia e integración continua de GitHub, que lo instala y lo prueba en otra máquina en cada push (doc. 7, § 7.5) |
 | Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` y la trazabilidad generada (doc. 2) |
 | A1-A9 | Documentos 1-9 |
-| B1-B5 | `presentation/` (diapositivas, guion oral de unos 6 minutos y guion de la demostración en vivo) |
+| B1-B5 | Exposición del equipo y demostración de la aplicación; material visual en `assets/capturas/` y `assets/demo_S03.gif` |
 
 
 # 1. Propósito y concepto de operación (CONOPS)
@@ -830,7 +830,7 @@ Antes de construir, fijamos una serie de principios. Son reglas generales que gu
 
 ## 3.3 Arquitectura por capas
 
-Organizar el sistema en **capas** significa agrupar las piezas según su función, de forma que cada capa solo se relacione con las contiguas. La ventaja es que se puede cambiar una capa (por ejemplo, la presentación) sin afectar a las demás.
+Organizar el sistema en **capas** significa agrupar las piezas según su función, de forma que cada capa solo se relacione con las contiguas. La ventaja es que se puede cambiar una capa (por ejemplo, la interfaz) sin afectar a las demás.
 
 ![Fig. 2](../docs/cap7/figuras/fig2_arquitectura.png)
 
@@ -845,7 +845,7 @@ Organizar el sistema en **capas** significa agrupar las piezas según su funció
 | Datos | Conservar lo recibido (en bruto y procesado) y lo decidido (auditoría) | LAG |
 | Modelos | Explicar y predecir el comportamiento de la instalación | HID, BOM, DIA (M1), CAL |
 | Servicios | Convertir modelo + datos en información, alertas y recomendaciones | DIA (servicio), DEC, ESC, BOT |
-| Presentación | Llevar el servicio al usuario | UI, MAQ |
+| Interfaz | Llevar el servicio al usuario | UI, MAQ |
 
 ## 3.4 Descomposición hardware / software (despliegue)
 
@@ -1931,7 +1931,6 @@ Formato APA 7. Solo fuentes leídas (las normas UNE/EN de pago no se han leído 
 - Agencia Estatal Boletín Oficial del Estado. (2026). *Análisis jurídico del RD 487/2022 (modificación por RD 614/2024)* [ficha BOE]. https://www.boe.es/buscar/doc.php?id=BOE-A-2022-10297 Consultado el 2026-11-26.
 - Agencia Estatal Boletín Oficial del Estado. (2026). *Análisis jurídico del RD 742/2013 (referencias posteriores)* [ficha BOE]. https://www.boe.es/buscar/doc.php?id=BOE-A-2013-10580 Consultado el 2026-11-26.
 - Comisión Europea (DOUE L 272, copia BOE). (2019). *Reglamento (UE) 2019/1781 de la Comisión, de 1 de octubre de 2019, requisitos de diseño ecológico para motores eléctricos y variadores de velocidad* [legislación UE (DOUE)]. https://www.boe.es/doue/2019/272/L00075-00094.pdf Consultado el 2026-11-26.
-- Equipo. (2026). *AquaTwin: propuesta al profesor (presentación previa)* [documento del equipo].
 - España. Ministerio de Sanidad, Servicios Sociales e Igualdad. (2013). *Real Decreto 742/2013, de 27 de septiembre, por el que se establecen los criterios técnico-sanitarios de las piscinas (texto consolidado)* [legislación (consolidación informativa)]. https://www.boe.es/eli/es/rd/2013/09/27/742/con Consultado el 2026-11-26.
 - España. Ministerio de Sanidad. (2022). *Real Decreto 487/2022, de 21 de junio, por el que se establecen los requisitos sanitarios para la prevención y el control de la legionelosis (consolidado)* [legislación (consolidación informativa)]. https://www.boe.es/eli/es/rd/2022/06/21/487/con Consultado el 2026-11-26.
 - España. Ministerio de la Presidencia, Justicia y Relaciones con las Cortes. (2026). *Real Decreto 952/2026, de 4 de noviembre, por el que se regula el registro y las condiciones de autorización, fabricación, comercialización y uso de biocidas* [legislación (texto original)]. https://www.boe.es/eli/es/rd/2026/11/04/952 Consultado el 2026-11-26.

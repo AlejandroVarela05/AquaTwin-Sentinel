@@ -56,7 +56,6 @@ LOCAL = {
     "D03_CASO_NAVAL_RUBRICA": ("Caso naval: rúbrica", "UIE", "2026-10", "documento docente", "—"),
     "D04_PRACTICA_CIUDAD": ("Práctica ciudad: la ampliación de Outeiro (enunciado)", "UIE", "2026-10", "documento docente", "—"),
     "D05_PRACTICA_CIUDAD_RUBRICA": ("Práctica ciudad: rúbrica", "UIE", "2026-10", "documento docente", "—"),
-    "D06_PROPUESTA_PREVIA": ("AquaTwin: propuesta al profesor (presentación previa)", "Equipo", "2026", "documento del equipo", "7 diapositivas"),
 }
 
 

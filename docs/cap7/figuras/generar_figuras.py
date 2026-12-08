@@ -1,4 +1,4 @@
-"""Genera los diagramas de la documentación técnica (SVG editables + PNG para el PDF y la presentación).
+"""Genera los diagramas de la documentación técnica (SVG editables + PNG para el PDF y las capturas del proyecto).
 
     .venv/bin/python docs/cap7/figuras/generar_figuras.py
 Fig. 1 OV-1 · Fig. 2 arquitectura por capas · Fig. 3 flujo de datos · Fig. 4 lazo de retorno.

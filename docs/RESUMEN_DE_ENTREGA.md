@@ -20,23 +20,23 @@
   - Docker Compose **probado** en contenedores Linux ARM64: pruebas dentro del contenedor, E2E 7/7 y producción con TLS (`docs/evidencias/docker_linux.txt`).
 - **Documentación técnica del capítulo 7** (`docs/cap7/` y su PDF): concepto de operación con OV-1, 32 requisitos con trazabilidad generada, diseño, interfaces y catálogo de tags, maqueta, fichas de los modelos, despliegue, verificación y sostenimiento, y glosario.
 - **Análisis del caso:** 10 escenarios (S00-S09), comparación de detectores M0/M1/M2, motor de decisión, AquaBot, panel de control con el parque en 3D, memoria, normativa y economía.
-- **Presentación de 5-7 minutos** en tonos agua, con poco texto por diapositiva, demo en vivo, vídeo de la demo como plan B y guion oral para los dos autores.
+- **Material visual disponible:** capturas de la aplicación en `assets/capturas/` y GIF del escenario S03 en `assets/demo_S03.gif`.
 
 ## Pruebas superadas
 
-- **106/106 pruebas automáticas** (pytest).
+- **105/105 pruebas automáticas** (pytest).
 - **E2E 7/7** con el sistema desplegado.
 - **Prueba de seguridad del bróker 7/7**.
 - Estabilidad: 10 minutos de operación normal sin ninguna alarma.
 - Instalación limpia desde cero: pruebas, arranque, copia y restauración.
-- **Otra máquina:** la integración continua de GitHub (Ubuntu x86-64) pasa las 106 pruebas, la E2E 7/7, la seguridad del bróker 7/7, la copia y restauración y la imagen Docker (`docs/evidencias/ci_github.txt`).
+- **Otra máquina:** en la ejecución de integración continua registrada en `docs/evidencias/ci_github.txt` pasaron 106 pruebas, la E2E 7/7 y la seguridad del bróker 7/7; también se completaron la copia, la restauración y la imagen Docker.
 - Matriz de verificación: **32 de 32 requisitos cumplen**.
 
 ## Comandos
 
 ```bash
 ./scripts/arrancar_todo.sh                         # bróker + activo (8766) + gemelo (8765)
-.venv/bin/python -m pytest                         # 106 pruebas
+.venv/bin/python -m pytest                         # 105 pruebas
 .venv/bin/python scripts/prueba_extremo_a_extremo.py
 .venv/bin/python scripts/campana_calibracion.py    # recalibración
 ./scripts/parar_todo.sh

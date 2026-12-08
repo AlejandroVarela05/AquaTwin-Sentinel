@@ -31,10 +31,3 @@ def test_informe_no_presenta_aprobaciones():
 def test_resumen_y_decisiones_generados():
     for f in ("RESUMEN_EJECUTIVO.pdf", "INFORME_DECISIONES.pdf"):
         assert len(pypdf.PdfReader(ROOT / "reports" / f).pages) >= 1
-
-
-def test_presentacion_existe_y_tiene_notas():
-    from pptx import Presentation
-    p = Presentation(ROOT / "presentation" / "AquaTwin_Presentacion.pptx")
-    assert len(p.slides) >= 10
-    assert all(s.has_notes_slide and s.notes_slide.notes_text_frame.text for s in p.slides)

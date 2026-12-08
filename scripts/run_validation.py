@@ -1,4 +1,4 @@
-"""Regenera TODO lo que citan la memoria, el dashboard y la presentación desde las simulaciones.
+"""Regenera TODO lo que citan la memoria y el dashboard desde las simulaciones.
 
 Uso:  python scripts/run_validation.py [--sin-ia]
 Orden: extracción de curvas -> equilibrado -> modelo base .inp -> S00..S09 -> IA -> análisis -> manifiesto.

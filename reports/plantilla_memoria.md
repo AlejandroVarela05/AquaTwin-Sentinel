@@ -24,7 +24,7 @@ Para orientarse rápidamente, esta tabla indica dónde está cada parte:
 | Resultados de los escenarios S00-S09 | `results/` |
 | Pruebas automáticas y sus evidencias | `tests/` y `docs/evidencias/` |
 | Fuentes, normativa y cálculos de ingeniería | `research/`, `legal/` y `engineering/` |
-| Presentación, guion y vídeo de la demostración | `presentation/` |
+| Capturas y GIF de demostración | `assets/capturas/` y `assets/demo_S03.gif` |
 | Instrucciones de instalación y arranque | `README.md` y `QUICKSTART.md` |
 
 ## Contenido y alcance de esta memoria

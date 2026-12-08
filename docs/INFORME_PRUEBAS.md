@@ -4,7 +4,7 @@
 
 ## 1. Pruebas automáticas (pytest)
 
-**Resultado: 106 pruebas, 106 pasadas, 0 fallidas (≈ 15 s)**, también dentro del contenedor Linux ARM64. Comando: `.venv/bin/python -m pytest --junitxml=docs/evidencias/pytest.xml`. Log: `docs/evidencias/pytest_log.txt`.
+**Resultado: 105 pruebas, 105 pasadas, 0 fallidas (≈ 25 s).** Comando: `.venv/bin/python -m pytest --junitxml=docs/evidencias/pytest.xml`. Log: `docs/evidencias/pytest_log.txt`.
 
 | Fichero | Qué prueba | Nº |
 |---|---|---|
@@ -13,7 +13,7 @@
 | `tests/test_provenance.py` | Procedencia de cada parámetro; curva Lowara frente a la gráfica; normativa | 9 |
 | `tests/test_recommendations.py` | Motor de decisión (nunca inviable; parar si no hay solución o falla un sensor); calidad del agua; IA sin fuga de información; AquaBot | 14 |
 | `tests/test_api.py` | API: salud, IDs, simulación, entradas inválidas, frontend sin cifras fijas | 13 |
-| `tests/test_report.py` | Informes y presentación | 4 |
+| `tests/test_report.py` | Informes | 3 |
 | `tests/test_vivo.py` | V/Q/K; lago en bruto antes de procesar; calidad (rango, obsolescencia, congelado, desconexión); dato reenviado sin pisar el actual; operación normal sin alarmas; **fuga diagnosticada y estimada**; **disparo de P1 → recomendación → el activo la ejecuta**; enclavamientos; calidad del agua → responsable; el gemelo no lee la verdad oculta; roles de la API; catálogo coherente; maqueta glTF ↔ tags; **M-BOMBA validada con el catálogo**; **M-HID validada en configuraciones independientes**; transmisor en cero de escala; recomendación vigente; AquaBot en vivo; EPANET con varios hilos; detección con el transmisor congelado en cero | 22 |
 | `tests/test_trazabilidad.py` (**nuevo**) | 20-40 requisitos con ID, prioridad y método; cada uno con capacidad y componente; sin huérfanos; toda prueba referenciada existe | 4 |
 
@@ -52,7 +52,6 @@ Evidencias: `despliegue_limpio.txt` y `copia_restauracion.txt`. Se hizo en el mi
 
 - `scripts/capture_screens.py`: 11 capturas de las 8 pestañas de análisis y 0 errores de JavaScript.
 - `scripts/capturar_vivo.py`: 5 capturas del gemelo en vivo, de la maqueta y del panel del activo; 0 errores de JavaScript (`assets/capturas/registro_capturas_vivo.json`).
-- Presentación: validador de la skill PPTX superado; sin render visual (no hay LibreOffice).
 
 ## 6. Matriz de verificación
 

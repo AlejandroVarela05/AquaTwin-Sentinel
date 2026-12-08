@@ -24,7 +24,7 @@ Para orientarse rápidamente, esta tabla indica dónde está cada parte:
 | Resultados de los escenarios S00-S09 | `results/` |
 | Pruebas automáticas y sus evidencias | `tests/` y `docs/evidencias/` |
 | Fuentes, normativa y cálculos de ingeniería | `research/`, `legal/` y `engineering/` |
-| Presentación, guion y vídeo de la demostración | `presentation/` |
+| Capturas y GIF de demostración | `assets/capturas/` y `assets/demo_S03.gif` |
 | Instrucciones de instalación y arranque | `README.md` y `QUICKSTART.md` |
 
 ## Contenido y alcance de esta memoria
@@ -92,7 +92,7 @@ Un tobogán acuático necesita un **caudal** continuo de agua: el volumen que pa
 
 # 5. Fuentes y clases de datos
 
-Hemos consultado 30 fuentes: legislación, fichas de fabricantes, el manual de EPANET, estadísticas oficiales y los documentos de la asignatura. Todas están registradas en `research/FUENTES.csv` con su dirección web, la fecha real de consulta y una huella SHA-256 del documento descargado. Esa huella es una especie de «DNI» del fichero, que demuestra que el documento es exactamente el que se leyó. Además, cada parámetro del modelo tiene su fila en `research/MATRIZ_EQUIPOS.csv`.
+Hemos consultado 29 fuentes: legislación, fichas de fabricantes, el manual de EPANET, estadísticas oficiales y los documentos de la asignatura. Todas están registradas en `research/FUENTES.csv` con su dirección web, la fecha real de consulta y una huella SHA-256 del documento descargado. Esa huella es una especie de «DNI» del fichero, que demuestra que el documento es exactamente el que se leyó. Además, cada parámetro del modelo tiene su fila en `research/MATRIZ_EQUIPOS.csv`.
 
 | Dato | Valor | Clase | Fuente |
 |---|---|---|---|
@@ -317,7 +317,7 @@ M1 avisa a las 12:39 con un diagnóstico «indeterminado» y, a las 12:44, ident
 
 # 12. Calibración, verificación, incertidumbre y sensibilidad
 
-**Verificación del código.** Verificar consiste en comprobar que el programa calcula lo que pretendemos que calcule. Además de la comprobación a mano del apartado 8, las 106 pruebas automáticas de `tests/` verifican, entre otras cosas:
+**Verificación del código.** Verificar consiste en comprobar que el programa calcula lo que pretendemos que calcule. Además de la comprobación a mano del apartado 8, las 105 pruebas automáticas de `tests/` verifican, entre otras cosas:
 
 - las conversiones de unidades, la continuidad y la ecuación de la energía;
 - que la bomba trabaja sobre su curva y que la fuga sigue la ley del orificio;
@@ -327,7 +327,7 @@ M1 avisa a las 12:39 con un diagnóstico «indeterminado» y, a las 12:44, ident
 
 **Integración continua: el sistema probado en otra máquina.** Que un programa funcione en el ordenador de quien lo ha hecho no garantiza que funcione en otro, ya que puede depender, sin saberlo, de algo instalado solo allí. Para descartarlo, el repositorio incluye un flujo de **integración continua** (`.github/workflows/ci.yml`): cada vez que se sube un cambio a GitHub, un servidor de GitHub, con Ubuntu Linux y procesador x86-64 (es decir, otro ordenador, otro sistema operativo y otra arquitectura que nuestro Mac), descarga el proyecto y lo prueba desde cero en tres trabajos:
 
-- **pruebas:** instala las dependencias con sus versiones exactas y ejecuta las 106 pruebas automáticas;
+- **pruebas:** instala las dependencias con sus versiones exactas y ejecuta las 105 pruebas automáticas;
 - **sistema de extremo a extremo:** arranca la planta simulada, el bróker MQTT y el gemelo, comprueba la seguridad del bróker (7 de 7 comprobaciones), ejecuta los 7 casos de extremo a extremo (desde la avería en la planta hasta la orden del operador) y prueba la copia de seguridad y su restauración;
 - **imagen Docker:** construye el contenedor y levanta el sistema completo con Docker Compose.
 
@@ -458,7 +458,6 @@ La lección que extraemos es clara: **cada fallo provocado debe comprobarse cont
 - Agencia Estatal Boletín Oficial del Estado. (2026). *Análisis jurídico del RD 487/2022 (modificación por RD 614/2024)* [ficha BOE]. https://www.boe.es/buscar/doc.php?id=BOE-A-2022-10297 Consultado el 2026-11-26. `L04b_RD487_analisis`
 - Agencia Estatal Boletín Oficial del Estado. (2026). *Análisis jurídico del RD 742/2013 (referencias posteriores)* [ficha BOE]. https://www.boe.es/buscar/doc.php?id=BOE-A-2013-10580 Consultado el 2026-11-26. `L01b_RD742_analisis`
 - Comisión Europea (DOUE L 272, copia BOE). (2019). *Reglamento (UE) 2019/1781 de la Comisión, de 1 de octubre de 2019, requisitos de diseño ecológico para motores eléctricos y variadores de velocidad* [legislación UE (DOUE)]. https://www.boe.es/doue/2019/272/L00075-00094.pdf Consultado el 2026-11-26. `R01_UE_2019_1781_DOUE`
-- Equipo. (2026). *AquaTwin: propuesta al profesor (presentación previa)* [documento del equipo]. `D06_PROPUESTA_PREVIA`
 - España. Ministerio de Sanidad, Servicios Sociales e Igualdad. (2013). *Real Decreto 742/2013, de 27 de septiembre, por el que se establecen los criterios técnico-sanitarios de las piscinas (texto consolidado)* [legislación (consolidación informativa)]. https://www.boe.es/eli/es/rd/2013/09/27/742/con Consultado el 2026-11-26. `L01_RD742_2013_con`
 - España. Ministerio de Sanidad. (2022). *Real Decreto 487/2022, de 21 de junio, por el que se establecen los requisitos sanitarios para la prevención y el control de la legionelosis (consolidado)* [legislación (consolidación informativa)]. https://www.boe.es/eli/es/rd/2022/06/21/487/con Consultado el 2026-11-26. `L04_RD487_2022_con`
 - España. Ministerio de la Presidencia, Justicia y Relaciones con las Cortes. (2026). *Real Decreto 952/2026, de 4 de noviembre, por el que se regula el registro y las condiciones de autorización, fabricación, comercialización y uso de biocidas* [legislación (texto original)]. https://www.boe.es/eli/es/rd/2026/11/04/952 Consultado el 2026-11-26. `L02_RD952_2026`
@@ -484,7 +483,7 @@ La lección que extraemos es clara: **cada fallo provocado debe comprobarse cont
 git clone https://github.com/AlejandroVarela05/AquaTwin-Sentinel.git && cd AquaTwin-Sentinel
 python -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .
 python scripts/run_validation.py      # regenera el modelo, los escenarios, la IA y los análisis
-python -m pytest                      # ejecuta las 106 pruebas automáticas
+python -m pytest                      # ejecuta las 105 pruebas automáticas
 python reports/build_reports.py       # regenera estos PDF
 ./scripts/arrancar_todo.sh            # pone en marcha el gemelo en vivo en http://127.0.0.1:8765
 ```

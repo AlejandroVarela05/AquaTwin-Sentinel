@@ -1,6 +1,6 @@
-"""Graba la DEMO del gemelo en vivo como vídeo (plan B de la exposición o vídeo si el profesor lo admite).
+"""Graba el gemelo en vivo como vídeo para revisión funcional.
 
-    .venv/bin/python scripts/grabar_demo.py   ->  presentation/demo/demo_aquatwin.mp4 (+ .webm) y fotogramas de control
+    .venv/bin/python scripts/grabar_demo.py   ->  assets/demo/ y fotogramas de control
 
 Reinicia el sistema (estado limpio), espera a que el gemelo tenga historia y graba, en 1920x1080:
 la PLANTA simulada a la izquierda y el GEMELO a la derecha, con un subtítulo de cada paso abajo. Los clics se hacen
@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "backend" / "app"))
 from aquatwin.live.config import secreto  # noqa: E402
 
 G, A = "http://127.0.0.1:8765", "http://127.0.0.1:8766"
-OUT = ROOT / "presentation" / "demo"
+OUT = ROOT / "assets" / "demo"
 W, H = 1920, 1080
 
 PAGINA = f"""<!doctype html><html><head><meta charset='utf-8'><style>
@@ -141,7 +141,7 @@ def main():
         video = page.video.path()
         ctx.close()
         b.close()
-    # recorte del arranque y conversión a MP4 (H.264) para PowerPoint/QuickTime
+    # recorte del arranque y conversión a MP4 (H.264) para reproductores compatibles
     import imageio_ffmpeg
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     webm = OUT / "demo_aquatwin.webm"

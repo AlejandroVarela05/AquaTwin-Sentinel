@@ -36,4 +36,4 @@ Para facilitar la evaluación, esta tabla indica dónde está la evidencia princ
 | Condición 4: despliegue reproducible | Scripts de instalación y arranque, contenedores Docker Compose, instalación limpia e integración continua de GitHub, que lo instala y lo prueba en otra máquina en cada push (doc. 7, § 7.5) |
 | Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` y la trazabilidad generada (doc. 2) |
 | A1-A9 | Documentos 1-9 |
-| B1-B5 | `presentation/` (diapositivas, guion oral de unos 6 minutos y guion de la demostración en vivo) |
+| B1-B5 | Exposición del equipo y demostración de la aplicación; material visual en `assets/capturas/` y `assets/demo_S03.gif` |

@@ -20,7 +20,7 @@
                                                           ▼
                                       frontend/ (HTML + Three.js + Chart.js): 3D, 8 pestañas
                                                           ▼
-                     reports/ (memoria PDF desde los JSON)  ·  presentation/ (PPTX)  ·  tests/ (106 pruebas)
+                     reports/ (memoria PDF desde los JSON)  ·  assets/ (capturas y GIF)  ·  tests/ (105 pruebas)
 ```
 
 **Principio:** un único origen de la verdad. Todo número mostrado sale de EPANET (resultados guardados o cálculo en vivo por la API) o de ficheros de parámetros con procedencia. El frontend no contiene cifras de simulación (test `test_frontend_no_contiene_resultados_fijos`).

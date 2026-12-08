@@ -25,14 +25,14 @@ Hemos trabajado la mayor parte del proyecto de forma conjunta. Aun así, para qu
 | Despliegue (scripts, Docker) y pruebas | NBB | AVG | Ejecución de la prueba de extremo a extremo |
 | Documentación técnica (capítulo 7) | AVG | NBB | Revisión final conjunta |
 | Memoria del caso, economía e inversiones | NBB | AVG | — |
-| Presentación, guion y demo | Ambos | Ambos | Ensayo conjunto |
+| Revisión final de entregables | Ambos | Ambos | Revisión conjunta |
 
 ## Valoración de resultados (quién comprobó qué)
 
-- **AVG** comprobó los resultados hidráulicos (caso base, punto de trabajo de P1, validación de la bomba frente al catálogo) y la coherencia de las cifras entre la memoria, la documentación y la presentación.
+- **AVG** comprobó los resultados hidráulicos (caso base, punto de trabajo de P1, validación de la bomba frente al catálogo) y la coherencia de las cifras entre la memoria y la documentación.
 - **NBB** comprobó el funcionamiento en vivo (prueba de extremo a extremo, desconexiones, seguridad del bróker), las métricas de detección y el despliegue con Docker.
 - **Ambos** revisamos la decisión final («sí, con condiciones»), las limitaciones y la madurez declarada.
 
 ## En la exposición
 
-Cada uno presenta los bloques de los que es responsable principal (ver `presentation/GUION_ORAL.md`).
+Cada uno explica los bloques de los que es responsable principal.
