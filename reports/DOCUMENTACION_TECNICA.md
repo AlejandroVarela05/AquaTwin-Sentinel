@@ -37,7 +37,7 @@ Para facilitar la evaluación, esta tabla indica dónde está la evidencia princ
 | Condición 1: flujo de datos real y automático, con calidad y marca temporal | Activo simulado → MQTT → conector (doc. 4); prueba E2E-01 |
 | Condición 2: al menos un modelo validado contra datos reales, con su métrica declarada | M-BOMBA frente al catálogo del fabricante: RMSE 0,12 m y error máximo del 0,93 % (doc. 6, § 6.1) |
 | Condición 3: un servicio entrega valor a un usuario identificado | SRV-3 al operador (E2E-02) y SRV-4 al responsable de calidad del agua (E2E-07) |
-| Condición 4: despliegue reproducible | Scripts de instalación y arranque, contenedores Docker Compose e instalación limpia probada (doc. 7). Según el criterio del profesor, basta con que funcione en nuestro equipo |
+| Condición 4: despliegue reproducible | Scripts de instalación y arranque, contenedores Docker Compose, instalación limpia e integración continua de GitHub, que lo instala y lo prueba en otra máquina en cada push (doc. 7, § 7.5) |
 | Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` y la trazabilidad generada (doc. 2) |
 | A1-A9 | Documentos 1-9 |
 | B1-B5 | `presentation/` (diapositivas, guion oral de unos 6 minutos y guion de la demostración en vivo) |
@@ -237,7 +237,7 @@ En total hay **32 requisitos: 27 imprescindibles y 5 deseables**. Las fichas com
 
 Todos los requisitos se cumplen, aunque dos de ellos conviene interpretarlos con cuidado:
 
-- **REQ-32 (despliegue en otra máquina).** El profesor de la asignatura nos indicó (02/12/2026) que, para este proyecto, basta con que el sistema funcione en nuestro equipo. Aun así, lo hemos probado en una instalación limpia, en otra carpeta y desde cero, y en contenedores Linux, que son un entorno distinto del de desarrollo.
+- **REQ-32 (despliegue en otra máquina).** El profesor de la asignatura nos indicó (02/12/2026) que, para este proyecto, bastaba con que el sistema funcionara en nuestro equipo. Aun así, lo hemos probado en una instalación limpia desde cero, en contenedores Linux y, sobre todo, en otra máquina: la integración continua de GitHub lo instala y lo prueba completo en un servidor Ubuntu x86-64 cada vez que se sube un cambio (documento 7, § 7.5).
 - **REQ-06 (validación del modelo hidráulico).** Se cumple frente a la **planta simulada**, no frente a una instalación real, ya que no disponemos de una (documento 6, ficha M-HID).
 
 
@@ -282,7 +282,7 @@ Este apartado lo genera automáticamente `scripts/generar_matrices.py` a partir 
 | CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 | CAP-07 | REQ-30 | Imprescindible | DEP | docs/evidencias/copia_restauracion.txt |
 | CAP-07 | REQ-31 | Deseable | DEP, HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
-| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/criterio_profesor_despliegue.txt<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
+| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/ci_github.txt<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt<br>docs/evidencias/criterio_profesor_despliegue.txt |
 
 ## Trazabilidad inversa: componente → requisitos
 
@@ -798,9 +798,9 @@ Este apartado lo genera automáticamente `scripts/generar_matrices.py` a partir 
 | Usuario beneficiario | Administrador del gemelo |
 | Prioridad | Deseable |
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
-| Criterio de aceptación (medible) | Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux |
+| Criterio de aceptación (medible) | Instalación desde cero, pruebas, E2E y Docker superados en una máquina distinta (runner Ubuntu x86-64 de GitHub). Además: instalación limpia y contenedores Linux en el equipo de desarrollo |
 | Método de verificación | Inspección |
-| Prueba(s) | docs/evidencias/criterio_profesor_despliegue.txt, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt |
+| Prueba(s) | docs/evidencias/ci_github.txt, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt, docs/evidencias/criterio_profesor_despliegue.txt |
 
 
 # 3. Arquitectura y documento de diseño
@@ -1641,7 +1641,7 @@ Todo el proyecto vive en un único **repositorio**, la carpeta que contiene el c
 
 - El primer *commit* (cada «foto» guardada del código) recoge el estado del prototipo tras su desarrollo entre el 26 y el 30 de noviembre, periodo en el que todavía no lo versionábamos. **No reconstruimos un historial ficticio** para aparentar lo contrario.
 - A partir de ese *commit*, cada corrección se guarda por separado y con su motivo, de modo que se puede seguir la evolución del proyecto.
-- Además, hay **integración continua** configurada en `.github/workflows/ci.yml`. Es decir, cada vez que se sube código, un servidor Linux ejecuta automáticamente las pruebas, el sistema completo con la prueba E2E y la de seguridad del bróker, y construye la imagen Docker.
+- Además, hay **integración continua** configurada en `.github/workflows/ci.yml`. El repositorio está publicado de forma privada en GitHub (`AlejandroVarela05/AquaTwin-Sentinel`) con todo su historial. Así, cada vez que se sube código, un servidor Linux ejecuta automáticamente las pruebas, el sistema completo con la prueba E2E y la de seguridad del bróker, y construye la imagen Docker.
 
 ## 7.2 Entornos
 
@@ -1692,7 +1692,7 @@ Llevar el sistema a Linux fue muy útil, ya que destapó cinco problemas reales 
 4. Había una **condición de carrera** entre hilos: cuando dos partes del programa usaban EPANET a la vez, el gemelo podía cerrarse de golpe (ocurrió en 1 de cada 3 ejecuciones). Lo resolvimos con un cerrojo que obliga a usarlo por turnos.
 5. El procedimiento de credenciales tenía un círculo vicioso: el gemelo necesitaba las credenciales del bróker y el bróker las del gemelo. Ahora el bróker las genera al arrancar.
 
-Todas estas pruebas se hicieron en nuestro propio ordenador. Tal y como acordamos con el profesor, esto es suficiente para el proyecto (§ 7.5).
+Estas pruebas con contenedores se hicieron en nuestro propio ordenador. Después, la integración continua repitió la construcción y el arranque con Docker en una máquina distinta, con procesador x86-64 (§ 7.5).
 
 ## 7.4 Procedimientos (probados en el equipo de desarrollo)
 
@@ -1718,7 +1718,8 @@ Los secretos (`config/secretos/`) no se incluyen en la copia general, sino que s
 
 - **Instalación limpia.** Clonamos el repositorio en otra carpeta del mismo equipo, creamos un entorno virtual nuevo, instalamos desde `requirements.lock`, ejecutamos las pruebas y arrancamos el sistema (`docs/evidencias/despliegue_limpio.txt`). Así demostramos que el proyecto no depende de ficheros que estén fuera del repositorio.
 - **Contenedores Linux ARM64.** El sistema completo, las pruebas y la E2E funcionan en un sistema operativo distinto del de desarrollo (`docs/evidencias/docker_linux.txt`).
-- **Criterio del profesor (02/12/2026).** Nos indicó que basta con que el sistema funcione en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). Por tanto, no lo hemos probado en otro ordenador físico. Aun así, la integración continua ya está preparada para hacerlo automáticamente si el repositorio se sube a GitHub.
+- **Otra máquina: integración continua de GitHub (08/12/2026).** Al subir el repositorio, GitHub lo instaló desde cero en uno de sus servidores (Ubuntu 26.04, procesador x86-64), es decir, en un ordenador, un sistema operativo y una arquitectura distintos de los de desarrollo. Allí pasaron las 106 pruebas, la prueba de seguridad del bróker (7/7), la E2E con el sistema completo en marcha (7/7) y el ciclo de copia y restauración, y además se construyó y levantó la imagen Docker. Ejecución: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279 (evidencia descargada en `docs/evidencias/ci_github.txt` y `docs/evidencias/ci_github/`). Esta comprobación se repite automáticamente cada vez que se sube un cambio.
+- **Criterio del profesor (02/12/2026).** Nos indicó que bastaba con que el sistema funcionara en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). Aun así, gracias a la integración continua hemos podido demostrarlo también en otra máquina.
 
 
 # 8. Verificación, validación y plan de sostenimiento
@@ -1757,8 +1758,8 @@ Todos los requisitos se cumplen. Aun así, por transparencia, recogemos aquí lo
 
 | Aspecto | Situación | Causa | Acción propuesta | Responsable | Plazo |
 |---|---|---|---|---|---|
-| REQ-32 Despliegue en otra máquina | CUMPLE con el criterio del profesor | El profesor indicó (02/12/2026) que basta con que funcione en el equipo de los estudiantes | Ya funciona en local, en una instalación limpia y en contenedores Linux. Si se sube a GitHub, la integración continua lo probará además en otra máquina | Nicolás Bentosinos Bouchot | Opcional |
-| Contenedores | **Probados** en Linux ARM64 (01/12/2026) | — | Repetir la prueba en la integración continua de GitHub, que usa procesadores x86-64, al subir el repositorio | Alejandro Varela García | Al subir el repositorio |
+| REQ-32 Despliegue en otra máquina | **CUMPLE**: probado en otra máquina el 08/12/2026 | — | La integración continua de GitHub lo instala y lo prueba desde cero en cada push (Ubuntu x86-64): 106 pruebas, bróker 7/7, E2E 7/7, copia y restauración, y Docker (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279) | Nicolás Bentosinos Bouchot | Continuo, en cada push |
+| Contenedores | **Probados** en Linux ARM64 (01/12/2026 y 08/12/2026) y en x86-64 en la integración continua (08/12/2026) | — | Mantener la construcción de la imagen en la integración continua | Alejandro Varela García | Continuo, en cada push |
 | Historial de versiones | Disponible desde el 01/12/2026 (antes no se versionaba) | El desarrollo inicial no se guardó en Git | Mantener cambios pequeños y bien explicados, sin reconstruir un historial ficticio | Equipo | Continuo |
 | REQ-06 Validación de M-HID | CUMPLE, pero frente al **simulador** | No disponemos de una instalación real | Si se consiguen datos de una instalación real, repetir la campaña (`campana_calibracion.py` admite cualquier fuente que publique el mismo catálogo de tags) | — | Fuera del alcance académico |
 | Contraste del concepto de operación | No se ha hecho con usuarios externos | Requiere entrevistar a profesionales ajenos al equipo (un jefe de mantenimiento, un socorrista jefe) | Entrevista breve siguiendo el guion del documento 1, § 1.10 | Equipo | Siguiente fase del proyecto |
@@ -1862,7 +1863,7 @@ Esta matriz se genera automáticamente a partir de los resultados reales de las 
 | REQ-29 | I | Inspección | inspección de la evidencia registrada; sistema desplegado en local (bróker + activo + gemelo) | Tres servicios en marcha y /api/health con gemelo_vivo.activo = online | E2E-01 [PASA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-30 | I | Inspección | inspección de la evidencia registrada | Copia con SHA-256 verificada y restauración con el mismo número de lecturas | docs/evidencias/copia_restauracion.txt [EVIDENCIA] | **CUMPLE** |
 | REQ-31 | D | Inspección | pytest local (macOS, Python 3.11) | scripts/campana_calibracion.py genera model/calibracion_activo.yaml y /api/vivo/calibracion/recargar lo aplica | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente [PASA] | **CUMPLE** |
-| REQ-32 | D | Inspección | inspección de la evidencia registrada | Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux | docs/evidencias/criterio_profesor_despliegue.txt [EVIDENCIA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA] | **CUMPLE** |
+| REQ-32 | D | Inspección | inspección de la evidencia registrada | Instalación desde cero, pruebas, E2E y Docker superados en una máquina distinta (runner Ubuntu x86-64 de GitHub). Además: instalación limpia y contenedores Linux en el equipo de desarrollo | docs/evidencias/ci_github.txt [EVIDENCIA]<br>docs/evidencias/despliegue_limpio.txt [EVIDENCIA]<br>docs/evidencias/docker_linux.txt [EVIDENCIA]<br>docs/evidencias/criterio_profesor_despliegue.txt [EVIDENCIA] | **CUMPLE** |
 
 
 # 9. Glosario

@@ -41,5 +41,5 @@ En total hay **32 requisitos: 27 imprescindibles y 5 deseables**. Las fichas com
 
 Todos los requisitos se cumplen, aunque dos de ellos conviene interpretarlos con cuidado:
 
-- **REQ-32 (despliegue en otra máquina).** El profesor de la asignatura nos indicó (02/12/2026) que, para este proyecto, basta con que el sistema funcione en nuestro equipo. Aun así, lo hemos probado en una instalación limpia, en otra carpeta y desde cero, y en contenedores Linux, que son un entorno distinto del de desarrollo.
+- **REQ-32 (despliegue en otra máquina).** El profesor de la asignatura nos indicó (02/12/2026) que, para este proyecto, bastaba con que el sistema funcionara en nuestro equipo. Aun así, lo hemos probado en una instalación limpia desde cero, en contenedores Linux y, sobre todo, en otra máquina: la integración continua de GitHub lo instala y lo prueba completo en un servidor Ubuntu x86-64 cada vez que se sube un cambio (documento 7, § 7.5).
 - **REQ-06 (validación del modelo hidráulico).** Se cumple frente a la **planta simulada**, no frente a una instalación real, ya que no disponemos de una (documento 6, ficha M-HID).

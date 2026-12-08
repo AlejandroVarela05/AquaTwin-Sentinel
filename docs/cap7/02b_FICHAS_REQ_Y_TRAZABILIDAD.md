@@ -37,7 +37,7 @@ Este apartado lo genera automáticamente `scripts/generar_matrices.py` a partir 
 | CAP-07 | REQ-29 | Imprescindible | DEP | E2E-01<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
 | CAP-07 | REQ-30 | Imprescindible | DEP | docs/evidencias/copia_restauracion.txt |
 | CAP-07 | REQ-31 | Deseable | DEP, HID | test_m_hid_calibrado_cumple_criterios_en_validacion_independiente |
-| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/criterio_profesor_despliegue.txt<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt |
+| CAP-07 | REQ-32 | Deseable | DEP | docs/evidencias/ci_github.txt<br>docs/evidencias/despliegue_limpio.txt<br>docs/evidencias/docker_linux.txt<br>docs/evidencias/criterio_profesor_despliegue.txt |
 
 ## Trazabilidad inversa: componente → requisitos
 
@@ -485,6 +485,6 @@ Este apartado lo genera automáticamente `scripts/generar_matrices.py` a partir 
 | Usuario beneficiario | Administrador del gemelo |
 | Prioridad | Deseable |
 | Componente(s) | DEP (Despliegue y procedimientos (Dockerfile, docker-compose*, scripts/)) |
-| Criterio de aceptación (medible) | Criterio del profesor (02/12/2026): basta con que funcione en el equipo de los estudiantes. Además: instalación limpia y contenedores Linux |
+| Criterio de aceptación (medible) | Instalación desde cero, pruebas, E2E y Docker superados en una máquina distinta (runner Ubuntu x86-64 de GitHub). Además: instalación limpia y contenedores Linux en el equipo de desarrollo |
 | Método de verificación | Inspección |
-| Prueba(s) | docs/evidencias/criterio_profesor_despliegue.txt, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt |
+| Prueba(s) | docs/evidencias/ci_github.txt, docs/evidencias/despliegue_limpio.txt, docs/evidencias/docker_linux.txt, docs/evidencias/criterio_profesor_despliegue.txt |

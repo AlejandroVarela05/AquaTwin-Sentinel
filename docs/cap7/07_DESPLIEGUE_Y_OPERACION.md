@@ -20,7 +20,7 @@ Todo el proyecto vive en un único **repositorio**, la carpeta que contiene el c
 **Control de versiones.** Usamos Git, una herramienta que guarda cada cambio del código con su fecha, su autor y su motivo. El historial empieza el **01/12/2026**, y conviene explicar por qué:
 - El primer *commit* (cada «foto» guardada del código) recoge el estado del prototipo tras su desarrollo entre el 26 y el 30 de noviembre, periodo en el que todavía no lo versionábamos. **No reconstruimos un historial ficticio** para aparentar lo contrario.
 - A partir de ese *commit*, cada corrección se guarda por separado y con su motivo, de modo que se puede seguir la evolución del proyecto.
-- Además, hay **integración continua** configurada en `.github/workflows/ci.yml`. Es decir, cada vez que se sube código, un servidor Linux ejecuta automáticamente las pruebas, el sistema completo con la prueba E2E y la de seguridad del bróker, y construye la imagen Docker.
+- Además, hay **integración continua** configurada en `.github/workflows/ci.yml`. El repositorio está publicado de forma privada en GitHub (`AlejandroVarela05/AquaTwin-Sentinel`) con todo su historial. Así, cada vez que se sube código, un servidor Linux ejecuta automáticamente las pruebas, el sistema completo con la prueba E2E y la de seguridad del bróker, y construye la imagen Docker.
 
 ## 7.2 Entornos
 
@@ -66,7 +66,7 @@ Llevar el sistema a Linux fue muy útil, ya que destapó cinco problemas reales 
 4. Había una **condición de carrera** entre hilos: cuando dos partes del programa usaban EPANET a la vez, el gemelo podía cerrarse de golpe (ocurrió en 1 de cada 3 ejecuciones). Lo resolvimos con un cerrojo que obliga a usarlo por turnos.
 5. El procedimiento de credenciales tenía un círculo vicioso: el gemelo necesitaba las credenciales del bróker y el bróker las del gemelo. Ahora el bróker las genera al arrancar.
 
-Todas estas pruebas se hicieron en nuestro propio ordenador. Tal y como acordamos con el profesor, esto es suficiente para el proyecto (§ 7.5).
+Estas pruebas con contenedores se hicieron en nuestro propio ordenador. Después, la integración continua repitió la construcción y el arranque con Docker en una máquina distinta, con procesador x86-64 (§ 7.5).
 
 ## 7.4 Procedimientos (probados en el equipo de desarrollo)
 
@@ -90,4 +90,5 @@ Los secretos (`config/secretos/`) no se incluyen en la copia general, sino que s
 
 - **Instalación limpia.** Clonamos el repositorio en otra carpeta del mismo equipo, creamos un entorno virtual nuevo, instalamos desde `requirements.lock`, ejecutamos las pruebas y arrancamos el sistema (`docs/evidencias/despliegue_limpio.txt`). Así demostramos que el proyecto no depende de ficheros que estén fuera del repositorio.
 - **Contenedores Linux ARM64.** El sistema completo, las pruebas y la E2E funcionan en un sistema operativo distinto del de desarrollo (`docs/evidencias/docker_linux.txt`).
-- **Criterio del profesor (02/12/2026).** Nos indicó que basta con que el sistema funcione en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). Por tanto, no lo hemos probado en otro ordenador físico. Aun así, la integración continua ya está preparada para hacerlo automáticamente si el repositorio se sube a GitHub.
+- **Otra máquina: integración continua de GitHub (08/12/2026).** Al subir el repositorio, GitHub lo instaló desde cero en uno de sus servidores (Ubuntu 26.04, procesador x86-64), es decir, en un ordenador, un sistema operativo y una arquitectura distintos de los de desarrollo. Allí pasaron las 106 pruebas, la prueba de seguridad del bróker (7/7), la E2E con el sistema completo en marcha (7/7) y el ciclo de copia y restauración, y además se construyó y levantó la imagen Docker. Ejecución: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279 (evidencia descargada en `docs/evidencias/ci_github.txt` y `docs/evidencias/ci_github/`). Esta comprobación se repite automáticamente cada vez que se sube un cambio.
+- **Criterio del profesor (02/12/2026).** Nos indicó que bastaba con que el sistema funcionara en nuestro equipo (`docs/evidencias/criterio_profesor_despliegue.txt`). Aun así, gracias a la integración continua hemos podido demostrarlo también en otra máquina.

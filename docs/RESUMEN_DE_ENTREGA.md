@@ -29,6 +29,7 @@
 - **Prueba de seguridad del bróker 7/7**.
 - Estabilidad: 10 minutos de operación normal sin ninguna alarma.
 - Instalación limpia desde cero: pruebas, arranque, copia y restauración.
+- **Otra máquina:** la integración continua de GitHub (Ubuntu x86-64) pasa las 106 pruebas, la E2E 7/7, la seguridad del bróker 7/7, la copia y restauración y la imagen Docker (`docs/evidencias/ci_github.txt`).
 - Matriz de verificación: **32 de 32 requisitos cumplen**.
 
 ## Comandos

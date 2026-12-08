@@ -56,7 +56,7 @@ Evidencias: `despliegue_limpio.txt` y `copia_restauracion.txt`. Se hizo en el mi
 
 ## 6. Matriz de verificación
 
-Generada desde estos resultados: **31 de 32 requisitos cumplen y 1 queda sin verificar** (REQ-32, otra máquina). Ver `docs/cap7/08b_MATRIZ_VERIFICACION.md`.
+Generada desde estos resultados: **32 de 32 requisitos cumplen**. Ver `docs/cap7/08b_MATRIZ_VERIFICACION.md`.
 
 ## 8. Contenedores Linux (Docker) — 01/12/2026
 
@@ -83,7 +83,7 @@ Llevarlo a Linux destapó cinco fallos reales, todos corregidos y descritos en `
 ## 7. Limitaciones de las pruebas
 
 - No hay datos reales de la instalación: el activo es un simulador y los únicos datos reales son los del catálogo del fabricante.
-- Docker: probado en Linux ARM64 en la misma máquina física (ver § 8); no en otro ordenador.
-- No se ha probado en Windows ni en Linux.
+- Otra máquina: la integración continua de GitHub (Ubuntu x86-64) pasa las 106 pruebas, la E2E 7/7, la seguridad del bróker 7/7, la copia y restauración y Docker (https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279; `docs/evidencias/ci_github.txt`).
+- No se ha probado en Windows.
 - No hay pruebas de carga.
 - Los tiempos de la E2E dependen del periodo de 2 s y de las constantes aceleradas del simulador.

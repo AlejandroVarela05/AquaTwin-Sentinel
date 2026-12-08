@@ -33,7 +33,7 @@ Para facilitar la evaluación, esta tabla indica dónde está la evidencia princ
 | Condición 1: flujo de datos real y automático, con calidad y marca temporal | Activo simulado → MQTT → conector (doc. 4); prueba E2E-01 |
 | Condición 2: al menos un modelo validado contra datos reales, con su métrica declarada | M-BOMBA frente al catálogo del fabricante: RMSE 0,12 m y error máximo del 0,93 % (doc. 6, § 6.1) |
 | Condición 3: un servicio entrega valor a un usuario identificado | SRV-3 al operador (E2E-02) y SRV-4 al responsable de calidad del agua (E2E-07) |
-| Condición 4: despliegue reproducible | Scripts de instalación y arranque, contenedores Docker Compose e instalación limpia probada (doc. 7). Según el criterio del profesor, basta con que funcione en nuestro equipo |
+| Condición 4: despliegue reproducible | Scripts de instalación y arranque, contenedores Docker Compose, instalación limpia e integración continua de GitHub, que lo instala y lo prueba en otra máquina en cada push (doc. 7, § 7.5) |
 | Condición 5: decisiones documentadas y trazadas | `docs/DECISIONES.md` y la trazabilidad generada (doc. 2) |
 | A1-A9 | Documentos 1-9 |
 | B1-B5 | `presentation/` (diapositivas, guion oral de unos 6 minutos y guion de la demostración en vivo) |

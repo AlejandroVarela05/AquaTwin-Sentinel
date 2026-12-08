@@ -86,4 +86,4 @@ Decisiones tomadas el 30/11/2026 al contrastar la entrega con la **rúbrica ofic
 - Catálogos, normas y material docente no se redistribuyen en Git. Se conservan sus fichas (`*.meta.json`: URL, fecha, SHA-256) y el script para descargarlos de nuevo. Las cifras extraídas (CSV con página) sí se versionan.
 
 ## D-26 · Integración continua como prueba en «otra máquina»
-- `.github/workflows/ci.yml` ejecuta en un *runner* Linux x86-64: pruebas, sistema completo + E2E + ACL, e imagen Docker. Al subir el repositorio, cada push deja evidencia de despliegue en una máquina distinta (REQ-32).
+- `.github/workflows/ci.yml` ejecuta en un *runner* Linux x86-64: pruebas, sistema completo + E2E + ACL, e imagen Docker. Al subir el repositorio, cada push deja evidencia de despliegue en una máquina distinta (REQ-32). Primera ejecución en verde el 08/12/2026: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279.

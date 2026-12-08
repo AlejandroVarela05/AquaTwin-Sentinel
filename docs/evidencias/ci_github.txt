@@ -1,0 +1,23 @@
+# Evidencia REQ-32 · Despliegue probado en una máquina distinta (integración continua de GitHub)
+# Ejecución: https://github.com/AlejandroVarela05/AquaTwin-Sentinel/actions/runs/48093589279
+# Disparada por el push del commit c627f62 a main (2026-12-08T15:26:32Z) · Resultado global: success
+# Máquina: runner alojado por GitHub, Ubuntu 26.04 (imagen ubuntu-26.04, versión 20261129.15.1), x86-64.
+# Distinta de la de desarrollo (macOS 27, Apple Silicon ARM64) en ordenador, sistema operativo y arquitectura.
+# Repositorio privado: https://github.com/AlejandroVarela05/AquaTwin-Sentinel (para ver la ejecución hace falta acceso al repositorio)
+
+== Trabajo «pruebas» (15:26:35 -> 15:27:55): success
+   Instalación desde requirements.lock en un entorno limpio y pytest: 106 passed, 0 fallos (ci_github/pytest-ci.xml)
+
+== Trabajo «sistema-e2e» (15:27:57 -> 15:33:37): success
+   Arranque de bróker + activo simulado + gemelo con scripts/arrancar_todo.sh
+   prueba_broker_acl.py: 7/7 [OK] (anónimo y contraseña errónea rechazados, TLS 8883 con CA propia,
+     permisos de publicación y lectura por cuenta, sin fuga de mensajes retenidos)
+   prueba_extremo_a_extremo.py: 7/7 casos superados, E2E-01 a E2E-07 (ci_github/e2e_resultados_ci.json)
+   copia_seguridad.sh + restaurar.sh: correctos
+
+== Trabajo «imagen-docker» (15:27:57 -> 15:30:49): success
+   docker compose build + up -d: bróker healthy, gemelo con el activo online (GET /api/health), down
+
+== Avisos de la ejecución
+   Solo el aviso general de GitHub de que las acciones estándar (checkout, setup-python, upload-artifact v4)
+   usan Node.js 20, que GitHub está retirando. No afecta al proyecto ni al resultado.

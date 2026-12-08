@@ -44,4 +44,4 @@ A = real documentado (con fuente y página) · B = derivado reproducible · C = 
 Alejandro Varela García y Nicolás Bentosinos Bouchot. Declaración de uso de IA en `docs/PROCEDENCIA_IA.md` y reparto de tareas en `docs/REPARTO_TAREAS.md`.
 
 ## Despliegue
-Probado en local, en una instalación limpia desde cero y con Docker Compose en contenedores Linux ARM64 (`docs/cap7/07_DESPLIEGUE_Y_OPERACION.md`).
+Probado en local, en una instalación limpia desde cero, con Docker Compose en contenedores Linux ARM64 y en otra máquina mediante la integración continua de GitHub (pruebas, E2E, seguridad del bróker, copia y restauración, e imagen Docker en Ubuntu x86-64; `docs/evidencias/ci_github.txt`). Detalle en `docs/cap7/07_DESPLIEGUE_Y_OPERACION.md`.
