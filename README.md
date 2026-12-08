@@ -33,7 +33,6 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin
 | `ai/` | Experimento de IA, métricas y comparativa razonada |
 | `research/`, `legal/`, `engineering/` | Fuentes, fichas, normativa, memoria de cálculo, AMFE y P&ID |
 | `reports/` | Memoria, resumen ejecutivo e informe de decisiones (PDF + MD), generados desde los resultados |
-| `presentation/` | PPTX editable, guion para dos personas y demo |
 | `docs/` | Decisiones, limitaciones, registro de ejecución, informe de pruebas, reparto de tareas y guías |
 | `tests/` | 106 pruebas automáticas (+ E2E en `scripts/prueba_extremo_a_extremo.py`) |
 

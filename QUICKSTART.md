@@ -17,7 +17,7 @@ Probado en macOS 27 (Apple Silicon) con Python 3.11.5 y en contenedores **Linux 
    - Recalibración: `.venv/bin/python scripts/campana_calibracion.py` (~5 min).
    - Copia y restauración: `./scripts/copia_seguridad.sh` · `./scripts/restaurar.sh <fichero>`.
    - Con Docker (probado: Linux ARM64, desarrollo y producción con TLS): `docker compose up -d --build` y ver `docs/cap7/07_DESPLIEGUE_Y_OPERACION.md`.
-5. **Informes y presentación:** `.venv/bin/python reports/build_reports.py`, `.venv/bin/python scripts/generar_matrices.py && .venv/bin/python reports/build_doc_tecnica.py` y `.venv/bin/python presentation/build_presentation.py`.
+5. **Informes:** `.venv/bin/python reports/build_reports.py` y `.venv/bin/python scripts/generar_matrices.py && .venv/bin/python reports/build_doc_tecnica.py`.
 6. **Capturas** (con el servidor en marcha): `.venv/bin/python scripts/capture_screens.py`.
 7. **AquaBot con LLM (opcional):** copiar `.env.example`, exportar `AQUABOT_LLM=1` y una credencial autorizada de Anthropic; sin ellas funciona en modo offline.
 
