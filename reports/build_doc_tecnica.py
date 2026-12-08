@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reports"))
-from build_reports import fix_lists, render  # noqa: E402
+from build_reports import bloque_repositorio, fix_lists, render  # noqa: E402
 
 D = ROOT / "docs" / "cap7"
 ORDEN = ["00_INDICE.md", "01_CONOPS.md", "02_REQUISITOS.md", "02b_FICHAS_REQ_Y_TRAZABILIDAD.md", "03_DOCUMENTO_DISENO.md",
@@ -81,6 +81,7 @@ def main():
     cover = ("<div class='cover'><div><p class='sub'>Gemelos Digitales · Proyecto · Documentación técnica (capítulo 7)</p><h1>AquaTwin Sentinel</h1>"
              "<p class='sub'>Gemelo digital de la zona de tres toboganes de un parque acuático ficticio en Galicia: flujo de datos en vivo por MQTT, "
              "modelo EPANET calibrado y validado, diagnóstico, recomendación con lazo de retorno supervisado</p></div>"
+             f"{bloque_repositorio()}"
              f"<div class='band'><b>Equipo:</b> Alejandro Varela García · Nicolás Bentosinos Bouchot<br><b>Versión:</b> 1.1 · <b>Fecha de realización:</b> diciembre de 2026</div>"
              "<p style='font-size:9pt;color:#555'>Prototipo académico. El activo es un simulador (datos sintéticos). Los únicos datos reales usados para validar son los del catálogo "
              "del fabricante de las bombas. No es un proyecto visado ni una autorización de operación.</p></div>")

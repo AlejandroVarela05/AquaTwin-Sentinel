@@ -4,6 +4,8 @@
 
 Se trata de un prototipo académico sobre un parque ficticio en Galicia, desarrollado por Alejandro Varela García y Nicolás Bentosinos Bouchot y calculado con {{motor}}. Fecha de realización: diciembre de 2026.
 
+**Repositorio en GitHub** (código, documentación, resultados y evidencias de las pruebas): [{{repo_url}}]({{repo_url}})
+
 | Escenario (results/) | Cifra principal | Criterios del caso |
 |---|---|---|
 | S00 caso base | P1 {{qP1}} L/s · {{hP1}} m · {{pelP1}} kW; toboganes {{qA}} / {{qB}} / {{qC}} L/s; {{e0}} kWh/día | Cumple |

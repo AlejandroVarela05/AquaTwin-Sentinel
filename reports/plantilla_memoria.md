@@ -1,6 +1,33 @@
-# 1. Identificación y alcance de este documento {: .nobreak }
+# 1. Identificación y alcance de este documento
 
 **Autores:** Alejandro Varela García y Nicolás Bentosinos Bouchot. **Asignatura:** Empresa Inteligente y Gemelos Digitales. **Proyecto:** AquaTwin Sentinel. **Motor de cálculo:** {{motor}}. **Huella de parámetros:** `{{hash}}`. Es un código que identifica de forma única el conjunto de datos con el que se calcularon todas las cifras: si alguien cambia un solo parámetro, el código cambia.
+
+## Repositorio del proyecto en GitHub
+
+Todo el trabajo está publicado en un único repositorio de GitHub:
+
+<p class="repo-url" style="text-align:center;font-size:13pt"><a href="{{repo_url}}">{{repo_url}}</a></p>
+
+Un **repositorio** es la carpeta del proyecto guardada con su **historial de versiones**: cada cambio queda registrado con su fecha, su autor y su motivo, de modo que se puede seguir cómo ha evolucionado el trabajo. Por eso no es un simple adjunto, sino el lugar donde vive la evidencia de esta memoria: el código que calcula cada cifra, los resultados de cada escenario y los registros de todas las pruebas. El enlace figura también en la portada, junto con un código QR para abrirlo desde el móvil, y en el pie de todas las páginas.
+
+Además, el repositorio tiene configurada la **integración continua**: cada vez que se sube un cambio, un servidor de GitHub instala el sistema desde cero y ejecuta automáticamente todas las pruebas (apartado 12). Así, cualquiera puede comprobar en la pestaña *Actions* del repositorio que el proyecto funciona en una máquina distinta de la nuestra.
+
+Para orientarse rápidamente, esta tabla indica dónde está cada parte:
+
+| Qué buscar | Dónde está en el repositorio |
+|---|---|
+| Esta memoria, el resumen ejecutivo y el informe de decisiones (PDF) | `reports/` |
+| Documentación técnica del gemelo (capítulo 7) | `docs/cap7/` y `reports/DOCUMENTACION_TECNICA.pdf` |
+| Código del gemelo: modelo, escenarios, IA, decisión, API | `backend/app/aquatwin/` |
+| Planta simulada y bróker MQTT del gemelo en vivo | `simulador/` y `broker/` |
+| Modelo EPANET y parámetros con su procedencia | `model/` |
+| Resultados de los escenarios S00-S09 | `results/` |
+| Pruebas automáticas y sus evidencias | `tests/` y `docs/evidencias/` |
+| Fuentes, normativa y cálculos de ingeniería | `research/`, `legal/` y `engineering/` |
+| Presentación, guion y vídeo de la demostración | `presentation/` |
+| Instrucciones de instalación y arranque | `README.md` y `QUICKSTART.md` |
+
+## Contenido y alcance de esta memoria
 
 Esta memoria analiza **el caso**: qué ocurre en la zona de toboganes cuando algo falla, qué decisiones conviene tomar y cuánto cuestan las mejoras. Por su parte, el funcionamiento interno del gemelo digital se describe en un documento aparte, la **Documentación técnica**. Allí están el concepto de operación, los requisitos, el diseño, las interfaces, la maqueta, las fichas de los modelos, el despliegue y el plan de verificación. Ambos documentos se complementan y comparten las mismas cifras, porque las dos salen de los mismos resultados.
 
@@ -281,6 +308,13 @@ M1 avisa a las {{s8_t1}} con un diagnóstico «indeterminado» y, a las {{s8_t2}
 - que cada escenario empieza desde cero;
 - que los resultados no cambian entre versiones del programa (prueba de regresión).
 
+**Integración continua: el sistema probado en otra máquina.** Que un programa funcione en el ordenador de quien lo ha hecho no garantiza que funcione en otro, ya que puede depender, sin saberlo, de algo instalado solo allí. Para descartarlo, el repositorio incluye un flujo de **integración continua** (`.github/workflows/ci.yml`): cada vez que se sube un cambio a GitHub, un servidor de GitHub, con Ubuntu Linux y procesador x86-64 (es decir, otro ordenador, otro sistema operativo y otra arquitectura que nuestro Mac), descarga el proyecto y lo prueba desde cero en tres trabajos:
+- **pruebas:** instala las dependencias con sus versiones exactas y ejecuta las {{n_tests}} pruebas automáticas;
+- **sistema de extremo a extremo:** arranca la planta simulada, el bróker MQTT y el gemelo, comprueba la seguridad del bróker (7 de 7 comprobaciones), ejecuta los 7 casos de extremo a extremo (desde la avería en la planta hasta la orden del operador) y prueba la copia de seguridad y su restauración;
+- **imagen Docker:** construye el contenedor y levanta el sistema completo con Docker Compose.
+
+La primera ejecución, el 08/12/2026, superó los tres trabajos a la primera, y lo mismo ocurre en cada cambio posterior. Los resultados se pueden consultar en la pestaña *Actions* del repositorio, y su registro está en `docs/evidencias/ci_github.txt`.
+
 **Calibración: demostración del método.** Calibrar consiste en ajustar los parámetros inciertos del modelo para que reproduzca las medidas. Como no tenemos medidas reales, hemos creado una «verdad virtual» con valores que el calibrador desconoce:
 - una rugosidad de 0,035 mm;
 - un factor de altura de 0,962;
@@ -376,9 +410,10 @@ La lección que extraemos es clara: **cada fallo provocado debe comprobarse cont
 
 {{referencias}}
 
-**Reproducibilidad.** Cualquier persona puede repetir todos los resultados de esta memoria con estos pasos:
+**Reproducibilidad.** Cualquier persona puede repetir todos los resultados de esta memoria con estos pasos, empezando por descargar el repositorio:
 
 ```bash
+git clone {{repo_url}}.git && cd AquaTwin-Sentinel
 python -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .
 python scripts/run_validation.py      # regenera el modelo, los escenarios, la IA y los análisis
 python -m pytest                      # ejecuta las {{n_tests}} pruebas automáticas

@@ -2,6 +2,8 @@
 
 > Recomendaciones de un prototipo académico calculadas con {{motor}}. El sistema propone, pero no actúa por su cuenta sobre los equipos ni autoriza la apertura de atracciones: esa decisión corresponde siempre a personal competente.
 
+**Repositorio en GitHub:** [{{repo_url}}]({{repo_url}})
+
 Este informe recoge, de forma breve, qué hacer en cada situación y por qué. Cada decisión se apoya en un escenario simulado con EPANET, el programa de cálculo de redes de agua que utilizamos como motor físico.
 
 ## 1. Contingencia: avería de la bomba principal P1 (S03)

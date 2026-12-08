@@ -4,6 +4,8 @@
 
 Se trata de un prototipo académico sobre un parque ficticio en Galicia, desarrollado por Alejandro Varela García y Nicolás Bentosinos Bouchot y calculado con EPANET 2.2.0 (libepanet de WNTR 1.5.0). Fecha de realización: diciembre de 2026.
 
+**Repositorio en GitHub** (código, documentación, resultados y evidencias de las pruebas): [https://github.com/AlejandroVarela05/AquaTwin-Sentinel](https://github.com/AlejandroVarela05/AquaTwin-Sentinel)
+
 | Escenario (results/) | Cifra principal | Criterios del caso |
 |---|---|---|
 | S00 caso base | P1 104,4 L/s · 23,16 m · 30,1 kW; toboganes 28,0 / 25,0 / 50,0 L/s; 286,0 kWh/día | Cumple |

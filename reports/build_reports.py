@@ -161,8 +161,23 @@ def numbers() -> dict:
         refs.append(f"- {r['autor_institucion']}. ({year}). *{r['titulo']}* [{r['tipo_documento']}].{url}{cons} `{r['fuente_id']}`")
     N["referencias"] = "\n".join(sorted(refs))
     N["n_fuentes"] = str(len(refs))
+    N["repo_url"] = REPO_URL
     N["n_tests"] = re.search(r"(\d+) passed", (ROOT / "docs" / "evidencias" / "pytest_log.txt").read_text()).group(1)
     return N
+
+
+REPO_URL = "https://github.com/AlejandroVarela05/AquaTwin-Sentinel"
+REPO_TXT = "github.com/AlejandroVarela05/AquaTwin-Sentinel"
+
+
+def bloque_repositorio() -> str:
+    """Recuadro con el enlace y el QR del repositorio, para las portadas (los PDF se renderizan desde reports/)."""
+    return (f"<div class='repo'><img src='../assets/qr_repositorio_github.png' alt='Código QR del repositorio'>"
+            f"<div><p class='repo-tit'>Repositorio del proyecto en GitHub</p>"
+            f"<p class='repo-url'><a href='{REPO_URL}'>{REPO_URL}</a></p>"
+            "<p class='repo-txt'>Contiene el código completo, el historial de versiones, la documentación técnica, los resultados "
+            "y las evidencias de las pruebas. Se puede abrir con el enlace o escaneando el código QR. "
+            "El enlace aparece también en el pie de todas las páginas.</p></div></div>")
 
 
 CSS = """
@@ -178,9 +193,15 @@ img { max-width: 100%; display: block; margin: 8px auto 2px; border: 1px solid #
 figure { margin: 8px 0 12px; page-break-inside: avoid; } figcaption { font-size: 8.6pt; color: #47596a; text-align: center; }
 code { font-size: 8.6pt; background: #f2f5f8; padding: 0 3px; } pre { font-size: 8pt; background: #f6f8fa; padding: 8px; white-space: pre-wrap; }
 blockquote { border-left: 4px solid #f0b400; background: #fff8e1; margin: 8px 0; padding: 6px 10px; }
-.cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover { break-after: page; page-break-after: always; height: 250mm; display: flex; flex-direction: column; justify-content: space-between; }
 .cover h1 { border: 0; font-size: 30pt; page-break-before: avoid; color: #0e2a3a; margin: 0; }
 .cover .sub { font-size: 14pt; color: #0b6e99; } .cover .band { background: #0e2a3a; color: #fff; padding: 16px 20px; border-radius: 6px; }
+.repo { display: flex; align-items: center; gap: 16px; border: 2px solid #0b6e99; border-radius: 8px; padding: 12px 16px; background: #eef7fb; }
+.repo img { width: 34mm; height: 34mm; margin: 0; border: 0; flex: none; }
+.repo p { margin: 3px 0; } .repo-tit { font-size: 13pt; font-weight: bold; color: #0e2a3a; }
+.repo-url { font-size: 11.5pt; font-weight: bold; } .repo-url a { color: #0b6e99; text-decoration: none; word-break: break-all; }
+.repo-txt { font-size: 9pt; color: #24485c; }
+h2, h3 { break-after: avoid; page-break-after: avoid; }
 .toc { font-size: 10pt; } .toc ul { list-style: none; padding-left: 14px; } .toc a { color: #1b2a35; text-decoration: none; }
 .badge { font-size: 8pt; font-weight: bold; color: #fff; padding: 1px 5px; border-radius: 3px; }
 """
@@ -200,8 +221,8 @@ def render(md_text: str, title: str, out_pdf: Path, cover_html: str = "", toc: b
         pg.goto(tmp.resolve().as_uri())
         pg.wait_for_load_state("networkidle")
         pg.pdf(path=str(out_pdf), format="A4", display_header_footer=True, print_background=True,
-               header_template=f"<div style='font-size:7px;width:100%;text-align:right;padding-right:18mm;color:#7a8a96'>AquaTwin Sentinel · {title}</div>",
-               footer_template="<div style='font-size:8px;width:100%;text-align:center;color:#7a8a96'>Página <span class='pageNumber'></span> de <span class='totalPages'></span></div>",
+               header_template=f"<div style='font-family:Helvetica Neue,Arial,sans-serif;font-size:7px;width:100%;text-align:right;padding-right:18mm;color:#7a8a96'>AquaTwin Sentinel · {title}</div>",
+               footer_template=f"<div style='font-family:Helvetica Neue,Arial,sans-serif;font-size:8px;width:100%;padding:0 18mm;display:flex;justify-content:space-between;color:#7a8a96'><span>Repositorio: <b style='color:#0b6e99'>{REPO_TXT}</b></span><span>Página <span class='pageNumber'></span> de <span class='totalPages'></span></span></div>",
                margin={"top": "22mm", "bottom": "20mm", "left": "18mm", "right": "18mm"})
         b.close()
     tmp.unlink()
@@ -239,6 +260,7 @@ def main():
         if out == "MEMORIA_FINAL":
             cover = (f"<div class='cover'><div><p class='sub'>Empresa Inteligente y Gemelos Digitales · AE03 Proyecto</p><h1>AquaTwin Sentinel</h1>"
                      f"<p class='sub'>Gemelo digital inteligente para prevención de fallos, resiliencia hidráulica, optimización energética y decisiones operativas en la zona de toboganes de un parque acuático ficticio en Galicia</p></div>"
+                     f"{bloque_repositorio()}"
                      f"<div class='band'><b>Autores:</b> Alejandro Varela García · Nicolás Bentosinos Bouchot<br><b>Profesores:</b> Rubén Ferreiroa García y Roi Ferreiroa García<br>"
                      f"<b>Fecha de realización:</b> diciembre de 2026 · <b>Motor:</b> {N['motor']} · <b>Parámetros:</b> {N['hash']}</div>"
                      f"<p style='font-size:9pt;color:#555'>Prototipo académico. No es un proyecto visado, ni una autorización sanitaria, ni una certificación de seguridad. "
