@@ -1,6 +1,0 @@
-pyproject.toml
-backend/app/aquatwin_sentinel.egg-info/PKG-INFO
-backend/app/aquatwin_sentinel.egg-info/SOURCES.txt
-backend/app/aquatwin_sentinel.egg-info/dependency_links.txt
-backend/app/aquatwin_sentinel.egg-info/requires.txt
-backend/app/aquatwin_sentinel.egg-info/top_level.txt

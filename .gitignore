@@ -23,3 +23,9 @@ presentation/demo/*.webm
 presentation/demo/_raw/
 entrega/
 entrega_tmp/
+# Temporales binarios que EPANET crea en el directorio de trabajo
+/en[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9]
+# Configuración local del editor
+.claude/
+# Artefactos de empaquetado (`pip install -e .`)
+*.egg-info/
