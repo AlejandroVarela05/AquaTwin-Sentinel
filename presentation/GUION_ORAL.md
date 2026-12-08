@@ -21,7 +21,7 @@ No hay que memorizar nada: cada diapositiva tiene escrito lo esencial, y la fras
 | 12 | La fuga | NBB | «Si se rompe una tubería, lo detecta en segundos, estima la fuga aunque ningún sensor la mida y la marca en la maqueta 3D.» | 0:15 | 3:20 |
 | 13 | **Demo en vivo** | Ambos | Ver `DEMO_EN_DIRECTO.md` (los cuatro pasos están en la diapositiva). | 1:45 | 5:05 |
 | 14 | Si algo falla | NBB | «Si se corta la red, deja de recomendar: sin datos fiables no decide. Si un sensor se congela, avisa. Y nadie sin permiso puede mandar órdenes.» | 0:15 | 5:20 |
-| 15 | Todo probado | NBB | «Todo tiene una prueba que se puede repetir: 105 pruebas, siete casos de principio a fin, diez minutos sin falsas alarmas y los 32 requisitos cumplidos.» | 0:15 | 5:35 |
+| 15 | Todo probado | NBB | «Todo tiene una prueba que se puede repetir: 106 pruebas, siete casos de principio a fin, diez minutos sin falsas alarmas y los 32 requisitos cumplidos.» | 0:15 | 5:35 |
 | 16 | Madurez 4 de 5 | NBB | «Estamos en el nivel 4 de 5: ve, explica, predice y recomienda. No actúa solo a propósito: son atracciones con personas. Y es sobre una planta simulada.» | 0:15 | 5:50 |
 | 17 | Lo que aprendimos | AVG | «Aprendimos a probar buscando el fallo, que sin calibrar el modelo no sirve y que hay que decir los límites.» | 0:15 | 6:05 |
 | 18 | Respuesta y siguientes pasos | AVG | «Nuestra respuesta es sí, con condiciones. Siguiente: medir el caudal de cada tobogán, una reserva igual a la principal y calibrar con una planta real.» | 0:15 | 6:20 |

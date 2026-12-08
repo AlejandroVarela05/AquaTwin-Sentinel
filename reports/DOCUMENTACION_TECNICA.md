@@ -1679,7 +1679,7 @@ docker compose down          # parada (los volúmenes se conservan)
 **Resultado de la verificación (01/12/2026, `docs/evidencias/docker_linux.txt`).** Lo probamos con Docker Desktop en contenedores **Linux ARM64**:
 
 - la imagen se construye correctamente;
-- **las 105 pruebas que había en ese momento pasan dentro del contenedor**, con un usuario sin privilegios, en 3 ejecuciones seguidas;
+- **las 106 pruebas pasan dentro del contenedor**, con un usuario sin privilegios, en 3 ejecuciones seguidas (repetido el 08/12/2026 con la suite completa);
 - `docker compose up -d` deja el bróker sano, el activo en línea y el gemelo conectado;
 - **la prueba de seguridad (7/7) y la E2E (7/7) pasan contra los contenedores**;
 - con la configuración de producción, el MQTT va cifrado entre contenedores, la API exige token para leer (responde 401, «no autorizado», si no se aporta) y no quedan expuestos ni el puerto 1883 ni el panel del activo.

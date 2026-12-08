@@ -4,7 +4,7 @@
 
 ## 1. Pruebas automáticas (pytest)
 
-**Resultado: 106 pruebas, 106 pasadas, 0 fallidas.** Dentro del contenedor Linux ARM64 pasaron también las 105 que existían el 01/12/2026. Comando: `.venv/bin/python -m pytest --junitxml=docs/evidencias/pytest.xml`. Log: `docs/evidencias/pytest_log.txt`.
+**Resultado: 106 pruebas, 106 pasadas, 0 fallidas (≈ 15 s)**, también dentro del contenedor Linux ARM64. Comando: `.venv/bin/python -m pytest --junitxml=docs/evidencias/pytest.xml`. Log: `docs/evidencias/pytest_log.txt`.
 
 | Fichero | Qué prueba | Nº |
 |---|---|---|
@@ -62,7 +62,7 @@ Generada desde estos resultados: **31 de 32 requisitos cumplen y 1 queda sin ver
 
 Docker Desktop, contenedores **Linux ARM64** (python:3.11-slim), en la misma máquina física (`docs/evidencias/docker_linux.txt`):
 - la imagen se construye;
-- **105 pruebas pasan dentro del contenedor** con un usuario sin privilegios (3 ejecuciones seguidas);
+- **106 pruebas pasan dentro del contenedor** con un usuario sin privilegios (3 ejecuciones seguidas);
 - `docker compose up -d`: bróker sano, activo en línea, gemelo conectado;
 - contra los contenedores, **seguridad del bróker 7/7 y E2E 7/7** (`e2e_resultados_docker.json`);
 - en producción (`docker-compose.prod.yml`): MQTT con TLS entre contenedores, lectura de la API con token (401 sin él), sin 1883 ni panel del activo expuestos.

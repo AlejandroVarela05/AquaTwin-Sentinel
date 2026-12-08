@@ -10,6 +10,7 @@
    5) El procedimiento documentado («compose run … configurar_credenciales») fallaba (el bróker no arranca sin credenciales) -> el bróker las genera al arrancar.
 
 == Pruebas dentro del contenedor (usuario aquatwin, no root): 105 passed, 3 ejecuciones seguidas sin fallos
+   Repetido el 2026-12-08 tras reconstruir la imagen con la suite actual: 106 passed, 3 ejecuciones seguidas sin fallos (13,9-14,8 s)
 == docker compose up -d (desarrollo): broker healthy, activo online, gemelo conectado
    prueba_broker_acl.py contra los contenedores: 7/7 OK
    prueba_extremo_a_extremo.py contra los contenedores: 7/7 OK (docs/evidencias/e2e_resultados_docker.json)
