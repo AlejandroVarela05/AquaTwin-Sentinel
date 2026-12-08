@@ -1641,7 +1641,7 @@ Todo el proyecto vive en un único **repositorio**, la carpeta que contiene el c
 
 - El primer *commit* (cada «foto» guardada del código) recoge el estado del prototipo tras su desarrollo entre el 26 y el 30 de noviembre, periodo en el que todavía no lo versionábamos. **No reconstruimos un historial ficticio** para aparentar lo contrario.
 - A partir de ese *commit*, cada corrección se guarda por separado y con su motivo, de modo que se puede seguir la evolución del proyecto.
-- Además, hay **integración continua** configurada en `.github/workflows/ci.yml`. El repositorio está publicado de forma privada en GitHub (`AlejandroVarela05/AquaTwin-Sentinel`) con todo su historial. Así, cada vez que se sube código, un servidor Linux ejecuta automáticamente las pruebas, el sistema completo con la prueba E2E y la de seguridad del bróker, y construye la imagen Docker.
+- Además, hay **integración continua** configurada en `.github/workflows/ci.yml`. El repositorio está publicado en GitHub con todo su historial y es público, de modo que cualquiera puede consultarlo: https://github.com/AlejandroVarela05/AquaTwin-Sentinel. Así, cada vez que se sube código, un servidor Linux ejecuta automáticamente las pruebas, el sistema completo con la prueba E2E y la de seguridad del bróker, y construye la imagen Docker.
 
 ## 7.2 Entornos
 

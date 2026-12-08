@@ -3,7 +3,7 @@
 # Disparada por el push del commit c627f62 a main (2026-12-08T15:26:32Z) · Resultado global: success
 # Máquina: runner alojado por GitHub, Ubuntu 26.04 (imagen ubuntu-26.04, versión 20261129.15.1), x86-64.
 # Distinta de la de desarrollo (macOS 27, Apple Silicon ARM64) en ordenador, sistema operativo y arquitectura.
-# Repositorio privado: https://github.com/AlejandroVarela05/AquaTwin-Sentinel (para ver la ejecución hace falta acceso al repositorio)
+# Repositorio público: https://github.com/AlejandroVarela05/AquaTwin-Sentinel (la ejecución se puede consultar sin iniciar sesión)
 
 == Trabajo «pruebas» (15:26:35 -> 15:27:55): success
    Instalación desde requirements.lock en un entorno limpio y pytest: 106 passed, 0 fallos (ci_github/pytest-ci.xml)
