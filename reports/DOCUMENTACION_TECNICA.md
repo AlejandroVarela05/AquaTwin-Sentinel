@@ -107,7 +107,7 @@ Los siguientes escenarios describen, paso a paso, cómo se usa el gemelo en la p
 
 La **OV-1** (*operational view*) es un diagrama de alto nivel que muestra de un vistazo quién interviene y cómo circula la información:
 
-![Fig. 1. OV-1](file:///Users/nbentosinos/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel/docs/cap7/figuras/fig1_ov1.png)
+![Fig. 1. OV-1](../docs/cap7/figuras/fig1_ov1.png)
 
 *Fig. 1. Concepto de operación: a la izquierda, la planta (simulada); en el centro, el bróker MQTT; a la derecha, el gemelo y sus usuarios. Las flechas continuas indican el flujo automático de datos y las discontinuas, el lazo de retorno confirmado por el operador. Fuente: elaboración propia; identificadores de `config/catalogo_tags.yaml`.*
 
@@ -832,7 +832,7 @@ Antes de construir, fijamos una serie de principios. Son reglas generales que gu
 
 Organizar el sistema en **capas** significa agrupar las piezas según su función, de forma que cada capa solo se relacione con las contiguas. La ventaja es que se puede cambiar una capa (por ejemplo, la presentación) sin afectar a las demás.
 
-![Fig. 2](file:///Users/nbentosinos/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel/docs/cap7/figuras/fig2_arquitectura.png)
+![Fig. 2](../docs/cap7/figuras/fig2_arquitectura.png)
 
 *Fig. 2. Arquitectura por capas. Fuente: elaboración propia.*
 
@@ -925,13 +925,13 @@ Un **flujo de ejecución** describe paso a paso qué ocurre, y en qué orden, an
 
 **F1 · Del dato de la planta al usuario (cada 2 s).** La planta publica una medida; el bróker la entrega al conector; el conector la guarda en bruto y la pasa al gemelo; este evalúa su calidad, la compara con EPANET y actualiza la foto que ve el operador.
 
-![Fig. 3](file:///Users/nbentosinos/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel/docs/cap7/figuras/fig3_flujo_datos.png)
+![Fig. 3](../docs/cap7/figuras/fig3_flujo_datos.png)
 
 *Fig. 3. Flujo de datos. Fuente: elaboración propia.*
 
 **F2 · Lazo de retorno ante una avería.** Salta la protección de P1; el gemelo avisa y pide al motor de decisión la mejor opción; el operador la confirma; la orden viaja a la planta, que comprueba sus protecciones y la ejecuta.
 
-![Fig. 4](file:///Users/nbentosinos/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel/docs/cap7/figuras/fig4_lazo_retorno.png)
+![Fig. 4](../docs/cap7/figuras/fig4_lazo_retorno.png)
 
 *Fig. 4. Lazo de retorno supervisado. Fuente: elaboración propia.*
 
@@ -1511,7 +1511,7 @@ Cada modelo responde a un servicio del concepto de operación. Además, están *
 | **Nota sobre la independencia de la validación** | Por transparencia, lo contamos: primero probamos un polinomio de grado 2, que **no** superó el criterio (error máximo del 5,84 %). Después adoptamos la regla de elegir el grado mediante validación cruzada con los datos de calibración. Aunque esa regla no utiliza los datos de validación, nosotros ya los habíamos visto, de modo que el resultado es algo menos independiente de lo que parece. Queda registrado en `docs/REGISTRO_EJECUCION.md` |
 | Evidencias | `results/validacion_modelos/m_bomba_validacion.json` y `.png`; `test_m_bomba_validada_con_datos_reales_de_catalogo` |
 
-![Fig. 5](file:///Users/nbentosinos/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel/results/validacion_modelos/m_bomba_validacion.png)
+![Fig. 5](../results/validacion_modelos/m_bomba_validacion.png)
 
 *Fig. 5. Validación de M-BOMBA con datos del fabricante: los puntos son el catálogo y las líneas, el modelo. El rodete de validación no se usó para ajustar. Fuente: catálogo Lowara e-NSC, pág. 43; elaboración propia.*
 
@@ -1543,7 +1543,7 @@ Cada modelo responde a un servicio del concepto de operación. Además, están *
 | Uso para decidir | Es válido para comparar configuraciones del motor de decisión dentro de su rango de uso. **No** sirve para certificar que una atracción real puede abrir |
 | Evidencias | `results/validacion_modelos/m_hid_calibracion_validacion.json`, `m_hid_errores.csv`, `m_hid_validacion.png`, `model/calibracion_activo.yaml`; `test_m_hid_calibrado_cumple_criterios_en_validacion_independiente` |
 
-![Fig. 6](file:///Users/nbentosinos/Documents/Proyecto_final_gemelos/AquaTwin-Sentinel/results/validacion_modelos/m_hid_validacion.png)
+![Fig. 6](../results/validacion_modelos/m_hid_validacion.png)
 
 *Fig. 6. Validación de M-HID en configuraciones que no se usaron para calibrar: cuanto más cerca de la diagonal, mejor. Fuente: campaña de calibración con datos de la planta simulada.*
 

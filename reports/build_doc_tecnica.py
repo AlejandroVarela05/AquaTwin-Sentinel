@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import csv
+import os
 import re
 import sys
 from datetime import datetime
@@ -30,9 +31,11 @@ EXTRA_REFS = [
 
 
 def ajustar_rutas(md: str, base: Path) -> str:
+    """Reescribe las rutas de las imágenes relativas a reports/, que es donde se escriben el .md
+    final y el HTML temporal del PDF. Así las figuras se ven también al abrir el .md en GitHub."""
     def rep(m):
         p = (base / m.group(2)).resolve()
-        return f"![{m.group(1)}]({p.as_uri()})"
+        return f"![{m.group(1)}]({os.path.relpath(p, ROOT / 'reports')})"
     return re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", rep, md)
 
 
